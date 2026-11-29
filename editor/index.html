@@ -2875,7 +2875,7 @@ var src_default = GIFEncoder;
     <button id="trimL" class="sm" title="Trim clip start to playhead ([)">Trim start</button><button id="trimR" class="sm" title="Trim clip end to playhead (])">Trim end</button>
     <span class="tc">Time <b id="tNow">0:00.00</b> / <b id="tDur">0:00.00</b> · Clip <b id="tClip">–</b></span>
    </div>
-   <div id="tl"><div id="tlClips"></div><div class="lane" id="laneT" title="Text layers"></div><div class="lane" id="laneO" title="Overlays and watermarks"></div><div class="lane" id="laneA" title="Audio tracks"></div><div id="tlHead"></div></div>
+   <div id="tl"><div id="tlClips"></div><div class="lane" id="laneK" title="Look keyframes"></div><div class="lane" id="laneT" title="Text layers"></div><div class="lane" id="laneO" title="Overlays and watermarks"></div><div class="lane" id="laneA" title="Audio tracks"></div><div id="tlHead"></div></div>
   </div>
  </div>
  <aside class="rack">
@@ -2885,9 +2885,11 @@ var src_default = GIFEncoder;
   <div class="panes">
    <!-- LOOK -->
    <div class="pane on" data-pane="look">
+    <div class="grp vonly"><h3>Apply look to</h3><div class="btns"><button id="scProj" class="on">Whole video</button><button id="scClip">Selected clip only</button></div><p class="note" id="scNote"></p><button class="sm hide" id="clipLookClear">Remove this clip's own look</button>
+     <div id="keyGrp" style="display:grid;gap:8px"><h3 style="margin-top:4px">Keyframes: change the look over time</h3><div class="btns"><button class="sm" id="kAdd">+ Keyframe at playhead</button><button class="sm" id="kClear">Remove all</button></div><div class="list" id="keyList"></div></div></div>
     <div class="grp"><h3>Looks</h3><div class="presets" id="presets"></div></div>
     <div class="grp"><h3>Adjust <button class="sm" id="autoLv" title="Stretch levels automatically">Auto</button></h3><canvas id="hist" width="320" height="70"></canvas><div id="g_adj"></div>
-     <div class="two"><label class="field"><span>Colour wash</span><input type="color" data-b="s:color"></label><div></div></div></div>
+     <div class="two"><label class="field"><span>Colour wash</span><input type="color" data-b="l:color"></label><div></div></div></div>
     <div class="grp"><h3>Tone curve</h3><div id="g_tone"></div></div>
     <div class="grp"><h3>Effects</h3><div id="g_fx"></div></div>
     <div class="grp"><h3>Stylize</h3><div id="g_sty"></div></div>
@@ -2919,7 +2921,7 @@ var src_default = GIFEncoder;
     <div class="grp" id="clipProps"><h3>Selected clip</h3>
      <div class="two"><label class="field"><span>Start in source (s)</span><input type="number" step="0.01" min="0" data-b="c:in" data-num="1"></label><label class="field"><span>End in source (s)</span><input type="number" step="0.01" min="0" data-b="c:out" data-num="1"></label></div>
      <div id="g_clip"></div>
-     <label class="chk"><input type="checkbox" data-b="c:muted"> Mute this clip</label>
+     <label class="chk"><input type="checkbox" data-b="c:muted"> Mute this clip</label><label class="field"><span>Transition into this clip</span><select data-b="c:trans.type" id="transSel"></select></label><div id="g_trans"></div><div class="btns"><button class="sm" id="transAll">Use this transition between all clips</button><button class="sm" id="lookEdit">Edit this clip's look…</button></div>
      <p class="note" id="clipNote"></p>
     </div>
    </div>
@@ -3054,7 +3056,7 @@ document.fonts.onloadingdone=()=>draw();
 /* ======================= state ======================= */
 const LOOK={bright:0,contrast:0,sat:0,hue:0,temp:0,tint:0,colorAmt:0,color:'#8b5cf6',hl:0,sh:0,wh:0,bl:0,mid:0,sharpen:0,blur:0,vignette:0,grain:0,gray:0,sepia:0,invert:0,fade:0,rgb:0,glitch:0,scan:0,pixel:0};
 const DEF={...LOOK,rot:0,flipH:false,flipV:false,crop:null,outW:0,frame:{ratio:0,mode:'blur',px:0,py:0,px2:0,py2:0,panAnim:false},
- zoom:0,straighten:0,kb:0,fadeIn:0,fadeOut:0,bars:0,clips:[],texts:[],overlays:[],audio:[],
+ zoom:0,straighten:0,kb:0,fadeIn:0,fadeOut:0,bars:0,clips:[],keys:[],texts:[],overlays:[],audio:[],
  master:{vol:100,afIn:0,afOut:0},subs:{on:true,cues:[],font:famCss('Noto Sans Malayalam'),weight:700,size:5,color:'#ffffff',y:90,box:60}};
 const TDEF={value:'THE MASKED PRIME',font:"'Orbitron', 'Noto Sans Malayalam', sans-serif",weight:'800',italic:false,upper:false,size:8,color:'#ffffff',glow:'#8b5cf6',glowAmt:45,stroke:0,strokeColor:'#000000',spacing:4,lineH:118,align:'center',x:.5,y:.84,rot:0,box:false,boxColor:'#000000',boxAlpha:55,animIn:'fade',animOut:'fade',animDur:.6,from:0,to:0};
 const ODEF={scale:14,opacity:85,rot:0,blend:'source-over',anchor:'br',margin:3,x:.85,y:.85,tile:false,tileGap:60,key:'none',keyColor:'#00ff00',keyTol:35,keySoft:20,animIn:'none',animOut:'none',animDur:.6,from:0,to:0};
@@ -3069,13 +3071,37 @@ const PRESETS={'None':{},'Violet night':{bright:-8,contrast:22,sat:10,hue:12,tem
  'Vintage':{sepia:35,fade:30,grain:40,vignette:45,temp:20,sat:-10},'Punchy':{bright:3,contrast:28,sat:30,vignette:15,sharpen:30},'Cold steel':{contrast:20,sat:-30,temp:-45,sharpen:25,vignette:30},'Matte':{fade:35,contrast:-8,sat:-10,bl:-20},'HDR pop':{sh:40,hl:-35,contrast:15,sat:20,sharpen:35}};
 const REFRAMES=[['Original',0,0],['YouTube 1080p',16/9,1920],['YouTube 4K',16/9,3840],['Shorts / Reels',9/16,1080],['Instagram 4:5',4/5,1080],['Square',1,1080],['Thumbnail',16/9,1280],['Cinema 2.39',2.39,1920],['Twitter/X 16:9',16/9,1280]];
 let S=clone(DEF),MEDIA={},mode=null,last=JSON.stringify(S),undoS=[],redoS=[],cropMode=false,draft=null,comparing=false,previewK=1,cancelFlag=false;
-let selClip=0,selText=-1,selOv=-1,selAud=-1,seqT=0,playing=false,curSrc=null;
+let lookScope='project',selClip=0,selText=-1,selOv=-1,selAud=-1,seqT=0,playing=false,curSrc=null;
 const pv=$('#pv'),stage=$('#stage');
 const R={s:()=>S,t:()=>S.texts[selText],o:()=>S.overlays[selOv],c:()=>S.clips[selClip],a:()=>S.audio[selAud]};
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 function setP(o,p,v){const ks=p.split('.');for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks.at(-1)]=v}
-const bget=b=>{const[r,p]=b.split(':');const o=R[r]();return o?getP(o,p):undefined};
-const bset=(b,v)=>{const[r,p]=b.split(':');const o=R[r]();if(o)setP(o,p,v)};
+const bget=b=>{const[r,p]=b.split(':');if(r==='l')return lookShown()[p];const o=R[r]();return o?getP(o,p):undefined};
+const bset=(b,v)=>{const[r,p]=b.split(':');if(r==='l'){setLook({[p]:v});return}const o=R[r]();if(o)setP(o,p,v)};
+
+/* ======================= per-clip looks, keyframes, transitions ======================= */
+const LK=Object.keys(LOOK),pickLook=o=>{const r={};for(const k of LK)r[k]=o[k]??LOOK[k];return r};
+const lerpHex=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-u)+parseInt(b.slice(i,i+2),16)*u).toString(16).padStart(2,'0')).join('');
+function interpKeys(t){const K=S.keys;if(t<=K[0].t)return K[0].look;const L=K[K.length-1];if(t>=L.t)return L.look;let i=0;while(K[i+1].t<t)i++;const a=K[i],b=K[i+1];let u=(t-a.t)/Math.max(1e-6,b.t-a.t);u=u*u*(3-2*u);
+ const r={};for(const k of LK){const x=a.look[k],y=b.look[k];r[k]=typeof x==='number'?x+(y-x)*u:(k==='color'?lerpHex(x,y,u):(u<.5?x:y))}return r}
+function effLook(t,ci,ignoreClip){if(!ignoreClip&&ci>=0&&S.clips[ci]?.look)return S.clips[ci].look;if(S.keys.length)return interpKeys(t);return S}
+function lookShown(){if(mode==='video'&&lookScope==='clip'){const c=S.clips[selClip];return c?.look||effLook(seqT,selClip,true)}const a=mode==='video'?clipAt(seqT):null;return effLook(seqT,-1)}
+function lookTarget(create){if(mode==='video'&&lookScope==='clip'){const c=S.clips[selClip];if(!c)return null;if(!c.look&&create){c.look=pickLook(effLook(seqT,selClip,true));renderTimeline()}return c.look}
+ if(mode==='video'&&S.keys.length){const f=1/fps0();let k=S.keys.find(k=>Math.abs(k.t-seqT)<f/2);if(!k&&create){k={t:+seqT.toFixed(3),look:pickLook(effLook(seqT,-1))};S.keys.push(k);S.keys.sort((a,b)=>a.t-b.t);renderKeys()}return k?.look}return S}
+function setLook(patch){const t=lookTarget(true);if(t)Object.assign(t,patch)}
+function frameState(i,t){const st={...S,...pickLook(effLook(t,i))};let tr=null;
+ if(mode==='video'&&i>=0&&S.clips[i]){const c=S.clips[i],start=clipStart(i),L=clipLen(c),loc=t-start,n=S.clips[i+1];
+  if(i>0&&c.trans&&c.trans.type!=='none'){const h=c.trans.dur/2;if(loc<h)tr={k:c.trans.type,a:1-loc/h,side:'in'}}
+  if(n&&n.trans&&n.trans.type!=='none'){const h=n.trans.dur/2;if(L-loc<h)tr={k:n.trans.type,a:1-(L-loc)/h,side:'out'}}}
+ return{st,tr}}
+const TRANS=[['none','Cut (none)'],['fade','Dip to black'],['white','Dip to white'],['flash','Flash'],['zoom','Zoom punch'],['blur','Blur'],['slide','Slide'],['glitch','Glitch']];
+function renderKeysLite(){const el=$('#keyList');if(el&&el.childElementCount!==Math.max(1,S.keys.length))renderKeys()}
+function renderKeys(){const el=$('#keyList');if(!el)return;el.innerHTML=S.keys.map((k,i)=>`<div class="item" data-ki="${i}"><span>◆ ${fmtT(k.t)}</span><button class="sm" data-kgo="${i}">Go</button><button class="sm" data-kx="${i}">×</button></div>`).join('')||'<p class="note">No keyframes: the look is the same for the whole video.</p>';
+ el.querySelectorAll('[data-kgo]').forEach(b=>b.onclick=e=>{e.stopPropagation();setSeq(S.keys[+b.dataset.kgo].t);syncUI()});
+ el.querySelectorAll('[data-kx]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.keys.splice(+b.dataset.kx,1);renderKeys();syncUI();draw();commit()});renderTimeline()}
+function scopeUI(){if(mode!=='video')return;$('#scProj').classList.toggle('on',lookScope==='project');$('#scClip').classList.toggle('on',lookScope==='clip');const c=S.clips[selClip];
+ $('#scNote').textContent=lookScope==='clip'?(c?.look?`Editing clip ${selClip+1}'s own look. Other clips are not affected.`:`Move a slider or pick a look to give clip ${selClip+1} its own look.`):(S.keys.length?`${S.keys.length} keyframes: slider changes are recorded at the playhead.`:'Editing the look for the whole video.');
+ $('#clipLookClear').classList.toggle('hide',!(lookScope==='clip'&&c?.look));$('#keyGrp').classList.toggle('dis',lookScope==='clip')}
 
 /* ======================= media ======================= */
 const clipLen=c=>Math.max(.04,(c.out-c.in)/(c.speed||1));
@@ -3201,7 +3227,7 @@ function drawSubs(x,W,H,t){const s=S.subs;if(!s.on||t==null)return;const cue=s.c
  lines.forEach((l,i)=>{const y=cy+i*lh,w=x.measureText(l).width;if(s.box){x.globalAlpha=s.box/100;x.fillStyle='#000';x.fillRect(W/2-w/2-fs*.35,y-lh/2,w+fs*.7,lh);x.globalAlpha=1}
   x.lineJoin='round';x.lineWidth=fs*.14;x.strokeStyle='rgba(0,0,0,.9)';if(!s.box)x.strokeText(l,W/2,y);x.fillStyle=s.color;x.fillText(l,W/2,y)});x.restore()}
 /* render(src frame) → canvas of exactly W×H */
-function render(cv,src,sw,sh,baseRot,st,o){
+function render(cv,src,sw,sh,baseRot,st,o){const tr=o.tr;
  const g=geom(sw,sh,baseRot,st);let c=g.c,fr=st.frame;if(o.noCrop){c={x:0,y:0,w:g.rw,h:g.rh};fr=null}
  let{Ow,Oh}=frameDims(c,fr);const W=o.W,H=o.H;
  if(!o.noCrop){const R=W/H;if(Math.abs(Ow/Oh-R)/R>.01){fr={...(fr||{}),ratio:R,mode:fr&&fr.ratio?fr.mode:'blur'};({Ow,Oh}=frameDims(c,fr))}}
@@ -3209,9 +3235,9 @@ function render(cv,src,sw,sh,baseRot,st,o){
  const x=cv.getContext('2d',{willReadFrequently:!!st.sharpen});
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.filter='none';x.shadowBlur=0;x.fillStyle='#000';x.fillRect(0,0,W,H);
  const plain=o.original,t=o.time,dur=o.dur,prog=dur?clamp(t/dur,0,1):0,kx=W/Ow,ky=H/Oh,cw=c.w*kx,chh=c.h*ky,md=fr&&fr.ratio?fr.mode:'none';
- let cx=(W-cw)/2,cy=(H-chh)/2;
+ let cx=(W-cw)/2,cy=(H-chh)/2;if(tr&&tr.k==='slide'){const e=tr.a*tr.a;cx+=(tr.side==='in'?1:-1)*e*W}
  if(md==='fill'){let px=fr.px||0,py=fr.py||0;if(fr.panAnim&&dur){px+=((fr.px2||0)-px)*ease(prog);py+=((fr.py2||0)-py)*ease(prog)}cx=(W-cw)*(.5+px/200);cy=(H-chh)*(.5+py/200)}
- const filt=plain?'none':filterStr(st,kx),zoom=(plain||o.noCrop)?1:(1+st.zoom/100+(dur?st.kb/100*prog:0)),ang=(plain||o.noCrop)?0:st.straighten*Math.PI/180,zc=ang?coverScale(cw,chh,ang):1;
+ let filt=plain?'none':filterStr(st,kx);if(tr&&tr.k==='blur'&&!plain)filt=(filt==='none'?'':filt+' ')+`blur(${(tr.a*tr.a*28*W/1920).toFixed(2)}px)`;const zoom=((plain||o.noCrop)?1:(1+st.zoom/100+(dur?st.kb/100*prog:0)))*(tr&&tr.k==='zoom'?1+.7*tr.a*tr.a:1),ang=(plain||o.noCrop)?0:st.straighten*Math.PI/180,zc=ang?coverScale(cw,chh,ang):1;
  const drawContent=(dx,dy,dw,dh,extra)=>{x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();x.filter=extra?(filt==='none'?extra:filt+' '+extra):filt;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
   x.translate(dx+dw/2,dy+dh/2);if(ang)x.rotate(ang);const z=zoom*zc;x.scale(z,z);x.translate(-dw/2,-dh/2);x.scale(dw/c.w,dh/c.h);x.translate(-c.x,-c.y);
   if(st.flipH){x.translate(g.rw,0);x.scale(-1,1)}if(st.flipV){x.translate(0,g.rh);x.scale(1,-1)}
@@ -3229,6 +3255,9 @@ function render(cv,src,sw,sh,baseRot,st,o){
  if(st.sharpen)sharpen(x,W,H,st.sharpen);if(st.pixel)pixelate(x,W,H,st.pixel);if(st.rgb)rgbSplit(x,W,H,st.rgb/1000*W);if(st.glitch)glitch(x,W,H,st.glitch,o.seed||0);if(st.scan)scanlines(x,W,H,st.scan);
  if(st.vignette){const Rr=Math.hypot(W,H)/2,gr=x.createRadialGradient(W/2,H/2,Rr*.35,W/2,H/2,Rr);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${st.vignette/100*.9})`);x.fillStyle=gr;x.fillRect(0,0,W,H)}
  if(st.grain){const p=x.createPattern(grainTile(o.seed||0),'repeat'),sc=Math.max(1,Math.min(W,H)/1080);p.setTransform(new DOMMatrix([sc,0,0,sc,((o.seed||0)*53)%256,((o.seed||0)*97)%256]));x.globalCompositeOperation='overlay';x.globalAlpha=st.grain/100*.55;x.fillStyle=p;x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+ if(tr){const a=tr.a;if(tr.k==='fade'){x.globalAlpha=a;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=1}else if(tr.k==='white'){x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
+  else if(tr.k==='flash'){x.globalCompositeOperation='lighter';x.globalAlpha=Math.pow(a,1.5);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  else if(tr.k==='glitch'){glitch(x,W,H,40+a*60,(o.seed||0)+17);rgbSplit(x,W,H,a*W*.02)}}
  if(o.noCrop)return;
  if(st.bars){const Rb=st.bars;if(W/H<Rb){const bh=(H-W/Rb)/2;x.fillStyle='#000';x.fillRect(0,0,W,bh);x.fillRect(0,H-bh,W,bh)}}
  o.boxes={o:[],t:[]};
@@ -3244,8 +3273,8 @@ function currentSource(){if(mode==='image'){const m=MEDIA[S.image];return m&&{sr
 function drawNow(){const cs=currentSource();if(!cs)return;const dpr=devicePixelRatio||1,bw=Math.max(50,stage.clientWidth-32)*dpr,bh=Math.max(50,stage.clientHeight-32)*dpr;
  let W,H;if(cropMode){const g=geom(cs.w,cs.h,0,S),k=Math.min(bw/g.rw,bh/g.rh,4);W=Math.round(g.rw*k);H=Math.round(g.rh*k);previewK=W/dpr/g.rw}
  else{const os=outSize(),k=Math.min(bw/os.w,bh/os.h,4);W=Math.max(2,Math.round(os.w*k));H=Math.max(2,Math.round(os.h*k));previewK=W/dpr/os.w}
- const o={W,H,noCrop:cropMode,original:comparing,seed:mode==='video'?Math.floor(seqT*24):0};if(mode==='video'){o.time=seqT;o.dur=seqDur()}
- render(pv,cs.src,cs.w,cs.h,0,S,o);lastBoxes=o.boxes;pv.style.width=W/dpr+'px';pv.style.height=H/dpr+'px';
+ const o={W,H,noCrop:cropMode,original:comparing,seed:mode==='video'?Math.floor(seqT*24):0};let st=S;if(mode==='video'){o.time=seqT;o.dur=seqDur();const f=frameState(cs.a?cs.a.i:-1,seqT);st=f.st;o.tr=f.tr}
+ render(pv,cs.src,cs.w,cs.h,0,st,o);lastBoxes=o.boxes;pv.style.width=W/dpr+'px';pv.style.height=H/dpr+'px';
  if(cropMode)placeCrop();selOutline();hist();updateInfo()}
 new ResizeObserver(()=>draw()).observe(stage);
 let hT=0;function hist(){const now=performance.now();if(playing&&now-hT<300)return;hT=now;const hc=$('#hist');if(!hc.offsetParent)return;
@@ -3260,13 +3289,13 @@ function selOutline(){const b=$('#selBox');let bx=null;const tab=$('.tabs .on')?
 
 /* ======================= UI generation & binding ======================= */
 const row=([b,l,mn,mx,st=1])=>`<div class="row"><label>${l}</label><input type="range" data-b="${b}" min="${mn}" max="${mx}" step="${st}"><output data-v="${b}"></output></div>`;
-const G={g_adj:[['s:bright','Brightness',-100,100],['s:contrast','Contrast',-100,100],['s:sat','Saturation',-100,100],['s:hue','Hue',-180,180],['s:temp','Temperature',-100,100],['s:tint','Tint',-100,100],['s:colorAmt','Colour wash',0,100]],
- g_tone:[['s:hl','Highlights',-100,100],['s:sh','Shadows',-100,100],['s:wh','Whites',-100,100],['s:bl','Blacks',-100,100],['s:mid','Midtones',-100,100]],
- g_fx:[['s:sharpen','Sharpen',0,100],['s:blur','Blur',0,40],['s:vignette','Vignette',0,100],['s:grain','Film grain',0,100],['s:fade','Faded blacks',0,100],['s:gray','Black & white',0,100],['s:sepia','Sepia',0,100],['s:invert','Invert',0,100]],
- g_sty:[['s:rgb','RGB split',0,30],['s:glitch','Glitch',0,100],['s:scan','Scanlines',0,100],['s:pixel','Pixelate',0,100]],
+const G={g_adj:[['l:bright','Brightness',-100,100],['l:contrast','Contrast',-100,100],['l:sat','Saturation',-100,100],['l:hue','Hue',-180,180],['l:temp','Temperature',-100,100],['l:tint','Tint',-100,100],['l:colorAmt','Colour wash',0,100]],
+ g_tone:[['l:hl','Highlights',-100,100],['l:sh','Shadows',-100,100],['l:wh','Whites',-100,100],['l:bl','Blacks',-100,100],['l:mid','Midtones',-100,100]],
+ g_fx:[['l:sharpen','Sharpen',0,100],['l:blur','Blur',0,40],['l:vignette','Vignette',0,100],['l:grain','Film grain',0,100],['l:fade','Faded blacks',0,100],['l:gray','Black & white',0,100],['l:sepia','Sepia',0,100],['l:invert','Invert',0,100]],
+ g_sty:[['l:rgb','RGB split',0,30],['l:glitch','Glitch',0,100],['l:scan','Scanlines',0,100],['l:pixel','Pixelate',0,100]],
  g_pan:[['s:frame.px','Pan X',-100,100],['s:frame.py','Pan Y',-100,100]],g_pan2:[['s:frame.px2','Pan X end',-100,100],['s:frame.py2','Pan Y end',-100,100]],
  g_mot:[['s:zoom','Zoom',0,100],['s:straighten','Straighten',-45,45,.5],['s:kb','Push-in',0,60],['s:fadeIn','Fade in (s)',0,5,.1],['s:fadeOut','Fade out (s)',0,5,.1]],
- g_clip:[['c:speed','Speed ×',.25,4,.05],['c:vol','Volume %',0,200]],
+ g_clip:[['c:speed','Speed ×',.25,4,.05],['c:vol','Volume %',0,200]],g_trans:[['c:trans.dur','Length (s)',.2,3,.05]],
  g_txt:[['t:size','Size',1,40,.5],['t:glowAmt','Glow',0,100],['t:stroke','Outline',0,100],['t:spacing','Spacing',-10,60],['t:lineH','Line height',70,200]],
  g_tpos:[['t:x','X',0,1,.005],['t:y','Y',0,1,.005],['t:rot','Rotation',-180,180]],g_tbox:[['t:boxAlpha','Box %',0,100]],g_tanim:[['t:animDur','Anim length (s)',.1,3,.05]],
  g_subs:[['s:subs.size','Size',2,12,.25],['s:subs.y','Position',50,98],['s:subs.box','Box %',0,100]],
@@ -3280,6 +3309,14 @@ $('#presets').innerHTML=Object.keys(PRESETS).map(n=>`<button data-p="${n}">${n}<
 $('#reframes').innerHTML=REFRAMES.map((r,i)=>`<button data-rf="${i}">${r[0]}</button>`).join('');
 const g9=['tl','tc','tr','ml','mc','mr','bl','bc','br'];$('#oGrid').innerHTML=$('#tGrid').innerHTML=g9.map(a=>`<button data-a="${a}" title="${a}">●</button>`).join('');
 fillFonts();
+$('#transSel').innerHTML=TRANS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+$('#scProj').onclick=()=>{lookScope='project';scopeUI();syncUI();draw()};const toSel=()=>{const a=clipAt(seqT);if(a&&a.i!==selClip)setSeq(clipStart(selClip)+.001)};
+$('#scClip').onclick=()=>{lookScope='clip';toSel();scopeUI();syncUI();draw()};
+$('#clipLookClear').onclick=()=>{const c=S.clips[selClip];if(c){c.look=null;scopeUI();syncUI();draw();commit()}};
+$('#kAdd').onclick=()=>{if(mode!=='video')return;const f=1/fps0();if(S.keys.find(k=>Math.abs(k.t-seqT)<f/2)){toast('There is already a keyframe here');return}if(!S.keys.length&&seqT>.05)S.keys.push({t:0,look:pickLook(S)});S.keys.push({t:+seqT.toFixed(3),look:pickLook(effLook(seqT,-1))});S.keys.sort((a,b)=>a.t-b.t);renderKeys();scopeUI();commit();toast('Keyframe added. Change sliders here, then move the playhead and change them again.')};
+$('#kClear').onclick=()=>{if(!S.keys.length)return;const cur=pickLook(effLook(seqT,-1));S.keys=[];Object.assign(S,cur);renderKeys();scopeUI();syncUI();draw();commit()};
+$('#transAll').onclick=()=>{const c=S.clips[selClip];if(!c)return;S.clips.forEach((x,i)=>{if(i>0)x.trans=clone(c.trans)});renderTimeline();draw();commit();toast('Transition applied between all clips')};
+$('#lookEdit').onclick=()=>{lookScope='clip';toSel();showTab('look');scopeUI();syncUI();draw()};
 function bindAll(){$$('[data-b]').forEach(el=>{if(el._b)return;el._b=1;const b=el.dataset.b,isR=el.type==='range',isC=el.type==='checkbox',num=isR||el.dataset.num||el.type==='number';
  el.addEventListener(isC||el.tagName==='SELECT'?'change':'input',()=>{let v=isC?el.checked:num?+el.value:el.value;if(el.dataset.num&&el.tagName==='SELECT')v=+el.value;bset(b,v);onChange(b);syncLabels();draw();if(!isR)commitSoon()});
  if(isR){el.addEventListener('change',commit);el.addEventListener('dblclick',()=>{const[r,p]=b.split(':'),d={s:DEF,t:TDEF,o:ODEF,a:ADEF,c:{speed:1,vol:100}}[r];const v=getP(d,p);if(v!==undefined){bset(b,v);onChange(b);syncUI();draw();commit()}})}})}
@@ -3287,7 +3324,7 @@ bindAll();
 function onChange(b){if(b.startsWith('c:')){fixClip(S.clips[selClip]);renderTimeline()}if(b.startsWith('t:')){if(b==='t:value'||b==='t:font')renderLists();if(/font|weight|italic/.test(b))ensureFonts().then(draw)}
  if(b.startsWith('o:')&&/key/.test(b))delete keyCache[S.overlays[selOv]?.id];if(b.startsWith('a:')||b.startsWith('o:from')||b.startsWith('o:to')||b.startsWith('t:from')||b.startsWith('t:to'))renderTimeline();if(b==='s:subs.font')ensureFonts().then(draw)}
 function syncLabels(){$$('[data-v]').forEach(o=>{const v=bget(o.dataset.v);o.textContent=v==null?'':(typeof v==='number'?(Math.abs(v)<10&&v%1?v.toFixed(2):Math.round(v*100)/100):v)})}
-function syncUI(){$$('[data-b]').forEach(el=>{const v=bget(el.dataset.b);if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else if(document.activeElement!==el)el.value=v});
+function syncUI(){scopeUI();renderKeys&&$('#keyList')&&renderKeysLite();$$('[data-b]').forEach(el=>{const v=bget(el.dataset.b);if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else if(document.activeElement!==el)el.value=v});
  $('#outW').value=S.outW||'';$('#textProps').classList.toggle('dis',selText<0);$('#ovProps').classList.toggle('dis',selOv<0);$('#audProps').classList.toggle('dis',selAud<0);$('#clipProps').classList.toggle('dis',!S.clips[selClip]);
  const T=S.texts[selText];$$('[data-al]').forEach(b=>b.classList.toggle('on',T?.align===b.dataset.al));const O=S.overlays[selOv];$$('#oGrid [data-a]').forEach(b=>b.classList.toggle('on',O?.anchor===b.dataset.a));
  syncLabels();renderLists();renderTimeline();updateInfo()}
@@ -3299,11 +3336,11 @@ function redo(){if(!redoS.length)return;undoS.push(last);last=redoS.pop();restor
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 const cmp=$('#cmp'),setCmp=v=>{comparing=v;cmp.classList.toggle('on',v);draw()};cmp.addEventListener('pointerdown',()=>setCmp(true));['pointerup','pointerleave','pointercancel'].forEach(e=>cmp.addEventListener(e,()=>comparing&&setCmp(false)));
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab));draw()});
-$$('[data-p]').forEach(b=>b.onclick=()=>{const keep={hl:S.hl,sh:S.sh,wh:S.wh,bl:S.bl,mid:S.mid};Object.assign(S,LOOK,PRESETS[b.dataset.p]);if(b.dataset.p==='None')Object.assign(S,LOOK);syncUI();draw();commit()});
+$$('[data-p]').forEach(b=>b.onclick=()=>{const keep={hl:S.hl,sh:S.sh,wh:S.wh,bl:S.bl,mid:S.mid};setLook({...LOOK,...PRESETS[b.dataset.p]});syncUI();draw();commit()});
 $$('[data-rf]').forEach(b=>b.onclick=()=>{const[,r,w]=REFRAMES[+b.dataset.rf];S.frame.ratio=r;S.outW=w;if(!r)S.frame.panAnim=false;syncUI();draw();commit()});
 $('#autoLv').onclick=()=>{const cs=currentSource();if(!cs)return;const t=tmp('auto',256,Math.max(1,Math.round(256*cs.h/cs.w)));t.x.drawImage(cs.src,0,0,t.cv.width,t.cv.height);const d=t.x.getImageData(0,0,t.cv.width,t.cv.height).data,L=[];
  for(let i=0;i<d.length;i+=4)L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);L.sort((a,b)=>a-b);const lo=L[Math.floor(L.length*.005)]/255,hi=L[Math.floor(L.length*.995)]/255,med=L[L.length>>1]/255;
- S.bl=clamp(Math.round(lo/.2*100),0,100);S.wh=clamp(Math.round((1-hi)/.2*100),0,100);S.mid=clamp(Math.round((.45-med)*120),-60,60);S.sh=med<.35?20:0;syncUI();draw();commit();toast('Auto levels applied')};
+ setLook({bl:clamp(Math.round(lo/.2*100),0,100),wh:clamp(Math.round((1-hi)/.2*100),0,100),mid:clamp(Math.round((.45-med)*120),-60,60),sh:med<.35?20:0});syncUI();draw();commit();toast('Auto levels applied')};
 
 /* ---- transform/crop ---- */
 function rotate(d){S.rot=((S.rot+d)%360+360)%360;S.crop=null;draw();commit()}
@@ -3390,8 +3427,9 @@ $('#aHere').onclick=()=>{const a=S.audio[selAud];if(a){a.start=+seqT.toFixed(2);
 /* ======================= timeline & playback ======================= */
 function fixClip(c){if(!c)return;const m=MEDIA[c.media];const D=m.kind==='video'?m.dur:3600;c.in=clamp(+c.in||0,0,D-.04);c.out=clamp(+c.out||D,c.in+.04,m.kind==='video'?D:3600);c.speed=clamp(+c.speed||1,.25,4)}
 function renderTimeline(){if(mode!=='video')return;const D=Math.max(.01,seqDur()),wrap=$('#tlClips');let s=0;
- wrap.innerHTML=S.clips.map((c,i)=>{const L=clipLen(c),m=MEDIA[c.media],h=`<div class="clip ${m?.kind==='image'?'img':''} ${i===selClip?'sel':''}" style="left:${s/D*100}%;width:calc(${L/D*100}% - 2px)" data-tc="${i}">${esc(m?.name||'')}<br>${fmtT(L)}${c.speed!==1?' ×'+c.speed:''}${c.muted?' 🔇':''}</div>`;s+=L;return h}).join('');
+ wrap.innerHTML=S.clips.map((c,i)=>{const L=clipLen(c),m=MEDIA[c.media],h=`<div class="clip ${m?.kind==='image'?'img':''} ${i===selClip?'sel':''}" style="left:${s/D*100}%;width:calc(${L/D*100}% - 2px)" data-tc="${i}">${esc(m?.name||'')}<br>${fmtT(L)}${c.speed!==1?' ×'+c.speed:''}${c.muted?' 🔇':''}${c.look?' ✦ own look':''}${i>0&&c.trans&&c.trans.type!=='none'?' ⇢ '+c.trans.type:''}</div>`;s+=L;return h}).join('');
  const lane=(id,items,col)=>$(id).innerHTML=items.map(([a,b])=>`<i style="left:${clamp(a/D,0,1)*100}%;width:${Math.max(.4,(clamp(b/D,0,1)-clamp(a/D,0,1))*100)}%;background:${col}"></i>`).join('');
+ $('#laneK').innerHTML=S.keys.map(k=>`<i style="left:calc(${clamp(k.t/D,0,1)*100}% - 4px);width:8px;background:#ffb347;transform:rotate(45deg) scale(.7)"></i>`).join('');
  lane('#laneT',[...S.texts.map(t=>[t.from||0,t.to||D]),...S.subs.cues.map(c=>[c.s,c.e])],'#8b5cf6');lane('#laneO',S.overlays.map(o=>[o.from||0,o.to||D]),'#36a3c9');
  lane('#laneA',S.audio.map(a=>{const m=MEDIA[a.media],len=a.len||(a.loop?D:Math.max(0,(m?.dur||0)-a.offset));return[a.start,a.start+len]}),'#3ccf91');
  $('#tDur').textContent=fmtT(D);updateHead()}
@@ -3399,7 +3437,8 @@ function updateHead(){if(mode!=='video')return;const D=Math.max(.01,seqDur());$(
 function setSeq(t,noSeek){if(mode!=='video'||!S.clips.length)return;seqT=clamp(t,0,seqDur());const a=clipAt(seqT);if(!a)return;const m=MEDIA[a.c.media];
  if(m.kind==='video'){const el=m.el;if(curSrc!==el){if(curSrc&&curSrc.pause)curSrc.pause();curSrc=el}el.playbackRate=a.c.speed;el.volume=a.c.muted?0:Math.min(1,a.c.vol/100*S.master.vol/100);
   const want=a.c.in+a.local*a.c.speed;if(!noSeek&&Math.abs(el.currentTime-want)>.01)el.currentTime=want;else draw()}else{if(curSrc&&curSrc.pause)curSrc.pause();curSrc=m.src;draw()}
- updateHead()}
+ updateHead();if(!playing&&(S.keys.length||lookScope==='clip'))syncLabelsLook()}
+function syncLabelsLook(){$$('[data-b^="l:"]').forEach(el=>{const v=bget(el.dataset.b);if(v!==undefined&&document.activeElement!==el)el.value=v});syncLabels()}
 const tl=$('#tl');let tlDrag=false;
 tl.addEventListener('pointerdown',e=>{if(mode!=='video')return;tl.setPointerCapture(e.pointerId);tlDrag=true;const c=e.target.closest('[data-tc]');if(c){selClip=+c.dataset.tc;renderLists();syncUI()}tlMove(e)});
 tl.addEventListener('pointermove',e=>{if(tlDrag)tlMove(e)});tl.addEventListener('pointerup',()=>tlDrag=false);
@@ -3419,7 +3458,7 @@ function syncAudio(force){S.audio.forEach(a=>{const m=MEDIA[a.media];if(!m?.el)r
 $('#play').onclick=()=>playing?stopPlay():startPlay();
 const fps0=()=>{const v=S.clips.find(c=>MEDIA[c.media]?.mp);return v?MEDIA[v.media].mp.fps:30};
 $('#stepB').onclick=()=>{stopPlay();setSeq(seqT-1/fps0())};$('#stepF').onclick=()=>{stopPlay();setSeq(seqT+1/fps0())};
-$('#split').onclick=()=>{const a=clipAt(seqT);if(!a||a.local<.05||a.len-a.local<.05){toast('Move the playhead inside a clip to split it');return}const c=a.c,cut=c.in+a.local*c.speed,n={...clone(c),id:uid(),in:cut};c.out=cut;S.clips.splice(a.i+1,0,n);selClip=a.i+1;syncUI();commit();toast('Clip split')};
+$('#split').onclick=()=>{const a=clipAt(seqT);if(!a||a.local<.05||a.len-a.local<.05){toast('Move the playhead inside a clip to split it');return}const c=a.c,cut=c.in+a.local*c.speed,n={...clone(c),id:uid(),in:cut,trans:{type:'none',dur:.6}};c.out=cut;S.clips.splice(a.i+1,0,n);selClip=a.i+1;syncUI();commit();toast('Clip split')};
 $('#trimL').onclick=()=>{const a=clipAt(seqT);if(!a)return;a.c.in=a.c.in+a.local*a.c.speed;fixClip(a.c);selClip=a.i;syncUI();setSeq(clipStart(a.i));commit()};
 $('#trimR').onclick=()=>{const a=clipAt(seqT);if(!a)return;a.c.out=a.c.in+a.local*a.c.speed;fixClip(a.c);selClip=a.i;syncUI();commit()};
 $('#cLeft').onclick=()=>{if(selClip<1)return;const c=S.clips.splice(selClip,1)[0];S.clips.splice(--selClip,0,c);syncUI();setSeq(clipStart(selClip));commit()};
@@ -3444,7 +3483,7 @@ async function openFiles(files){busy.show('Opening…');try{
  last=JSON.stringify(S);undoS=[];redoS=[];document.body.classList.add('loaded');document.body.classList.toggle('isvid',mode==='video');$('#empty').classList.add('hide');$('#wrap').classList.remove('hide');
  cropMode=false;cropUI();meta();syncUI();if(mode==='video')setSeq(0);else draw();if(!$('#tabs .on')||$('#tabs .on').offsetParent===null)showTab('look')}
  catch(e){toast('Could not open: '+(e.message||e),6000)}finally{busy.hide()}}
-async function addClip(f){const m=await loadMedia(f);if(m.kind==='audio')return;const c={id:uid(),media:m.id,in:0,out:m.kind==='video'?m.dur:3,speed:1,vol:100,muted:false};
+async function addClip(f){const m=await loadMedia(f);if(m.kind==='audio')return;const c={id:uid(),media:m.id,in:0,out:m.kind==='video'?m.dur:3,speed:1,vol:100,muted:false,look:null,trans:{type:'none',dur:.6}};
  if(m.kind==='video'&&m.mp)c.out=Math.min(m.dur,m.mp.vs.reduce((a,s)=>a+s.duration,0)/m.mp.ts);S.clips.push(c);return c}
 async function addClips(files){if(mode!=='video'){openFiles(files);return}busy.show('Adding clips…');try{for(const f of files)await addClip(f);meta();syncUI();commit();toast(files.length+' clip(s) added')}catch(e){toast('Could not add: '+e.message)}finally{busy.hide()}}
 function meta(){const m=baseMedia();if(!m){$('#meta').textContent='';return}const mp=m.mp;
@@ -3536,7 +3575,7 @@ function bitrateFor(W,H,fps){const P=vplat();if($('#vq').value==='plat'&&P.mb){c
 const audioKbps=()=>(vplat().ab||256);
 function avcLevel(W,H,fps){const mbs=Math.ceil(W/16)*Math.ceil(H/16),rate=mbs*fps;const L=[[8192,245760,'28'],[8704,522240,'2a'],[22080,589824,'32'],[36864,983040,'33'],[36864,2073600,'34'],[139264,4177920,'3c']];for(const[m,r,c]of L)if(mbs<=m&&rate<=r)return c;return'3c'}
 function specLine(){const P=vplat(),o=outSize(),fps=exportFps(),br=bitrateFor(o.w,o.h,fps),D=seqDur(),size=(br+audioKbps()*1000)*D/8;return{o,fps,br,size,P}}
-function copyBlocker(){if(!isDefaultLook())return'looks, text, watermarks or reframing are applied';const ms=S.clips.map(c=>MEDIA[c.media]);if(ms.some(m=>m.kind!=='video'))return'the timeline contains a still image';
+function copyBlocker(){if(!isDefaultLook())return'looks, text, watermarks or reframing are applied';if(S.clips.some(c=>c.look||(c.trans&&c.trans.type!=='none')))return'clip looks or transitions are used';const ms=S.clips.map(c=>MEDIA[c.media]);if(ms.some(m=>m.kind!=='video'))return'the timeline contains a still image';
  if(S.clips.some(c=>c.speed!==1))return'a clip has a speed change';if(S.clips.some(c=>c.vol!==100||c.muted)&&!$('#mute').checked)return'a clip volume was changed';if(S.audio.length&&!$('#mute').checked)return'music/voice tracks are added';
  const a=ms[0].mp;if(!a?.mux)return'unsupported codec';for(const m of ms){const b=m.mp;if(b.vt.codec!==a.vt.codec||b.rawW!==a.rawW||b.rawH!==a.rawH||String(b.vdesc)!==String(a.vdesc)||b.rot!==a.rot)return'the clips were recorded with different settings';
   if(!$('#mute').checked&&!!b.at!==!!a.at)return'some clips have no audio'}return''}
@@ -3582,15 +3621,15 @@ async function exportRender(kind){const isGif=kind==='gif',D=seqDur();busy.show(
  if(isGif)gif=gifenc.GIFEncoder();else{const br=bitrateFor(W,H,fps),ecfg=await pickEncoder(W,H,fps,br);mux=muxer({codec:'avc',width:W,height:H,frameRate:fps},aCfg?{codec:aCfg.mux,numberOfChannels:aCfg.numberOfChannels,sampleRate:aCfg.sampleRate}:null);
   enc=new VideoEncoder({output:(ch,md)=>mux.addVideoChunk(ch,md),error:e=>err=e});enc.configure(ecfg)}
  const cv=document.createElement('canvas'),kfEvery=Math.max(1,Math.round(fps*2));let n=0,start=0;
- const emit=async(src,sw,sh,rot,j)=>{const t=j/fps;render(cv,src,sw,sh,rot,S,{W,H,time:t,dur:D,seed:j});
+ const emit=async(src,sw,sh,rot,j,ci)=>{const t=j/fps,f=frameState(ci,t);render(cv,src,sw,sh,rot,f.st,{W,H,time:t,dur:D,seed:j,tr:f.tr});
   if(isGif){const d=cv.getContext('2d').getImageData(0,0,W,H).data,pal=gifenc.quantize(d,256,{format:'rgb444'}),idx=gifenc.applyPalette(d,pal,'rgb444');gif.writeFrame(idx,W,H,{palette:pal,delay:Math.round(1000/fps)})}
   else{const vf=new VideoFrame(cv,{timestamp:Math.round(t*1e6),duration:Math.round(1e6/fps)});enc.encode(vf,{keyFrame:j%kfEvery===0});vf.close()}n++;
   if(n%6===0){busy.p(n/total,`${n} / ${total} frames · ${W}×${H}`);await sleep(0)}};
  const busyEnc=()=>!!enc&&enc.encodeQueueSize>4;
- for(const c of S.clips){if(err)throw err;const m=MEDIA[c.media],L=clipLen(c),j0=Math.ceil(start*fps-1e-6),j1=Math.ceil((start+L)*fps-1e-6);
-  if(m.kind==='image'){for(let j=j0;j<j1;j++){if(cancelFlag)throw new Error('Cancelled');while(busyEnc())await sleep(1);await emit(m.src,m.w,m.h,0,j)}}
+ for(let ci=0;ci<S.clips.length;ci++){const c=S.clips[ci];if(err)throw err;const m=MEDIA[c.media],L=clipLen(c),j0=Math.ceil(start*fps-1e-6),j1=Math.ceil((start+L)*fps-1e-6);
+  if(m.kind==='image'){for(let j=j0;j<j1;j++){if(cancelFlag)throw new Error('Cancelled');while(busyEnc())await sleep(1);await emit(m.src,m.w,m.h,0,j,ci)}}
   else{let nextJ=j0;const on=async(f,st)=>{const loc=(st-c.in)/c.speed,fEnd=loc+(f.duration?f.duration/1e6:1/fps)/c.speed;if(fEnd<=0)return;
-    while(nextJ<j1&&nextJ/fps<start+fEnd-1e-6){if(cancelFlag)throw new Error('Cancelled');while(busyEnc())await sleep(1);await emit(f,f.displayWidth,f.displayHeight,m.mp.rot,nextJ);nextJ++}};
+    while(nextJ<j1&&nextJ/fps<start+fEnd-1e-6){if(cancelFlag)throw new Error('Cancelled');while(busyEnc())await sleep(1);await emit(f,f.displayWidth,f.displayHeight,m.mp.rot,nextJ,ci);nextJ++}};
    on.busy=busyEnc;await decodeClip(c,on);
    if(nextJ<j1&&n>0){const ctx=cv.getContext('2d'),snapc=document.createElement('canvas');snapc.width=W;snapc.height=H;snapc.getContext('2d').drawImage(cv,0,0);
     for(;nextJ<j1;nextJ++){if(isGif)break;const vf=new VideoFrame(snapc,{timestamp:Math.round(nextJ/fps*1e6),duration:Math.round(1e6/fps)});enc.encode(vf,{keyFrame:false});vf.close();n++}}}
@@ -3627,7 +3666,7 @@ $('#expAud').onclick=async()=>{if(mode!=='video')return;stopPlay();try{busy.show
   if(plan.kind==='copy'){const c=S.clips[0],mp=MEDIA[c.media].mp,mux=muxer(null,{codec:mp.amux,numberOfChannels:mp.aCh,sampleRate:mp.aRate});copyAudioRange.done=false;await copyAudioRange(mux,MEDIA[c.media],c.in,c.out,0);mux.finalize();save(new Blob([mux.target.buffer],{type:'audio/mp4'}),baseName()+'_audio.m4a')}
   else{const cfg=await pickAudioEncoder(),mux=muxer(null,{codec:cfg.mux,numberOfChannels:2,sampleRate:48000});await encodeAudio(await mixAudio(48000),cfg,mux);mux.finalize();save(new Blob([mux.target.buffer],{type:'audio/mp4'}),baseName()+'_mix.m4a')}}
  catch(e){toast('Audio export failed: '+(e.message||e),7000)}finally{busy.hide()}};
-$('#grab').onclick=async()=>{const cs=currentSource();if(!cs)return;stopPlay();await ensureFonts();const o=outSize(),cv=document.createElement('canvas');render(cv,cs.src,cs.w,cs.h,0,S,{W:o.w,H:o.h,time:seqT,dur:seqDur(),seed:3});
+$('#grab').onclick=async()=>{const cs=currentSource();if(!cs)return;stopPlay();await ensureFonts();const o=outSize(),cv=document.createElement('canvas');const fz=mode==='video'?frameState(cs.a?cs.a.i:-1,seqT):{st:S,tr:null};render(cv,cs.src,cs.w,cs.h,0,fz.st,{W:o.w,H:o.h,time:seqT,dur:seqDur(),seed:3,tr:fz.tr});
  save(await new Promise(r=>cv.toBlob(r,'image/png')),baseName()+'_'+fmtT(seqT).replace(/[:.]/g,'-')+'.png')};
 
 window.__app={openFiles,addClips,get S(){return S},set S(v){S=v;syncUI();draw()},MEDIA,exportCopy,exportRender,mixAudio,setSeq,draw,commit,loadMedia,syncUI,get seqT(){return seqT}};
