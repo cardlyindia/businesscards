@@ -2995,15 +2995,15 @@ var src_default = GIFEncoder;
    </div>
    <!-- EXPORT -->
    <div class="pane" data-pane="export">
-    <div class="grp ionly"><h3>Image</h3>
+    <div class="grp ionly"><h3>Image</h3><label class="field"><span>Made for</span><select id="iplat"></select></label><p class="note" id="ipNote"></p>
      <div class="two"><label class="field"><span>Format</span><select id="fmt"><option value="png">PNG (lossless)</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select></label>
       <label class="field"><span>Quality <output id="qv">100%</output></span><input type="range" id="q" min="70" max="100" value="100" disabled></label></div>
      <button class="pri" id="expImg">Export image</button>
      <button id="batchBtn">Batch: apply this edit to many images (.zip)…</button><input type="file" id="batchFile" accept="image/*" multiple hidden>
     </div>
     <div class="grp vonly"><h3>Video</h3>
-     <label class="field"><span>Mode</span><select id="vmode"><option value="render">Render all edits (H.264 up to 4K)</option><option value="copy">Lossless copy: trim/join only, no re-encode</option></select></label>
-     <div class="two" id="vqWrap"><label class="field"><span>Quality</span><select id="vq"><option value="0.42">Visually lossless</option><option value="0.24" selected>Very high</option><option value="0.14">High (smaller)</option></select></label>
+     <label class="field"><span>Made for</span><select id="vplat"></select></label><div class="out" id="vpSpec"></div><label class="field"><span>Mode</span><select id="vmode"><option value="render">Render all edits (H.264 up to 4K)</option><option value="copy">Lossless copy: trim/join only, no re-encode</option></select></label>
+     <div class="two" id="vqWrap"><label class="field"><span>Quality</span><select id="vq"><option value="plat">Platform recommended (set by "Made for")</option><option value="0.42">Visually lossless</option><option value="0.24" selected>Very high</option><option value="0.14">High (smaller)</option></select></label>
       <label class="field"><span>Frame rate</span><select id="vfps"><option value="0">Same as source</option><option value="24">24</option><option value="25">25</option><option value="30">30</option><option value="50">50</option><option value="60">60</option></select></label></div>
      <label class="chk"><input type="checkbox" id="mute"> Export without audio</label>
      <p class="note" id="vNote"></p>
@@ -3309,7 +3309,7 @@ $('#autoLv').onclick=()=>{const cs=currentSource();if(!cs)return;const t=tmp('au
 function rotate(d){S.rot=((S.rot+d)%360+360)%360;S.crop=null;draw();commit()}
 $('#rotL').onclick=()=>rotate(-90);$('#rotR').onclick=()=>rotate(90);$('#flipH').onclick=()=>{S.flipH=!S.flipH;draw();commit()};$('#flipV').onclick=()=>{S.flipV=!S.flipV;draw();commit()};
 $('#outW').addEventListener('change',e=>{let v=Math.round(+e.target.value||0);if(v&&mode==='video')v=even(v);S.outW=v>0?v:0;syncUI();draw();commit()});
-function updateInfo(){const m=baseMedia();if(!m)return;const o=outSize(),up=o.w>o.Ow+1;$('#sizeNote').textContent=up?`Upscaling past the source (${Math.round(o.Ow)} px wide) adds pixels, not detail.`:S.outW?'Resized with high-quality resampling.':'Exporting at the original pixel size.';$('#sizeNote').className='note'+(up?' warn':'');
+function updateInfo(){const m=baseMedia();if(!m)return;if(mode==='video'){if(!playing)vNote()}else ipNote();const o=outSize(),up=o.w>o.Ow+1;$('#sizeNote').textContent=up?`Upscaling past the source (${Math.round(o.Ow)} px wide) adds pixels, not detail.`:S.outW?'Resized with high-quality resampling.':'Exporting at the original pixel size.';$('#sizeNote').className='note'+(up?' warn':'');
  const L=[`<span>Source <b>${m.w} × ${m.h}</b></span>`,`<span>Output <b>${o.w} × ${o.h}</b>${o.w>=3800?' (4K)':''}</span>`];if(mode==='video')L.push(`<span>Length <b>${fmtT(seqDur())}</b> · ${S.clips.length} clip${S.clips.length>1?'s':''}</span>`);$('#outInfo').innerHTML=L.join('')}
 const cropEl=$('#crop');function cropUI(){cropEl.classList.toggle('hide',!cropMode);$('#cropActs').classList.toggle('hide',!cropMode);$('#cropBtn').classList.toggle('on',cropMode)}
 function cropG(){const cs=currentSource();return geom(cs.w,cs.h,0,S)}
@@ -3482,7 +3482,7 @@ const isDefaultLook=()=>{const a={},b={};for(const k in DEF){if(['clips','image'
 async function renderImageTo(m,st,W,H){const cv=document.createElement('canvas');await ensureFonts();render(cv,m.src,m.w,m.h,0,st,{W,H});return cv}
 $('#expImg').onclick=async()=>{const m=MEDIA[S.image];if(!m)return;const fmt=$('#fmt').value,mime='image/'+fmt,ext=fmt==='jpeg'?'jpg':fmt;
  if(isDefaultLook()&&m.file.type===mime){save(m.file,baseName()+'_original.'+ext);toast('No edits: saved the original file byte-for-byte');return}
- const o=outSize(),cv=await renderImageTo(m,S,o.w,o.h),blob=await new Promise(r=>cv.toBlob(r,mime,fmt==='png'?undefined:+$('#q').value/100));if(!blob){toast('Export failed: image too large for this browser');return}save(blob,baseName()+'_edit.'+ext)};
+ const o=outSize(),cv=await renderImageTo(m,S,o.w,o.h);let q=+$('#q').value/100,blob=await new Promise(r=>cv.toBlob(r,mime,fmt==='png'?undefined:q));const mx=iplat().maxBytes;while(mx&&blob&&blob.size>mx&&fmt!=='png'&&q>.6){q-=.03;blob=await new Promise(r=>cv.toBlob(r,mime,q))}if(mx&&blob&&blob.size<=mx&&q<+$('#q').value/100)toast('Quality set to '+Math.round(q*100)+'% to stay under '+(mx/1e6)+' MB');if(!blob){toast('Export failed: image too large for this browser');return}save(blob,baseName()+'_edit.'+ext)};
 $('#batchBtn').onclick=()=>$('#batchFile').click();
 $('#batchFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;const fmt=$('#fmt').value,mime='image/'+fmt,ext=fmt==='jpeg'?'jpg':fmt,zip={};busy.show('Batch processing…');
  try{for(let i=0;i<files.length;i++){if(cancelFlag)throw new Error('Cancelled');const f=files[i],b=await createImageBitmap(f),m={src:b,w:b.width,h:b.height};
@@ -3494,9 +3494,48 @@ function vNote(){if(mode!=='video')return;const n=$('#vNote'),md=$('#vmode').val
  if(!('VideoEncoder' in window)){n.className='note warn';n.textContent='This browser lacks WebCodecs. Use Chrome or Edge to export video.';return}
  const bad=S.clips.map(c=>MEDIA[c.media]).find(m=>m.kind==='video'&&!m.mp);if(bad){n.className='note warn';n.textContent=`${bad.name}: ${bad.mpErr}. Remove it or convert it to MP4.`;return}
  if(md==='copy'){const why=copyBlocker();n.className='note '+(why?'warn':'ok');n.textContent=why?'Lossless copy unavailable: '+why+'. Use Render.':'Original video and audio packets are copied untouched. Cuts snap back to the nearest keyframe.'}
- else{const o=outSize(),fps=+$('#vfps').value||fps0();n.className='note';n.textContent=`H.264 ${o.w}×${o.h} at ${fps.toFixed(fps%1?2:0)} fps, about ${(bitrateFor(o.w,o.h,fps)/1e6).toFixed(0)} Mbps. ${audioPlan().note}`}}
+ else{const{o,fps,br,size,P}=specLine(),m=baseMedia(),warn=[];n.className='note';
+  if(P.lim&&size>P.lim)warn.push(`Estimated ${(size/1e6).toFixed(0)} MB is over this platform's ${(P.lim/1e6).toFixed(0)} MB limit: shorten the video or pick a smaller preset.`);
+  if(P.maxDur&&seqDur()>P.maxDur)warn.push(`Longer than ${P.maxDur/60} minutes, so it may not be treated as a Short.`);
+  if(m&&o.w>m.w*1.05&&!/yt4k|yt1440/.test($('#vplat').value))warn.push('Upscaled from a smaller source.');
+  n.textContent=`${audioPlan().note}${warn.length?' ⚠ '+warn.join(' '):''}`;if(warn.length)n.className='note warn'}
+ const{o,fps,br,size,P}=specLine();$('#vpSpec').innerHTML=[`<span>Video <b>${o.w}×${o.h}</b> · <b>${fps.toFixed(fps%1?2:0)} fps</b> constant · H.264 High L${(parseInt(avcLevel(o.w,o.h,fps),16)/10).toFixed(1)}</span>`,`<span>Bitrate <b>${(br/1e6).toFixed(1)} Mbps</b> VBR · keyframe every 2 s · 4:2:0</span>`,(audioPlan().kind==='copy'?`<span>Audio <b>original track copied</b> (no re-encode)</span>`:audioPlan().kind==='none'?`<span>Audio <b>none</b></span>`:`<span>Audio <b>AAC 48 kHz stereo ${Math.min(320,audioKbps())} kbps</b></span>`),`<span>Estimated file <b>${size>1e9?(size/1e9).toFixed(2)+' GB':(size/1e6).toFixed(0)+' MB'}</b> for ${fmtT(seqDur())}</span>`,P.tip?`<span class="note">${esc(P.tip)}</span>`:''].join('')}
 $('#vmode').onchange=vNote;$('#vq').onchange=vNote;$('#vfps').onchange=vNote;$('#mute').onchange=vNote;
-function bitrateFor(W,H,fps){return Math.min(160e6,Math.max(4e6,Math.round(W*H*Math.min(fps,60)*+$('#vq').value)))}
+/* Platform presets. Bitrates follow each platform's published upload guidance, aimed at the top of the range so the platform's own re-encode has the most to work with. */
+const VPLAT=[
+ ['custom','Custom (use Frame tab settings)',{}],
+ ['master','Master / archive (source size, visually lossless)',{bpp:.42,ab:320,fpsMax:120}],
+ ['yt4k','YouTube 4K 16:9 (3840×2160)',{r:16/9,w:3840,mb:[45,68],ab:384,lim:256e9,tip:'YouTube serves its best-quality VP9/AV1 streams to 4K uploads, so even 1080p footage often looks sharper uploaded at 4K.'}],
+ ['yt1440','YouTube 1440p 16:9 (2560×1440)',{r:16/9,w:2560,mb:[24,36],ab:384,tip:'1440p uploads also get YouTube\'s higher-quality VP9 encode, a good middle ground for 1080p sources.'}],
+ ['yt1080','YouTube 1080p 16:9',{r:16/9,w:1920,mb:[12,18],ab:384}],
+ ['shorts','YouTube Shorts 9:16 (1080×1920)',{r:9/16,w:1080,mb:[12,18],ab:320,maxDur:180}],
+ ['reels','Instagram Reels 9:16 (1080×1920)',{r:9/16,w:1080,mb:[10,14],ab:256,fps:30,lim:4e9,tip:'In the Instagram app turn on Settings › Data usage and media quality › "Upload at highest quality". Instagram plays Reels at 1080p, so 4K brings no benefit.'}],
+ ['igfeed','Instagram feed 4:5 (1080×1350)',{r:4/5,w:1080,mb:[10,14],ab:256,fps:30,lim:4e9}],
+ ['igstory','Instagram / Facebook Story 9:16',{r:9/16,w:1080,mb:[10,14],ab:256,fps:30,lim:4e9,tip:'Keep text and logos inside the middle 1080×1420 area; the top and bottom are covered by the app\'s buttons.'}],
+ ['tiktok','TikTok 9:16 (1080×1920)',{r:9/16,w:1080,mb:[10,14],ab:256,fps:30,tip:'Turn on "Allow high-quality uploads" in TikTok\'s settings before posting.'}],
+ ['fb','Facebook feed 16:9 1080p',{r:16/9,w:1920,mb:[10,14],ab:256,lim:10e9}],
+ ['fbv','Facebook feed 4:5 (1080×1350)',{r:4/5,w:1080,mb:[10,14],ab:256,lim:10e9}],
+ ['x','X (Twitter) 16:9 1080p',{r:16/9,w:1920,mb:[10,14],ab:256,lim:512e6,tip:'X limits uploads to 512 MB on most accounts.'}],
+ ['linkedin','LinkedIn 16:9 1080p',{r:16/9,w:1920,mb:[10,14],ab:256,fps:30,lim:5e9}],
+ ['whatsapp','WhatsApp status / share (720×1280, small)',{r:9/16,w:720,mb:[3.5,5],ab:128,fps:30,lim:64e6,tip:'Choose the HD option when sending in WhatsApp, or it is compressed again.'}],
+ ['tv','4K TV / big screen (3840×2160)',{r:16/9,w:3840,mb:[50,70],ab:320,tip:'H.264 High profile, level 5.1/5.2: plays from a USB stick on most smart TVs.'}],
+ ['universal','Plays on every device (1080p, H.264 level 4.0)',{r:0,w:1920,mb:[10,10],ab:256,fps:30,fit:true,tip:'Conservative settings for old phones, laptops, projectors and messaging apps.'}]];
+const IPLAT=[['custom','Custom (Frame tab)',{}],['igpost','Instagram post 4:5 (1080×1350)',{r:4/5,w:1080,fmt:'jpeg',q:95}],['igsq','Instagram square (1080×1080)',{r:1,w:1080,fmt:'jpeg',q:95}],['igstory','Instagram / WhatsApp story (1080×1920)',{r:9/16,w:1080,fmt:'jpeg',q:95}],
+ ['ytthumb','YouTube thumbnail (1280×720, under 2 MB)',{r:16/9,w:1280,fmt:'jpeg',q:95,maxBytes:2e6}],['ytbanner','YouTube channel banner (2560×1440)',{r:16/9,w:2560,fmt:'jpeg',q:95,maxBytes:6e6}],['x','X / Twitter post (1600×900)',{r:16/9,w:1600,fmt:'jpeg',q:95}],
+ ['linkedin','LinkedIn post (1200×1200)',{r:1,w:1200,fmt:'jpeg',q:95}],['fbcover','Facebook cover (1640×624)',{r:1640/624,w:1640,fmt:'jpeg',q:95}],['wallpaper4k','4K wallpaper (3840×2160)',{r:16/9,w:3840,fmt:'png'}],['print','Print / master (original size, PNG)',{r:0,w:0,fmt:'png'}]];
+$('#vplat').innerHTML=VPLAT.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');$('#iplat').innerHTML=IPLAT.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
+const vplat=()=>VPLAT.find(p=>p[0]===$('#vplat').value)[2],iplat=()=>IPLAT.find(p=>p[0]===$('#iplat').value)[2];
+function applyFrame(P){if(P.r===undefined)return;if(P.r===0&&!P.fit){S.frame.ratio=0}else if(P.r){S.frame.ratio=P.r;if(S.frame.mode==='black'||!S.frame.mode)S.frame.mode='blur'}else S.frame.ratio=0;S.outW=P.w||0;syncUI();draw();commit()}
+$('#vplat').onchange=()=>{const P=vplat(),k=$('#vplat').value;if(k==='master'){S.outW=0;syncUI();draw();commit()}else applyFrame(P);
+ $('#vfps').value=P.fps?String(P.fps):'0';$('#vq').value=k==='custom'?'0.24':k==='master'?'0.42':'plat';$('#vmode').value='render';vNote()};
+$('#iplat').onchange=()=>{const P=iplat();applyFrame(P);if(P.fmt){$('#fmt').value=P.fmt;$('#q').value=P.q||100;$('#qv').textContent=$('#q').value+'%';$('#q').disabled=P.fmt==='png'}ipNote()};
+function ipNote(){const P=iplat(),o=outSize(),m=baseMedia();$('#ipNote').textContent=P.w?`${o.w}×${o.h} ${P.fmt==='png'?'PNG':'JPEG '+(P.q||100)+'%'}${P.maxBytes?', kept under '+(P.maxBytes/1e6)+' MB':''}${m&&o.w>m.w+1?'. Note: upscaled from a smaller source.':''}`:''}
+function exportFps(){const P=vplat(),src=fps0();let f=+$('#vfps').value||src;if(P.fpsMax)f=Math.min(f,P.fpsMax);else f=Math.min(f,60);return Math.round(f*1000)/1000}
+function bitrateFor(W,H,fps){const P=vplat();if($('#vq').value==='plat'&&P.mb){const hi=fps>32,base=P.mb[hi?1:0],ref=(P.w||1920)*((P.w||1920)/(P.r||16/9));return Math.round(Math.max(2e6,base*1e6*clamp(W*H/ref,.5,1.5)))}
+ return Math.min(160e6,Math.max(4e6,Math.round(W*H*Math.min(fps,60)*(+$('#vq').value||.24))))}
+const audioKbps=()=>(vplat().ab||256);
+function avcLevel(W,H,fps){const mbs=Math.ceil(W/16)*Math.ceil(H/16),rate=mbs*fps;const L=[[8192,245760,'28'],[8704,522240,'2a'],[22080,589824,'32'],[36864,983040,'33'],[36864,2073600,'34'],[139264,4177920,'3c']];for(const[m,r,c]of L)if(mbs<=m&&rate<=r)return c;return'3c'}
+function specLine(){const P=vplat(),o=outSize(),fps=exportFps(),br=bitrateFor(o.w,o.h,fps),D=seqDur(),size=(br+audioKbps()*1000)*D/8;return{o,fps,br,size,P}}
 function copyBlocker(){if(!isDefaultLook())return'looks, text, watermarks or reframing are applied';const ms=S.clips.map(c=>MEDIA[c.media]);if(ms.some(m=>m.kind!=='video'))return'the timeline contains a still image';
  if(S.clips.some(c=>c.speed!==1))return'a clip has a speed change';if(S.clips.some(c=>c.vol!==100||c.muted)&&!$('#mute').checked)return'a clip volume was changed';if(S.audio.length&&!$('#mute').checked)return'music/voice tracks are added';
  const a=ms[0].mp;if(!a?.mux)return'unsupported codec';for(const m of ms){const b=m.mp;if(b.vt.codec!==a.vt.codec||b.rawW!==a.rawW||b.rawH!==a.rawH||String(b.vdesc)!==String(a.vdesc)||b.rot!==a.rot)return'the clips were recorded with different settings';
@@ -3525,7 +3564,7 @@ async function exportCopy(){const why=copyBlocker();if(why)throw new Error(why);
    if(i%200===0){busy.p((done+(i-si)/(last-si+1))/total,`Clip ${done+1}/${total}`);await sleep(0)}}
   if(aOn&&mp.at)await copyAudioRange(mux,m,(base-mp.v0)/ts,(base-mp.v0)/ts+end,off);off+=end;done++}
  mux.finalize();busy.hide();save(new Blob([mux.target.buffer],{type:'video/mp4'}),baseName()+(S.clips.length>1?'_joined':'_trim')+'.mp4');if(snapped)toast('Saved losslessly. Cut points snapped back to the nearest keyframes.',6000)}
-async function pickEncoder(W,H,fps,br){const opts=W*H>2228224?['avc1.640034','avc1.640033','avc1.640032']:['avc1.640033','avc1.640028','avc1.4d0033','avc1.42003e'];
+async function pickEncoder(W,H,fps,br){const lv=avcLevel(W,H,fps),all=['28','2a','32','33','34','3c'],opts=all.slice(all.indexOf(lv)).map(l=>'avc1.6400'+l).concat(['avc1.4d0033','avc1.42003e']);
  for(const codec of opts)for(const hw of['prefer-hardware','no-preference']){const cfg={codec,width:W,height:H,bitrate:br,framerate:fps,latencyMode:'quality',bitrateMode:'variable',hardwareAcceleration:hw,avc:{format:'avc'}};
   try{const r=await VideoEncoder.isConfigSupported(cfg);if(r.supported)return cfg}catch(e){}}throw new Error(`No H.264 encoder for ${W}×${H} in this browser`)}
 /* decode one clip and call onFrame(frame, sourceTimeSec) in order */
@@ -3537,7 +3576,7 @@ async function decodeClip(c,onFrame){const m=MEDIA[c.media],mp=m.mp,vs=mp.vs,ts=
   dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(s.cts/ts*1e6),duration:Math.round(s.duration/ts*1e6),data:await rd(i)}))}
  await dec.flush();await pend;dec.close();if(err)throw err}
 async function exportRender(kind){const isGif=kind==='gif',D=seqDur();busy.show(isGif?'Rendering GIF…':'Rendering video…');
- let{w:W,h:H}=outSize();let fps=+$('#vfps').value||fps0();if(isGif){fps=+$('#gifF').value;const gw=+$('#gifW').value;H=Math.round(H*gw/W/2)*2;W=gw}
+ let{w:W,h:H}=outSize();let fps=exportFps();if(isGif){fps=+$('#gifF').value;const gw=+$('#gifW').value;H=Math.round(H*gw/W/2)*2;W=gw}
  fps=Math.round(fps*1000)/1000;const total=Math.max(1,Math.round(D*fps));let enc=null,mux=null,gif=null,err=null;const plan=isGif?{kind:'none'}:audioPlan();
  let aCfg=null;if(plan.kind==='mix')aCfg=await pickAudioEncoder();else if(plan.kind==='copy'){const mp=MEDIA[S.clips[0].media].mp;aCfg={mux:mp.amux,sampleRate:mp.aRate,numberOfChannels:mp.aCh}}
  if(isGif)gif=gifenc.GIFEncoder();else{const br=bitrateFor(W,H,fps),ecfg=await pickEncoder(W,H,fps,br);mux=muxer({codec:'avc',width:W,height:H,frameRate:fps},aCfg?{codec:aCfg.mux,numberOfChannels:aCfg.numberOfChannels,sampleRate:aCfg.sampleRate}:null);
@@ -3562,7 +3601,7 @@ async function exportRender(kind){const isGif=kind==='gif',D=seqDur();busy.show(
  else if(plan.kind==='mix'){busy.p(1,'Mixing audio…');const buf=await mixAudio(48000);await encodeAudio(buf,aCfg,mux)}
  mux.finalize();busy.hide();save(new Blob([mux.target.buffer],{type:'video/mp4'}),baseName()+'_edit.mp4')}
 /* audio: decode, mix, encode */
-async function pickAudioEncoder(){for(const c of[{codec:'mp4a.40.2',mux:'aac'},{codec:'opus',mux:'opus'}]){const cfg={codec:c.codec,sampleRate:48000,numberOfChannels:2,bitrate:c.mux==='aac'?256000:192000};try{if((await AudioEncoder.isConfigSupported(cfg)).supported)return{...cfg,mux:c.mux}}catch(e){}}throw new Error('No audio encoder available. Tick "Export without audio".')}
+async function pickAudioEncoder(){for(const c of[{codec:'mp4a.40.2',mux:'aac'},{codec:'opus',mux:'opus'}]){const cfg={codec:c.codec,sampleRate:48000,numberOfChannels:2,bitrate:c.mux==='aac'?Math.min(320,audioKbps())*1000:Math.min(256,audioKbps())*1000};try{if((await AudioEncoder.isConfigSupported(cfg)).supported)return{...cfg,mux:c.mux}}catch(e){}}throw new Error('No audio encoder available. Tick "Export without audio".')}
 async function decodeClipAudio(m,from,to){const mp=m.mp;if(!mp?.at)return null;const ats=mp.as[0]?.timescale||mp.at.timescale,rd=makeReader(m.file,mp.as);
  const cfg={codec:mp.at.codec,sampleRate:mp.aRate,numberOfChannels:mp.aCh,description:mp.adesc};let ok=false;try{ok=(await AudioDecoder.isConfigSupported(cfg)).supported}catch(e){}
  if(!ok){const ab=await new OfflineAudioContext(2,1,48000).decodeAudioData(await m.file.arrayBuffer());const r=ab.sampleRate,a0=Math.floor(from*r),a1=Math.min(ab.length,Math.ceil(to*r)),out=[];for(let c=0;c<ab.numberOfChannels;c++)out.push(ab.getChannelData(c).slice(a0,a1));return{rate:r,ch:out}}
