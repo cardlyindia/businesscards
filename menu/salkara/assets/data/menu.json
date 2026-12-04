@@ -124,9 +124,9 @@
         { "en": "Chicken Al Faham Full", "ml": "ചിക്കൻ അൽ ഫഹം ഫുൾ", "price": 480, "photo": "al-faham", "popular": true },
         { "en": "Chicken Al Faham Half", "ml": "ചിക്കൻ അൽ ഫഹം ഹാഫ്", "price": 240, "photo": "al-faham" },
         { "en": "Chicken Al Faham Quarter", "ml": "ചിക്കൻ അൽ ഫഹം ക്വാർട്ടർ", "price": 140, "photo": "al-faham" },
-        { "en": "Peri Peri Al Faham Full", "ml": "പെരി പെരി അൽ ഫഹം ഫുൾ", "price": 500 },
-        { "en": "Peri Peri Al Faham Half", "ml": "പെരി പെരി അൽ ഫഹം ഹാഫ്", "price": 250 },
-        { "en": "Peri Peri Al Faham Quarter", "ml": "പെരി പെരി അൽ ഫഹം ക്വാർട്ടർ", "price": 140 }
+        { "en": "Peri Peri Al Faham Full", "ml": "പെരി പെരി അൽ ഫഹം ഫുൾ", "price": 520 },
+        { "en": "Peri Peri Al Faham Half", "ml": "പെരി പെരി അൽ ഫഹം ഹാഫ്", "price": 260 },
+        { "en": "Peri Peri Al Faham Quarter", "ml": "പെരി പെരി അൽ ഫഹം ക്വാർട്ടർ", "price": 150 }
       ]
     },
     {
