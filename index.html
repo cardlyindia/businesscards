@@ -1,994 +1,477 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardly Directory | All Cards, Menus, Sites &amp; Apps</title>
+<meta name="description" content="Searchable directory of every Cardly digital business card, QR menu, mini website and web app hosted on cardly.in.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d17">
 
-    <!-- Primary Meta Tags -->
-    <title>Cardly | NFC Business Cards, QR Menus with KOT Ordering, Privacy & Car Cards</title>
-    <meta name="title" content="Cardly | NFC Business Cards, QR Menus with KOT Ordering, Privacy & Car Cards">
-    <meta name="description" content="Digital Business Cards, NFC Smart Cards, Smart QR Menus with live bill estimate & KOT kitchen ordering, Google Review Cards, Interactive PDF Visiting Cards, Social Media Hub Cards, Encrypted Privacy Cards and Smart Car Cards for professionals, businesses and car owners across India.">
-    <meta name="keywords" content="Digital Business Card, NFC Business Card, Smart Visiting Card, Restaurant QR Menu, QR Ordering, KOT System, Kitchen Order Ticket, Digital Menu, Google Review Card, QR Business Card, Digital Identity, Business Profile, Portfolio Website, Digital Catalog, Contactless Menu, Restaurant Menu QR, Business Branding, Encrypted Business Card, Private Digital Card, Car Card, Car Parking QR Card, Vehicle Contact Card">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0E1420">
-    <link rel="canonical" href="https://cardly.in/">
+<!--
+  ================================================================
+  HOW TO ADD A NEW SITE
+  ----------------------------------------------------------------
+  Edit the JSON inside <script id="cardly-data"> just below.
+  Add one object to "sites":
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cardly.in/">
-    <meta property="og:site_name" content="Cardly">
-    <meta property="og:title" content="Cardly | NFC Business Cards, Smart QR Menus & Privacy Cards">
-    <meta property="og:description" content="NFC business cards, Smart QR Menus with KOT ordering, Google Review Cards, Encrypted Privacy Cards and Smart Car Cards.">
-    <meta property="og:image" content="https://cardly.in/v2/images/unnamed.jpg">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@cardlynfc">
-    <meta name="twitter:title" content="Cardly | NFC Business Cards & Digital Identity Solutions">
-    <meta name="twitter:description" content="NFC business cards, Smart QR Menus with KOT ordering, Google Review Cards, Encrypted Privacy Cards and Smart Car Cards.">
-    <meta name="twitter:image" content="https://cardly.in/v2/images/unnamed.jpg">
-
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="v2/public/favicon.svg">
-    <link rel="manifest" href="v2/public/manifest.json">
-
-    <!-- Fonts: Geist + Geist Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Cardly",
-      "url": "https://cardly.in/",
-      "logo": "https://cardly.in/v2/public/favicon.svg",
-      "email": "cardlyindia@gmail.com",
-      "sameAs": ["https://www.instagram.com/cardlynfc/"],
-      "description": "Digital Business Cards, NFC Smart Cards, Smart QR Menus with KOT ordering, Google Review Cards, Encrypted Privacy Cards, Smart Car Cards and Digital Identity Solutions."
+      "path": "folder/",              // folder in the repo (or "folder/page.html")
+      "name": "Display Name",
+      "summary": "One line about what it is",
+      "category": "retail",           // must match a "categories[].id"
+      "location": "Vithura",          // optional
+      "tags": ["shoes", "bags"],      // optional, helps search
+      "icon": "folder/logo.png"       // optional: logo/photo path in the repo
+                                      // (or a full https:// URL); initials are
+                                      // shown if missing or it fails to load
     }
-    </script>
 
-    <!-- Theme preamble: dark by default -->
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('theme');
-                document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+  Optional: "status": "archive" marks old/duplicate versions,
+            "url": "https://..." for an external link instead of a path.
+  Keep the JSON valid (double quotes, commas between objects).
+  ================================================================
+-->
+<script type="application/json" id="cardly-data">
+{
+  "siteName": "Cardly",
+  "domain": "cardly.in",
+  "updated": "2026-12-05",
+  "categories": [
+    { "id": "apps",    "title": "Apps & Utilities",              "icon": "⚡", "color": "#00d4ff", "blurb": "Browser-based tools that run fully on-device." },
+    { "id": "menus",   "title": "QR Menus & Food",               "icon": "🍽️", "color": "#ff7a45", "blurb": "Restaurant menus, bakeries and caterers." },
+    { "id": "retail",  "title": "Shops & Retail",                "icon": "🛍️", "color": "#ff4fa3", "blurb": "Textiles, jewellery, footwear, electronics and supermarkets." },
+    { "id": "stay",    "title": "Hotels, Stays & Venues",        "icon": "🏨", "color": "#ffc531", "blurb": "Hotels, homestays, tourist homes and event venues." },
+    { "id": "build",   "title": "Construction, Interiors & Industry", "icon": "🏗️", "color": "#8b5cf6", "blurb": "Builders, interiors, hardware, metals and manufacturing." },
+    { "id": "biz",     "title": "Companies & Websites",          "icon": "🌐", "color": "#2dd4bf", "blurb": "Full company websites and corporate cards." },
+    { "id": "health",  "title": "Health & Care",                 "icon": "🩺", "color": "#4ade80", "blurb": "Clinics, doctors, ambulance and beauty care." },
+    { "id": "events",  "title": "Events, Artists & Entertainment","icon": "🎤", "color": "#f43f5e", "blurb": "Ticketing, weddings, catering, performers and artists." },
+    { "id": "people",  "title": "Professional & Personal Cards", "icon": "👤", "color": "#60a5fa", "blurb": "Individual digital business cards." },
+    { "id": "homes",   "title": "Home Name Cards",               "icon": "🏡", "color": "#a3e635", "blurb": "\"Welcome to our sweet home\" family contact cards." },
+    { "id": "invites", "title": "Invitations & Brochures",       "icon": "💌", "color": "#e879f9", "blurb": "Digital invitations and PDF brochure viewers." },
+    { "id": "archive", "title": "Archive & Drafts",              "icon": "🗂️", "color": "#94a3b8", "blurb": "Older versions, copies and test pages kept in the repo." }
+  ],
+  "sites": [
+    { "path": "", "icon": "v2/public/favicon.svg",                     "name": "Cardly Home",               "summary": "Main Cardly site: NFC business cards, QR menus with KOT ordering, privacy & car cards.", "category": "biz", "tags": ["home","nfc","products","order"] },
 
-    <style>
-        /* ---------- Tokens ---------- */
-        :root {
-            --cyan: #2DD4F0;
-            --violet: #8B5CF6;
-            --thermal: #FAFAF7;
-            --thermal-ink: #1C1C1A;
-            --ok: #3DD68C;
-            --font: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, Menlo, monospace;
+    { "path": "gym/", "icon": "gym/icons/icon-512.png",                 "name": "Cardly Gym",                "summary": "Free offline gym app with personalised workout plans, animated form guides and Indian diet plans.", "category": "apps", "tags": ["fitness","workout","diet","pwa","offline"] },
+    { "path": "pdf/", "icon": "pdf/favicon.svg",                 "name": "PDF OP",                    "summary": "31 PDF tools in the browser: merge, split, compress, convert, edit, sign, protect, OCR, translate.", "category": "apps", "tags": ["pdf","merge","compress","ocr","sign","tools"] },
+    { "path": "editor/", "icon": "editor/video/icons/icon-192.png",              "name": "TechCircuit Studio v2.3",   "summary": "In-browser video editor: record screen/camera, add titles, logo and music, export up to 4K.", "category": "apps", "tags": ["video","editor","screen recorder","4k"] },
+    { "path": "editor/video/", "icon": "editor/video/icons/icon-192.png",        "name": "TechCircuit Studio v2.4",   "summary": "Newer build of the in-browser video editor and screen recorder.", "category": "apps", "tags": ["video","editor","screen recorder"] },
+    { "path": "editor/pdf/", "icon": "editor/pdf/favicon.svg",          "name": "PDF OP (editor copy)",      "summary": "Copy of the PDF OP toolkit inside the editor folder.", "category": "apps", "tags": ["pdf","tools"] },
+    { "path": "car/1/", "icon": "car/pexels-yaroslav-shuraev-1834403.jpg",               "name": "Car Privacy Card",          "summary": "\"Am I blocking your way?\" car card: contact the owner without exposing their number.", "category": "apps", "tags": ["car","parking","privacy","qr"] },
+    { "path": "car/generator.html", "icon": "car/pexels-yaroslav-shuraev-1834403.jpg",   "name": "Car Card PIN Generator",    "summary": "AES encrypt/decrypt owner details with a 5-digit PIN for privacy car cards.", "category": "apps", "tags": ["car","aes","encryption","generator"] },
 
-            /* type scale (1.25 ratio) */
-            --t-xs: .8rem;
-            --t-sm: .9rem;
-            --t-base: 1.0625rem;
-            --t-lg: 1.25rem;
-            --t-xl: 1.6rem;
-            --t-2xl: clamp(2rem, 3.6vw, 2.75rem);
-            --t-hero: clamp(2.6rem, 6.4vw, 5.4rem);
+    { "path": "menu/salkara/", "icon": "menu/salkara/assets/img/icon-180.png",        "name": "Salkara",                   "summary": "Restaurant, cafeteria & juice hub: food menu, Google review, contact save, UPI pay.", "category": "menus", "location": "Vithura", "tags": ["restaurant","juice","menu","upi"] },
+    { "path": "menu/salkara/menu.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara — Searchable Menu","summary": "Breads, veg, chicken, Arabic, beef, fish, kuzhi mandi, juices, mojitos, shakes.", "category": "menus", "location": "Vithura", "tags": ["menu","mandi","juice"] },
+    { "path": "menu/salkara/pdf.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara — PDF Menu Card",   "summary": "Printable menu card viewer.", "category": "menus", "location": "Vithura", "tags": ["menu","pdf"] },
+    { "path": "abhinav/", "icon": "abhinav/food.png",             "name": "Abhinav Hotel",             "summary": "Hotel landing with veg, non-veg and juice parlour menus (web + PDF).", "category": "menus", "tags": ["hotel","restaurant","menu"] },
+    { "path": "menu/abhinav/", "icon": "menu/abhinav/images/food.png",        "name": "Abhinav Hotel — Menu",      "summary": "Full priced menu from 5:30 AM tea and dosa onwards, Malayalam + English.", "category": "menus", "tags": ["menu","breakfast","malayalam"] },
+    { "path": "menu/vstar/", "icon": "menu/vstar/biryani.png",          "name": "Vstar Caterers & Events",   "summary": "Catering menu: pulav, ghee rice, chicken/beef/egg biryani and more.", "category": "menus", "tags": ["catering","biryani","events"] },
+    { "path": "kunjuveettil/", "icon": "kunjuveettil/logo.jpeg",        "name": "Kunjuveettil Bakers",       "summary": "Bakery & juice hub digital card.", "category": "menus", "tags": ["bakery","juice"] },
+    { "path": "lakshmibakers/", "icon": "lakshmibakers/logo.png",       "name": "Lakshmi Bakers",            "summary": "FSSAI-registered bakery digital card.", "category": "menus", "tags": ["bakery","sweets"] },
+    { "path": "dinubakery/", "icon": "dinubakery/logo.png",          "name": "Dinu Bakery",               "summary": "Bakery since 1976, with UPI payments.", "category": "menus", "location": "Koppam", "tags": ["bakery","upi"] },
+    { "path": "royalgroup/",          "name": "Royal Group",               "summary": "Caterers & event organisers: catering, wedding planning, stage & arch decoration.", "category": "menus", "tags": ["catering","wedding","decoration"] },
 
-            --r-card: 16px;
-            --r-panel: 22px;
-            --r-btn: 10px;
-            --ease: cubic-bezier(.2, .7, .2, 1);
-        }
+    { "path": "rktvm/", "icon": "rktvm/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",               "name": "RK Wedding Mall — East Fort","summary": "Family shopping landmark website.", "category": "retail", "location": "Thiruvananthapuram", "tags": ["wedding","textiles","mall"] },
+    { "path": "rkvithura/", "icon": "rkvithura/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",           "name": "RK Wedding Mall — Vithura", "summary": "Family shopping website at Kalunk Junction.", "category": "retail", "location": "Vithura", "tags": ["wedding","textiles","mall"] },
+    { "path": "rkkaniyapuram/", "icon": "rkkaniyapuram/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",       "name": "RK Wedding Mall — Kaniyapuram","summary": "Family shopping website at Pallipuram.", "category": "retail", "location": "Kaniyapuram", "tags": ["wedding","textiles","mall"] },
+    { "path": "sheejas/", "icon": "sheejas/logo.png",             "name": "Sheejas Garments",          "summary": "Garment shop digital card.", "category": "retail", "location": "Vithura", "tags": ["clothing","garments"] },
+    { "path": "barcode/", "icon": "barcode/logo.jpg",             "name": "Barcode Clothings",         "summary": "Clothing store digital card.", "category": "retail", "location": "Vithura", "tags": ["clothing","fashion"] },
+    { "path": "classic-garments/", "icon": "classic-garments/images/logo.png",    "name": "Classic Garments",          "summary": "Wholesale & retail clothing, plus recharge and bill-payment services.", "category": "retail", "tags": ["clothing","wholesale","recharge"] },
+    { "path": "nilayil/", "icon": "nilayil/logo.png",             "name": "Nilayil — The Life Store",  "summary": "Shop picker: sportswear, shoes, chappals, umbrellas and bags.", "category": "retail", "tags": ["shoes","bags","umbrella"] },
+    { "path": "nilayil/vithura.html", "icon": "nilayil/logo.png", "name": "Nilayil Shoe Palace — Vithura","summary": "Branch digital card.", "category": "retail", "location": "Vithura", "tags": ["shoes","footwear"] },
+    { "path": "nilayil/aryanadu.html", "icon": "nilayil/logo.png","name": "Nilayil Shoe Palace — Aryanadu","summary": "Branch digital card.", "category": "retail", "location": "Aryanadu", "tags": ["shoes","footwear"] },
+    { "path": "maharaja/", "icon": "maharaja/logo.JPG",            "name": "Maharaja Studio & Silver Jewellery","summary": "Photo studio and silver jewellery, with reviews and UPI.", "category": "retail", "location": "Peroorkada", "tags": ["jewellery","silver","studio","photography"] },
+    { "path": "avm/", "icon": "avm/images/photo.jpg",                 "name": "AVM Jewellery",             "summary": "916 hallmark gold jewellery collections.", "category": "retail", "tags": ["gold","jewellery"] },
+    { "path": "poojatheertham/", "icon": "poojatheertham/images/photo.png",      "name": "Pooja Theertham",           "summary": "Branded mobiles, tablets and tech gadgets showroom.", "category": "retail", "location": "Vithura", "tags": ["mobiles","electronics","gadgets"] },
+    { "path": "amart/", "icon": "amart/logo.png",               "name": "A Mart",                    "summary": "Margin-free supermarket.", "category": "retail", "location": "Vithura", "tags": ["supermarket","grocery"] },
+    { "path": "a001/", "icon": "a001/images/photo.jpg",                "name": "SM Stores — Manoj Madhavan","summary": "Mobile recharge and stationery shop.", "category": "retail", "tags": ["stationery","recharge"] },
+    { "path": "comorebi/", "icon": "comorebi/images/logo.png",            "name": "Comorebi",                  "summary": "Handpicked spices from Ponmudi, Munnar and Idukki.", "category": "retail", "tags": ["spices","organic"] },
+    { "path": "dhanalakshmi/", "icon": "dhanalakshmi/logo.png",        "name": "Dhanalakshmi Exims",        "summary": "Traders for RCN, soya and cashew kernels.", "category": "retail", "tags": ["cashew","export","trading"] },
+    { "path": "chandracashews/contact.vcf","name": "Chandra Cashews (vCard)","summary": "Contact file only — no web page yet.", "category": "retail", "tags": ["cashew","vcf","contact"] },
 
-        [data-theme="dark"] {
-            --bg: #0E1420;
-            --panel: #161E2D;
-            --panel-2: #1E2838;
-            --ink: #E8EDF4;
-            --muted: #93A0B5;
-            --line: rgba(232, 237, 244, .1);
-            --card-face: linear-gradient(150deg, #232D40 0%, #151B28 70%);
-            --on-cyan: #04202A;
-        }
+    { "path": "chandrainn/", "icon": "chandrainn/smalllogo.png",          "name": "Chandra Inn",               "summary": "\"Stay Smart\" hotel digital card.", "category": "stay", "location": "Kollam", "tags": ["hotel","rooms"] },
+    { "path": "rohini-international/", "icon": "rohini-international/images/logo.jpg","name": "Hotel Rohini International","summary": "Luxury hotel with the flavours of Ponmudi hills.", "category": "stay", "location": "Ponmudi", "tags": ["hotel","luxury"] },
+    { "path": "ponmudidale/", "icon": "ponmudidale/roundedlogo.png",         "name": "Ponmudi Dale Homestay",     "summary": "Homestay digital card.", "category": "stay", "location": "Ponmudi", "tags": ["homestay","tourism"] },
+    { "path": "sooryatouristhome/", "icon": "sooryatouristhome/logo.png",   "name": "Soorya Tourist Home",       "summary": "Tourist home / lodge card.", "category": "stay", "tags": ["lodge","rooms"] },
+    { "path": "santhikrishna/", "icon": "santhikrishna/logo.jpg",       "name": "Santhikrishna Palace",      "summary": "Venue card with reviews and directions.", "category": "stay", "tags": ["venue","auditorium"] },
 
-        [data-theme="light"] {
-            --bg: #EEF1F5;
-            --panel: #FFFFFF;
-            --panel-2: #E3E8EF;
-            --ink: #0E1A2B;
-            --muted: #56627A;
-            --line: rgba(14, 26, 43, .12);
-            --card-face: linear-gradient(150deg, #1E2738 0%, #0F1520 70%);
-            --cyan: #0891B2;
-            --on-cyan: #FFFFFF;
-        }
+    { "path": "dreamhome/", "icon": "dreamhome/logo.jpg",           "name": "Dream Home Builders",       "summary": "Builders digital card.", "category": "build", "tags": ["builders","construction"] },
+    { "path": "sreeassociates/", "icon": "sreeassociates/logo.png",      "name": "Sree Associates",           "summary": "Engineers and developers.", "category": "build", "tags": ["engineers","construction"] },
+    { "path": "ssk/", "icon": "ssk/images/photo.jpg",                 "name": "SSK Constructions",         "summary": "Construction company card.", "category": "build", "tags": ["construction"] },
+    { "path": "drs/", "icon": "drs/images/logo.jpg",                 "name": "DRS Interlock",             "summary": "Concrete interlock brick and paver manufacturers.", "category": "build", "tags": ["interlock","pavers","bricks"] },
+    { "path": "thadathil/", "icon": "thadathil/images/photo.jpeg",           "name": "Thadathil Steels & Hardware","summary": "Cement, hardware and paint dealers.", "category": "build", "tags": ["cement","hardware","paint"] },
+    { "path": "leelametals/", "icon": "leelametals/logo.jpg",         "name": "Leela Metals",              "summary": "TMT bars, PVC/UPVC/CPVC pipes, water tanks.", "category": "build", "location": "Vithura", "tags": ["tmt","pipes","hardware"] },
+    { "path": "mahadeva/", "icon": "mahadeva/person.jpg",            "name": "Mahadeva Cement Moulding — Ajesh K","summary": "Cement moulding works.", "category": "build", "tags": ["cement","moulding"] },
+    { "path": "mahadevapower/", "icon": "mahadevapower/logo.jpg",       "name": "Mahadeva Power Solutions",  "summary": "Microtek, Amaron & Exide dealer; solar and lithium batteries since 2010.", "category": "build", "location": "Vithura", "tags": ["inverter","battery","solar"] },
+    { "path": "rohinirubbers/", "icon": "rohinirubbers/images/photo.jpg",       "name": "Rohini Rubbers — M.J. Vaisakh","summary": "Licensed rubber dealer.", "category": "build", "tags": ["rubber","trading"] },
+    { "path": "rhl001/", "icon": "rhl001/images/r1.jpeg",              "name": "Dhanya Saw Mill — Rahul RS","summary": "Timber business and saw mill.", "category": "build", "tags": ["timber","wood"] },
+    { "path": "jvs/", "icon": "jvs/images/photo.jpg",                 "name": "JVS Interiors — Jayaprakash VK","summary": "Interior design.", "category": "build", "tags": ["interiors"] },
+    { "path": "pooramhomes/", "icon": "pooramhomes/images/logo.jpg",         "name": "Pooram Homes — Rejith K S", "summary": "Interior designers.", "category": "build", "location": "Thiruvananthapuram", "tags": ["interiors","homes"] },
+    { "path": "sevencore/", "icon": "sevencore/logo.png",           "name": "Seven Core Interiors — Subash K Sathyan","summary": "Project manager card.", "category": "build", "location": "Haripad", "tags": ["interiors","project"] },
+    { "path": "sevens1/", "icon": "sevens1/logo.png",             "name": "Seven Core — Prasanth S",   "summary": "Project staff card.", "category": "build", "tags": ["interiors","project"] },
+    { "path": "vishnu/", "icon": "vishnu/images/photo.png",              "name": "MasterCraft — Vishnu NT",   "summary": "Carpentry, interior/exterior design and modular works.", "category": "build", "tags": ["carpentry","modular"] },
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-        body {
-            font-family: var(--font);
-            font-size: var(--t-base); 
-            line-height: 1.6;
-            background: var(--bg);
-            color: var(--ink);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            transition: background-color .3s, color .3s;
-        }
-        a { color: inherit; }
-        svg { display: block; }
-        button, input { font: inherit; color: inherit; }
-        :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+    { "path": "starvithura/", "icon": "starvithura/logo.jpg",         "name": "Star Creations (SAJEC)",    "summary": "Digital branding, marketing, web design, corporate video.", "category": "biz", "location": "Vithura", "tags": ["agency","marketing","web design"] },
+    { "path": "geoconsole/", "icon": "geoconsole/assets/images/logo1.svg",          "name": "GeoConsole",                "summary": "Geospatial data management: real-time mapping, analysis, 2D/3D visualisation.", "category": "biz", "tags": ["gis","maps","saas"] },
+    { "path": "web1/", "icon": "web1/images/logo.png",                "name": "CasCore Bio",               "summary": "CRISPR gene editing, diagnostics and cell therapy company website.", "category": "biz", "tags": ["biotech","crispr"] },
+    { "path": "indiamagister/", "icon": "indiamagister/images/logo.png",       "name": "India Magister",            "summary": "ISO 9001:2015 online learning platform for competitive exams.", "category": "biz", "tags": ["education","exams"] },
+    { "path": "botello/", "icon": "botello/LogoBlack.png",             "name": "Botello",                   "summary": "\"Your Corporate Avatar\" — business tech services.", "category": "biz", "tags": ["tech","startup"] },
+    { "path": "fist/", "icon": "fist/assets/images/profile/fist-square.jpg",                "name": "Fist Social",               "summary": "Digital branding, marketing and IT infrastructure support.", "category": "biz", "tags": ["agency","it"] },
+    { "path": "card/", "icon": "card/logo.jpg",                "name": "Cardly Demo — Saji Jacob",  "summary": "Sample card for Star Creations.", "category": "biz", "tags": ["demo","sample"] },
+    { "path": "c0001/", "icon": "c0001/logos.jpeg",               "name": "Raed Cabs — Shameer Al Hameed","summary": "Taxi service across Saudi Arabia from Riyadh.", "category": "biz", "location": "Riyadh", "tags": ["taxi","cabs","saudi"] },
 
-        .wrap { width: min(1160px, 90vw); margin: 0 auto; }
+    { "path": "draravindsdentalclinic/", "icon": "draravindsdentalclinic/logo.png","name": "Dr Aravind's Dental Clinic","summary": "Dental clinic with 10+ years' experience.", "category": "health", "location": "Vithura · Nedumangad", "tags": ["dentist","clinic"] },
+    { "path": "dr001/", "icon": "dr001/images/dranil.png",               "name": "Dr. Anil Kumar",            "summary": "Homeopathic doctor.", "category": "health", "tags": ["doctor","homeopathy"] },
+    { "path": "abhijith/", "icon": "abhijith/image1.jpg",            "name": "Abhijith JS — 24hr Ambulance","summary": "24-hour ambulance service.", "category": "health", "tags": ["ambulance","emergency"] },
+    { "path": "yameema/", "icon": "yameema/images/logo.jpeg",             "name": "Yameema Beauty Studio & Spa","summary": "Threading, waxing, facials, manicure for men and women.", "category": "health", "tags": ["beauty","spa","salon"] },
 
-        h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
-        h2 { font-size: var(--t-2xl); font-weight: 650; max-width: 18ch; }
-        h3 { font-size: var(--t-lg); font-weight: 700; letter-spacing: -.01em; }
-        .lede { color: var(--muted); font-size: var(--t-lg); line-height: 1.55; max-width: 56ch; }
-        .muted { color: var(--muted); }
+    { "path": "just4entertainment/", "icon": "just4entertainment/logo.png",  "name": "Just 4 Entertainment",      "summary": "Event ticketing powerhouse.", "category": "events", "tags": ["tickets","events"] },
+    { "path": "just4it/", "icon": "just4it/logo.png",             "name": "Just 4 Entertainment (alt)","summary": "Alternate version of the ticketing card.", "category": "events", "tags": ["tickets","events"] },
+    { "path": "shafeer/", "icon": "shafeer/photo.jpg",             "name": "Shafeer Khan",              "summary": "Event ticketing card with UPI.", "category": "events", "tags": ["tickets"] },
+    { "path": "royalwedding/", "icon": "royalwedding/photo.jpeg",        "name": "Royal Wedding Co. — Manu Mannoor","summary": "Wedding company card.", "category": "events", "tags": ["wedding","planner"] },
+    { "path": "aswin/", "icon": "aswin/photo.jpg",               "name": "Aswin Vijay",               "summary": "Magician, mentalist, Bigg Boss fame.", "category": "events", "tags": ["magician","artist"] },
+    { "path": "chitraiyer/", "icon": "chitraiyer/chithra1.jpg",          "name": "Chitra Iyer",               "summary": "Singer-performer, actor, animal welfare activist.", "category": "events", "tags": ["singer","actor"] },
+    { "path": "vvn/", "icon": "vvn/logo.png",                 "name": "Vineesh V Nair",            "summary": "Professional model & actor.", "category": "events", "tags": ["model","actor"] },
 
-        /* ---------- Buttons ---------- */
-        .btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 22px; border-radius: var(--r-btn);
-            font-weight: 650; font-size: var(--t-base); text-decoration: none;
-            border: 1px solid transparent; cursor: pointer;
-            transition: background-color .2s, border-color .2s, transform .15s;
-        }
-        .btn:active { transform: translateY(1px); }
-        .btn-primary { background: var(--cyan); color: var(--on-cyan); }
-        .btn-primary:hover { background: color-mix(in srgb, var(--cyan) 85%, white); }
-        .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
-        .btn-ghost:hover { border-color: var(--muted); }
-        .btn-sm { padding: 9px 16px; font-size: var(--t-sm); }
+    { "path": "rpillai/", "icon": "rpillai/logo.png",             "name": "Rajesh Pillai",             "summary": "Branch manager, FastDrive Cars Dubai.", "category": "people", "location": "Dubai", "tags": ["car rental","manager"] },
+    { "path": "nithin/",              "name": "Nithin Jaganath Narayanan", "summary": "Operations manager, Virtus Group.", "category": "people", "location": "Kuwait", "tags": ["dental","operations"] },
+    { "path": "cherin/", "icon": "cherin/cherin.jpg",              "name": "Cherin Eapen Moothedathu",  "summary": "Director, Moothedathu Exporters.", "category": "people", "tags": ["exporter","director"] },
+    { "path": "sanu/", "icon": "sanu/photo.jpeg",                "name": "Sanu Chandra Bose",         "summary": "Entrepreneur.", "category": "people", "location": "UAE", "tags": ["entrepreneur"] },
+    { "path": "bajoresadasivan/", "icon": "bajoresadasivan/logo.png",     "name": "Bajore Sadasivan",          "summary": "Chairman, Baj Education Trust.", "category": "people", "location": "Bangalore", "tags": ["education","chairman"] },
+    { "path": "aravind-ss/", "icon": "aravind-ss/images/photo.jpg",          "name": "Aravind SS",                "summary": "Canara Bank branch manager.", "category": "people", "tags": ["bank","manager"] },
+    { "path": "vipin/", "icon": "vipin/images/vipin.png",               "name": "Vipin B",                   "summary": "Director, Ananthapuram Pappad Cluster.", "category": "people", "tags": ["pappad","director"] },
+    { "path": "sh001/", "icon": "sh001/images/shibu.png",               "name": "Shibu Kumar",               "summary": "Courier, insurance and mobile recharge distribution.", "category": "people", "tags": ["courier","insurance"] },
+    { "path": "fa001/", "icon": "fa001/images/photo.png",               "name": "Fr. Geogy George",          "summary": "Clergy.", "category": "people", "tags": ["church","priest"] },
+    { "path": "parvathyar/", "icon": "parvathyar/images/photo.jpg",          "name": "Parvathy A R",              "summary": "Social worker and motivator.", "category": "people", "tags": ["social work","counselling"] },
+    { "path": "chittarbinu/", "icon": "chittarbinu/Binupf.jpg",         "name": "Chittattil Binu",           "summary": "Personal digital card.", "category": "people", "tags": ["personal"] },
 
-        .text-link {
-            color: var(--cyan); font-weight: 600; font-size: var(--t-sm);
-            text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-        }
-        .text-link:hover { text-decoration-thickness: 2px; }
+    { "path": "ssg/1/", "icon": "ssg/1/images/home.jpeg",  "name": "Grace Villa",            "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/2/", "icon": "ssg/2/images/h2.jpeg",  "name": "Shinu Jose Kurisinkal",  "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/3/", "icon": "ssg/3/3.jpeg",  "name": "Vaikundam",              "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/4/",  "name": "Adathimalayil Anil's House","summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/5/", "icon": "ssg/5/ssg5.jpeg",  "name": "Neelanjanam",            "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/6/", "icon": "ssg/6/ssg5.jpeg",  "name": "Ambalath House",         "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/7/", "icon": "ssg/7/pc1.png",  "name": "Vilayil Veedu",          "summary": "Family home contact card.", "category": "homes", "location": "Kottiyam", "tags": ["home"] },
+    { "path": "ssg/8/", "icon": "ssg/8/hm.jpeg",  "name": "Padma Bhavan (പത്മ ഭവൻ)", "summary": "Family home contact card.", "category": "homes", "tags": ["home","malayalam"] },
+    { "path": "ssg/9/", "icon": "ssg/9/hm2.jpeg",  "name": "Shameer TK",             "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/10/", "icon": "ssg/10/img.jpeg", "name": "Santhipurath House",     "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/11/", "icon": "ssg/11/Bgimage.jpg", "name": "Putheri",                "summary": "Greendale Villas, Poojapura.", "category": "homes", "location": "Thiruvananthapuram", "tags": ["home"] },
 
-        /* ---------- Nav ---------- */
-        .nav {
-            position: sticky; top: 0; z-index: 50;
-            background: color-mix(in srgb, var(--bg) 86%, transparent);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line);
-        }
-        .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
-        .logo {
-            display: inline-flex; align-items: center; gap: 10px;  font-weight: 700; font-size: 1.3rem; letter-spacing: -.04em; text-decoration: none;
-        }
-        .logo-mark {
-            width: 28px; height: 18px; border-radius: 4px; position: relative;
-            background: linear-gradient(135deg, var(--cyan), var(--violet));
-        }
-        .logo-mark::after {
-            content: ""; position: absolute; left: 5px; top: 5px; width: 7px; height: 6px;
-            border-radius: 1.5px; background: rgba(255, 255, 255, .75);
-        }
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-size: var(--t-sm); font-weight: 550; }
-        .nav-links a:hover { color: var(--ink); }
-        .nav-actions { display: flex; align-items: center; gap: 10px; }
-        .icon-btn {
-            width: 40px; height: 40px; border-radius: var(--r-btn);
-            display: inline-grid; place-items: center;
-            border: 1px solid var(--line); background: transparent; cursor: pointer;
-        }
-        .icon-btn:hover { border-color: var(--muted); }
-        .menu-btn { display: none; }
-        .mobile-menu { display: none; border-top: 1px solid var(--line); padding: 8px 0 16px; }
-        .mobile-menu.open { display: block; }
-        .mobile-menu a { display: block; padding: 12px 0; text-decoration: none; font-weight: 600; }
+    { "path": "i/a/",                 "name": "Marriage Invitation",       "summary": "Video wedding invitation with location and Instagram.", "category": "invites", "tags": ["wedding","invitation","video"] },
+    { "path": "i/b/", "icon": "i/b/bgimage.jpg",                 "name": "Invitation Redirect",       "summary": "Redirects to an external invitation page (SandhyaAjay).", "category": "invites", "tags": ["redirect","invitation"] },
+    { "path": "brochure/demo/",       "name": "Demo Brochure",             "summary": "PDF flip-brochure viewer demo.", "category": "invites", "tags": ["brochure","pdf"] },
+    { "path": "brochure/fox3d/",      "name": "3D PDF Brochure",           "summary": "3D flipbook PDF viewer.", "category": "invites", "tags": ["brochure","flipbook","3d"] },
 
-        /* ---------- Hero ---------- */
-        .hero { padding: clamp(56px, 9vw, 110px) 0 clamp(64px, 9vw, 120px); }
-        .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-        .hero h1 { font-size: var(--t-hero); font-weight: 700; letter-spacing: -.045em; line-height: 1; margin-bottom: 26px; }
-        .hero .lede { margin-bottom: 34px; }
-        .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-        .hero-note { margin-top: 26px; font-size: var(--t-sm); color: var(--muted);  }
+    { "path": "menu/salkara/index0.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara (index0)",      "summary": "Earlier copy of the Salkara landing.", "category": "archive", "status": "archive", "tags": ["salkara"] },
+    { "path": "menu/salkara_old/",    "name": "Salkara (old)",             "summary": "Previous Salkara landing page.", "category": "archive", "status": "archive", "tags": ["salkara"] },
+    { "path": "menu/salkara_old/web/","name": "Salkara Menu (old)",        "summary": "Previous full web menu.", "category": "archive", "status": "archive", "tags": ["salkara","menu"] },
+    { "path": "abhinav/menu.html", "icon": "abhinav/images/food.png",    "name": "Abhinav Menu (duplicate)",  "summary": "Duplicate of menu/abhinav.", "category": "archive", "status": "archive", "tags": ["abhinav","menu"] },
+    { "path": "rkvithura/old/", "icon": "rkvithura/old/logo.png",       "name": "RK Wedding Mall Vithura (old card)","summary": "Previous digital card version.", "category": "archive", "status": "archive", "tags": ["rk"] },
+    { "path": "starvithura/_old/", "icon": "starvithura/_old/images/logo.jpg",    "name": "Star Creations (old)",      "summary": "Previous Star Creations site.", "category": "archive", "status": "archive", "tags": ["star"] },
+    { "path": "rpillai/index copy.html", "icon": "rpillai/logo.png","name": "Rajesh Pillai (copy)",    "summary": "Backup copy of the card.", "category": "archive", "status": "archive", "tags": ["rpillai"] },
+    { "path": "ssg/5/index00.html", "icon": "ssg/5/ssg5.jpeg",   "name": "Ambalath House (draft)",    "summary": "Draft stored inside ssg/5.", "category": "archive", "status": "archive", "tags": ["home"] },
+    { "path": "fist copy/", "icon": "fist copy/assets/images/profile/fist-square.jpg",           "name": "Fist Social (copy)",        "summary": "Duplicate of fist/.", "category": "archive", "status": "archive", "tags": ["fist"] },
+    { "path": "_sample/", "icon": "_sample/images/logo.png",             "name": "Sample Template",           "summary": "India Magister-based template sample.", "category": "archive", "status": "archive", "tags": ["template"] },
+    { "path": "_blocked_jobulal/", "icon": "_blocked_jobulal/images/logo.png",    "name": "Jobulal T J (blocked)",     "summary": "Sree Sai Agencies card — disabled.", "category": "archive", "status": "archive", "tags": ["blocked"] },
+    { "path": "index_old.html", "icon": "assets/img/apple-touch-icon.png",       "name": "Old Home Page",             "summary": "Previous cardly.in home.", "category": "archive", "status": "archive", "tags": ["home"] },
+    { "path": "nosite.html", "icon": "assets/img/apple-touch-icon.png",          "name": "No-Site Page",              "summary": "Placeholder page.", "category": "archive", "status": "archive", "tags": ["placeholder"] },
+    { "path": "404.html", "icon": "assets/img/apple-touch-icon.png",             "name": "Root 404 Page",             "summary": "Current GitHub Pages 404.", "category": "archive", "status": "archive", "tags": ["404"] }
+  ]
+}
+</script>
 
-        /* The tap card */
-        .tap-stage { display: grid; justify-items: center; gap: 22px; }
-        .flip { width: min(400px, 100%); aspect-ratio: 85.6 / 54; perspective: 1400px; }
-        .flip-inner {
-            position: relative; width: 100%; height: 100%;
-            transform-style: preserve-3d;
-            transition: transform .9s var(--ease);
-            animation: arrive 1.1s var(--ease) backwards;
-        }
-        @keyframes arrive {
-            from { transform: translateY(30px) rotateX(18deg) rotateZ(-4deg); opacity: 0; }
-            to { transform: none; opacity: 1; }
-        }
-        .flip.is-open .flip-inner { transform: rotateY(180deg); }
-        .face {
-            position: absolute; inset: 0; border-radius: var(--r-card);
-            backface-visibility: hidden; -webkit-backface-visibility: hidden;
-            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06) inset;
-            overflow: hidden;
-        }
-        .face-front {
-            background: var(--card-face); color: #F2F5FA;
-            padding: 7% 7.5%; display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .face-front::before {
-            /* faint embossed sheen */
-            content: ""; position: absolute; inset: 0;
-            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .07) 48%, transparent 60%);
-        }
-        .card-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
-        .card-brand { font-weight: 700; letter-spacing: -.03em; font-size: 1.15rem; letter-spacing: -.01em; }
-        .card-nfc { color: var(--cyan); }
-        .card-chip { width: 46px; height: 35px; border-radius: 7px; background: linear-gradient(140deg, #D9DEE6, #8E97A6); opacity: .9; position: relative; }
-        .card-chip::after { content: ""; position: absolute; inset: 8px 12px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 3px; }
-        .card-name { font-weight: 650; font-size: 1.1rem; }
-        .card-role { font-size: .8rem; opacity: .65;  }
+<style>
+:root{
+  --bg:#0b0d17;--bg2:#12152a;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);
+  --text:#eef1ff;--muted:#9aa3c7;--radius:18px;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 15% 10%,rgba(0,212,255,.18),transparent 70%),
+             radial-gradient(35% 30% at 85% 5%,rgba(139,92,246,.22),transparent 70%),
+             radial-gradient(40% 40% at 70% 90%,rgba(255,79,163,.12),transparent 70%);}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
-        .ripple { position: absolute; right: 9%; top: 14%; width: 24px; height: 24px; pointer-events: none; }
-        .ripple span {
-            position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--cyan); opacity: 0;
-        }
-        .flip.is-tapping .ripple span { animation: ring 1s ease-out forwards; }
-        .flip.is-tapping .ripple span:nth-child(2) { animation-delay: .18s; }
-        @keyframes ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(4); opacity: 0; } }
+/* hero */
+header.hero{padding:56px 0 28px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#00d4ff,#8b5cf6);display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px}
+.code{font-size:13px;color:#ff4fa3;font-weight:700;letter-spacing:.2em;margin-top:22px}
+h1{font-size:clamp(32px,5.5vw,58px);line-height:1.05;font-weight:850;letter-spacing:-.03em;margin:10px 0 12px}
+h1 span{background:linear-gradient(90deg,#00d4ff,#8b5cf6 45%,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--text);font-size:15px;margin-right:4px}
 
-        .face-back {
-            transform: rotateY(180deg);
-            background: var(--panel); color: var(--ink);
-            border: 1px solid var(--line);
-            padding: 6% 7%; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-content: center;
-        }
-        .avatar {
-            grid-row: span 2; width: 64px; height: 64px; border-radius: 50%;
-            display: grid; place-items: center;  font-weight: 800; font-size: 1.3rem;
-            background: var(--panel-2); color: var(--cyan);
-        }
-        .back-name { font-weight: 700; font-size: 1.15rem; align-self: end; }
-        .back-role { color: var(--muted); font-size: var(--t-sm); align-self: start; }
-        .back-actions { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-        .back-actions span {
-            padding: 8px 12px; border-radius: 8px; font-size: var(--t-xs); font-weight: 600;
-            background: var(--panel-2);
-        }
-        .back-actions span:first-child { background: var(--cyan); color: var(--on-cyan); }
+/* sticky search */
+.bar{position:sticky;top:0;z-index:20;padding:14px 0;background:rgba(11,13,23,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 90px 14px 46px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.6}
+.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:600 12px var(--font);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.toggle{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.toggle button{font:600 13px var(--font);color:var(--muted);background:none;border:0;padding:10px 12px;border-radius:9px;cursor:pointer}
+.toggle button.on{background:rgba(255,255,255,.09);color:var(--text)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 13px var(--font);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--text)}
+.chip.on{color:#0b0d17;background:var(--c,#fff);border-color:transparent}
+.chip small{opacity:.7;margin-left:4px}
+.archsw{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none}
+.archsw input{accent-color:#8b5cf6;width:16px;height:16px}
 
-        .tap-btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 10px 18px; border-radius: 999px;
-            border: 1px dashed color-mix(in srgb, var(--cyan) 60%, transparent);
-            background: transparent; color: var(--cyan); font-weight: 600; font-size: var(--t-sm); cursor: pointer;
-        }
-        .tap-btn:hover { border-style: solid; }
+/* sections */
+main{padding:26px 0 70px}
+section.cat{margin-top:38px}
+.cathead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.caticon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.cathead h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.cathead p{color:var(--muted);font-size:14px}
+.cathead .count{margin-left:auto;font:700 13px var(--font);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:5px 11px;border-radius:999px}
 
-        /* ---------- Icons (Lucide) ---------- */
-        .ico { width: 20px; height: 20px; stroke-width: 1.75; flex-shrink: 0; display: block; }
-        .icon-btn .ico { width: 18px; height: 18px; }
-        .item-icon {
-            width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-            background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); margin-bottom: 6px;
-        }
-        .kot-list li { display: grid; grid-template-columns: 22px 1fr; gap: 4px 14px; }
-        .kot-list li .ico { color: var(--cyan); grid-row: span 2; margin-top: 3px; }
-        .reasons .ico { color: var(--cyan); margin-bottom: 10px; }
-        .pv-title { display: flex; align-items: center; gap: 12px; }
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--c),transparent)}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 7%,rgba(255,255,255,.03))}
+.card .top{display:flex;align-items:flex-start;gap:12px}
+.avatar{flex:none;position:relative;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#0b0d17;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff));overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.avatar.fit img{object-fit:contain;padding:4px}
+.card h3{font-size:16px;font-weight:700;line-height:1.3}
+.card .sum{color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.loc{font-size:12px;color:var(--c)}
+.path{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#6f78a0;margin-left:auto}
+.arch{font-size:11px;font-weight:700;color:#0b0d17;background:#94a3b8;border-radius:6px;padding:1px 6px}
+mark{background:rgba(255,197,49,.3);color:inherit;border-radius:3px;padding:0 1px}
 
-        /* ---------- Sections ---------- */
-        section.block { padding: clamp(72px, 9vw, 112px) 0; border-top: 1px solid var(--line); }
-        .block-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 56px; }
-        .block-head .lede { font-size: var(--t-base); }
+/* list view */
+body.list .grid{grid-template-columns:1fr;gap:6px}
+body.list .card{flex-direction:row;align-items:center;padding:10px 14px;gap:14px}
+body.list .card::before{inset:0 auto 0 0;width:3px;height:auto;background:var(--c)}
+body.list .card .top{flex:0 0 300px;align-items:center}
+body.list .avatar{width:34px;height:34px;font-size:13px;border-radius:10px}
+body.list .card .sum{font-size:13.5px}
+body.list .tag{display:none}
+body.list .meta{margin:0;flex:0 0 auto}
 
-        /* ---------- Catalogue ---------- */
-        .catalogue { display: grid; gap: 0; }
-        .aud {
-            display: grid; grid-template-columns: 240px 1fr; gap: 32px;
-            padding: 36px 0; border-top: 1px solid var(--line);
-        }
-        .aud:first-child { border-top: none; padding-top: 0; }
-        .aud-label h3 { font-size: var(--t-xl); font-weight: 650; }
-        .aud-label p { margin-top: 8px; color: var(--muted); font-size: var(--t-sm); max-width: 26ch; }
-        .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-        .items.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .item.full { grid-column: 1 / -1; }
-        .item {
-            background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-card);
-            padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px;
-        }
-        .item h4 { font-size: 1.08rem; font-weight: 700;  letter-spacing: -.01em; }
-        .item p { color: var(--muted); font-size: var(--t-sm); line-height: 1.55; flex: 1; }
-        .item .text-link { margin-top: 6px; align-self: flex-start; }
-        .item.wide { grid-column: span 2; }
-        .item-tag {
-            align-self: flex-start; margin-bottom: 2px; font-size: var(--t-xs); font-weight: 600; 
-            color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent);
-            padding: 3px 9px; border-radius: 999px;
-        }
-
-        /* ---------- QR Menu + KOT ---------- */
-        .kot-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
-        .kot-grid h2 { margin-bottom: 20px; }
-        .kot-list { list-style: none; margin: 30px 0 34px; display: grid; gap: 16px; }
-        
-        .kot-list strong { display: block; font-weight: 650; }
-        .kot-list span { color: var(--muted); font-size: var(--t-sm); }
-
-        .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-        .phone { border-radius: 30px; padding: 10px; background: #06090F; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .6); }
-        .screen { border-radius: 22px; background: #141B29; color: #E8EDF4; padding: 18px 14px 14px; min-height: 470px; display: flex; flex-direction: column; }
-        .screen-head { display: flex; justify-content: space-between; align-items: baseline; }
-        .screen-head strong {  font-weight: 750; }
-        .screen-head span { font-size: var(--t-xs); color: #93A0B5; }
-        .screen-hint { font-size: var(--t-xs); color: #93A0B5; margin: 2px 0 14px; }
-        .menu-list { display: grid; gap: 2px; }
-        .menu-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
-        .menu-item .n { font-size: .85rem; font-weight: 600; }
-        .menu-item .p { font-size: .76rem; color: #93A0B5; }
-        .qty { display: flex; align-items: center; gap: 8px; }
-        .qty button {
-            width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .14);
-            background: transparent; color: #E8EDF4; cursor: pointer; font-weight: 700; line-height: 1;
-        }
-        .qty button.add { background: #2DD4F0; border-color: #2DD4F0; color: #04202A; }
-        .qty output { min-width: 12px; text-align: center; font-size: .85rem; font-weight: 700; }
-        .bill { margin-top: auto; padding-top: 12px; display: grid; gap: 4px; font-size: .8rem; }
-        .bill-row { display: flex; justify-content: space-between; color: #93A0B5; }
-        .bill-row.total { color: #fff; font-weight: 750; font-size: .95rem; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 4px; }
-        .place {
-            margin-top: 12px; padding: 12px; border-radius: 12px; border: none; cursor: pointer;
-            background: #2DD4F0; color: #04202A; font-weight: 700; font-size: .88rem;
-        }
-        .place:disabled { opacity: .35; cursor: not-allowed; }
-
-        .ticket {
-            margin-top: 28px; background: var(--thermal); color: var(--thermal-ink);
-            font-family: var(--mono); font-size: .78rem; line-height: 1.5;
-            padding: 20px 18px 26px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .5);
-            -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100%;
-            mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100%;
-            transform-origin: top center;
-        }
-        .ticket .t-head { text-align: center; font-weight: 700; font-size: .9rem; }
-        .ticket .t-meta { text-align: center; color: #6B6B66; }
-        .ticket hr { border: none; border-top: 1px dashed #A3A39C; margin: 10px 0; }
-        .ticket .t-line { display: flex; justify-content: space-between; }
-        .ticket .t-empty { text-align: center; color: #8A8A84; padding: 22px 0; }
-        .ticket .t-sent { text-align: center; font-weight: 700; }
-        .ticket.printed { animation: print .6s var(--ease); }
-        @keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-        .demo-caption { grid-column: 1 / -1; font-size: var(--t-xs); color: var(--muted);  }
-
-        /* ---------- Privacy ---------- */
-        .privacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        .pv, .pv-demo, .unlock input { min-width: 0; }
-        .pv {
-            background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-panel);
-            padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 18px;
-        }
-        .pv > p { color: var(--muted); max-width: 46ch; }
-        .pv-demo { margin-top: auto; background: var(--panel-2); border-radius: var(--r-card); padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-
-        .code-card {
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: var(--thermal); color: var(--thermal-ink); border-radius: 10px; padding: 12px 16px;
-            font-size: var(--t-sm);
-        }
-        .code-card b { font-family: var(--mono); letter-spacing: .2em; font-size: 1.05rem; }
-        .unlock { display: flex; gap: 8px; }
-        .unlock label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-        .unlock input {
-            flex: 1; min-width: 0; width: 100%; padding: 12px 14px; border-radius: var(--r-btn);
-            border: 1px solid var(--line); background: var(--panel); font-family: var(--mono); letter-spacing: .2em;
-        }
-        .unlock input::placeholder { letter-spacing: normal; font-family: var(--font); color: var(--muted); }
-        .unlock input:focus { outline: 2px solid var(--cyan); outline-offset: 0; }
-        .locked-data { border-radius: 10px; border: 1px solid var(--line); padding: 14px 16px; font-size: var(--t-sm); min-height: 96px; }
-        .locked-data .row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
-        .locked-data .row span:first-child { color: var(--muted); }
-        .blur { filter: blur(5px); user-select: none; }
-        .msg { font-size: var(--t-sm); min-height: 1.4em; }
-        .msg.err { color: #F87171; }
-        .msg.ok { color: var(--ok); }
-
-        .car-card { border-radius: 12px; background: var(--card-face); color: #F2F5FA; padding: 16px 18px; display: grid; gap: 10px; }
-        .plate {
-            justify-self: start; font-family: var(--mono); font-weight: 700; letter-spacing: .12em;
-            background: #F4F4F0; color: #111; border: 2px solid #111; border-radius: 6px; padding: 4px 10px; font-size: .95rem;
-        }
-        .car-card .row { display: flex; justify-content: space-between; font-size: var(--t-sm); gap: 10px; }
-        .car-card .row span:first-child { opacity: .65; }
-        .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; font-size: var(--t-sm); cursor: pointer; }
-        .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-        .track { width: 46px; height: 26px; border-radius: 999px; background: var(--line); position: relative; transition: background-color .2s; flex-shrink: 0; }
-        .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); transition: transform .2s var(--ease); }
-        .switch input:checked + .track { background: var(--cyan); }
-        .switch input:checked + .track::after { transform: translateX(20px); background: var(--on-cyan); }
-        .switch input:focus-visible + .track { outline: 2px solid var(--cyan); outline-offset: 3px; }
-
-        /* ---------- Steps ---------- */
-        .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
-        .steps li { counter-increment: s; padding-top: 20px; border-top: 2px solid var(--ink); }
-        .steps li::before { content: counter(s); display: block; font-family: var(--mono); font-weight: 500; color: var(--cyan); font-size: var(--t-xl); margin-bottom: 10px; }
-        .steps strong { display: block; font-size: var(--t-lg); margin-bottom: 6px; }
-        .steps span { color: var(--muted); font-size: var(--t-sm); }
-
-        .reasons { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
-        .reasons div { font-size: var(--t-sm); color: var(--muted); }
-        .reasons strong { display: block; color: var(--ink); font-size: var(--t-base); margin-bottom: 4px; }
-
-        /* ---------- FAQ ---------- */
-        .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
-        .faq details { border-top: 1px solid var(--line); }
-        .faq details:last-child { border-bottom: 1px solid var(--line); }
-        .faq summary {
-            list-style: none; cursor: pointer; padding: 20px 0; font-weight: 650;
-            display: flex; justify-content: space-between; gap: 20px; align-items: center;
-        }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; color: var(--muted); transition: transform .2s; }
-        .faq details[open] summary::after { transform: rotate(45deg); }
-        .faq details p { color: var(--muted); padding: 0 0 22px; max-width: 64ch; }
-
-        /* ---------- Footer / contact ---------- */
-        .contact { padding: clamp(72px, 10vw, 128px) 0 48px; border-top: 1px solid var(--line); }
-        .contact h2 { font-size: var(--t-hero); font-weight: 700; letter-spacing: -.045em; max-width: 14ch; margin-bottom: 28px; }
-        .contact .lede { margin-bottom: 34px; }
-        .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
-        .foot {
-            margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
-            display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-            font-size: var(--t-sm); color: var(--muted);
-        }
-        .foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
-        .foot a { text-decoration: none; }
-        .foot a:hover { color: var(--ink); }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 980px) {
-            .hero-grid, .kot-grid, .block-head, .faq-grid { grid-template-columns: 1fr; }
-            .aud { grid-template-columns: 1fr; gap: 20px; }
-            .privacy-grid { grid-template-columns: minmax(0, 1fr); }
-            .reasons { grid-template-columns: 1fr 1fr; }
-            .faq-grid { gap: 24px; }
-        }
-        @media (max-width: 820px) {
-            .nav-links, .nav-actions .btn { display: none; }
-            .menu-btn { display: inline-grid; }
-        }
-        @media (max-width: 1100px) and (min-width: 601px) {
-            .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .items .item.wide { grid-column: auto; }
-            .items .item.last-odd { grid-column: 1 / -1; }
-        }
-        @media (max-width: 600px) {
-            .demo, .steps, .reasons, .items, .items.two { grid-template-columns: minmax(0, 1fr); }
-            .item.wide, .item.full { grid-column: auto; }
-            .ticket { margin-top: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-            html { scroll-behavior: auto; }
-        }
-    </style>
+.empty{display:none;text-align:center;padding:70px 20px;color:var(--muted)}
+.empty b{display:block;font-size:42px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:#00d4ff}
+@media (max-width:720px){
+  body.list .card{flex-wrap:wrap}
+  body.list .card .top{flex:1 1 100%}
+  .toggle{display:none}
+  .archsw span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
 
-    <!-- Navigation -->
-    <header class="nav">
-        <div class="wrap nav-inner">
-            <a href="#home" class="logo" aria-label="Cardly home"><span class="logo-mark" aria-hidden="true"></span>cardly</a>
+<header class="hero wrap">
+  <a class="logo" id="homeLink" href="/"><i>C</i><span id="brand">Cardly</span></a>
+  <div class="code">404 · PAGE NOT FOUND</div>
+  <h1>Looking for a card?<br><span>Find it here.</span></h1>
+  <p class="lede">That link didn't land, but every Cardly card, QR menu, mini-site and app is listed below. Search by name, place or service.</p>
+  <div class="stats" id="stats"></div>
+</header>
 
-            <ul class="nav-links">
-                <li><a href="#products">Products</a></li>
-                <li><a href="#qr-menu">QR menu</a></li>
-                <li><a href="#privacy">Privacy</a></li>
-                <li><a href="#ordering">Ordering</a></li>
-                <li><a href="#faq">FAQ</a></li>
-            </ul>
+<div class="bar">
+  <div class="wrap">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search names, places, services… e.g. bakery, Vithura, pdf" autocomplete="off" aria-label="Search">
+        <kbd>/</kbd>
+      </label>
+      <label class="archsw" title="Show archived / duplicate pages"><input type="checkbox" id="showArch"><span>Archive</span></label>
+      <div class="toggle" role="group" aria-label="View">
+        <button id="vGrid" class="on" aria-label="Grid view">▦</button>
+        <button id="vList" aria-label="List view">☰</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
 
-            <div class="nav-actions">
-                <a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Order a card</a>
-                <button id="theme-toggle" class="icon-btn" aria-label="Switch to light mode">
-                    <span id="icon-sun" style="display:none"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span>
-                    <span id="icon-moon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></span>
-                </button>
-                <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
-                </button>
-            </div>
-        </div>
-        <div id="mobile-menu" class="wrap mobile-menu">
-            <a href="#products">Products</a>
-            <a href="#qr-menu">QR menu</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#ordering">Ordering</a>
-            <a href="#faq">FAQ</a>
-            <a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-top:10px;justify-content:center">Order a card</a>
-        </div>
-    </header>
+<main class="wrap">
+  <div id="sections"></div>
+  <div class="empty" id="empty"><b>🔍</b>Nothing matches “<span id="emptyQ"></span>”. Try another word.</div>
+</main>
 
-    <main>
-        <!-- Hero -->
-        <section class="hero" id="home">
-            <div class="wrap hero-grid">
-                <div>
-                    <h1>Business cards that open on a tap.</h1>
-                    <p class="lede">NFC and QR cards for people, shops, restaurants and cars. Share your details, take table orders, collect Google reviews, and change everything later without reprinting.</p>
-                    <div class="hero-ctas">
-                        <a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Order a card</a>
-                        <a href="#products" class="btn btn-ghost">See all 9 products</a>
-                    </div>
-                    <p class="hero-note">Works on iPhone and Android. No app needed.</p>
-                </div>
+<footer class="wrap">
+  <p>Want your own digital card, QR menu or website? <a id="orderLink" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener">Order from Cardly</a> · <a href="mailto:cardlyindia@gmail.com">cardlyindia@gmail.com</a></p>
+  <p style="margin-top:6px" id="updated"></p>
+</footer>
 
-                <div class="tap-stage">
-                    <div class="flip" id="flip">
-                        <div class="flip-inner">
-                            <div class="face face-front" aria-hidden="true">
-                                <div class="card-row">
-                                    <span class="card-brand">cardly</span>
-                                    <svg class="lucide ico card-nfc" style="width:26px;height:26px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" /><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" /><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8" /><path d="M16.37 2a20.16 20.16 0 0 1 0 20" /></svg>
-                                    <div class="ripple"><span></span><span></span></div>
-                                </div>
-                                <div class="card-chip"></div>
-                                <div class="card-row" style="align-items:flex-end">
-                                    <div>
-                                        <div class="card-name">Priya Sharma</div>
-                                        <div class="card-role">Founder, Studio Kaya</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="face face-back" aria-live="polite">
-                                <div class="avatar" aria-hidden="true">PS</div>
-                                <div class="back-name">Priya Sharma</div>
-                                <div class="back-role">Founder, Studio Kaya · Pune</div>
-                                <div class="back-actions" aria-hidden="true">
-                                    <span>Save contact</span><span>Call</span><span>WhatsApp</span><span>Instagram</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="tap-btn" id="tap-btn" aria-pressed="false">
-                        <svg class="lucide ico" style="width:16px;height:16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="12" x="2" y="6" rx="1" /><path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" /><path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" /><path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" /></svg>
-                        <span>Tap the card with a phone</span>
-                    </button>
-                </div>
-            </div>
-        </section>
+<script>
+(function(){
+  "use strict";
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById("cardly-data").textContent); }
+  catch(e){ document.getElementById("sections").innerHTML = '<p style="color:#ff4fa3;padding:40px 0">Directory data has a JSON error: ' + e.message + '</p>'; return; }
 
-        <!-- Products -->
-        <section class="block" id="products">
-            <div class="wrap">
-                <div class="block-head">
-                    <h2>Nine products, sorted by who they're for.</h2>
-                    <p class="lede">Every product links to one profile you can edit anytime. To order any of them, fill in our form and our design team will contact you.</p>
-                </div>
+  // Links: root-relative on the live site, "../" when opened from disk.
+  var isFile = location.protocol === "file:";
+  var BASE = isFile ? "../" : "/";
+  function href(s){
+    if (s.url) return s.url;
+    var p = s.path || "";
+    if (isFile && (p === "" || p.slice(-1) === "/")) p += "index.html";
+    return BASE + p.split("/").map(encodeURIComponent).join("/");
+  }
+  document.getElementById("homeLink").href = isFile ? "../index.html" : "/";
 
-                <div class="catalogue">
-                    <div class="aud">
-                        <div class="aud-label">
-                            <h3>For people</h3>
-                            <p>Professionals, freelancers and anyone who hands out a visiting card.</p>
-                        </div>
-                        <div class="items">
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2" /><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /><path d="M8 2v2" /><circle cx="12" cy="11" r="3" /><rect x="3" y="4" width="18" height="18" rx="2" /></svg></div>
-                                <h4>Digital business card</h4>
-                                <p>Your contact details, social links, portfolio and bio on one page that opens with a tap or a scan.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Inquire now</a>
-                            </article>
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" /><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" /><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8" /><path d="M16.37 2a20.16 20.16 0 0 1 0 20" /></svg></div>
-                                <h4>NFC smart card</h4>
-                                <p>A physical card in matte, glossy, metal or your own design. Tap it on a phone to open your profile.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Custom order</a>
-                            </article>
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></div>
-                                <h4>Interactive PDF visiting card</h4>
-                                <p>A clickable PDF for WhatsApp and email, with buttons to call, email or chat.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Request a sample</a>
-                            </article>
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg></div>
-                                <h4>Social media hub card</h4>
-                                <p>Instagram, LinkedIn, YouTube, WhatsApp and your website together in one link and NFC card.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Build your hub</a>
-                            </article>
-                            <article class="item wide last-odd">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></div>
-                                <span class="item-tag">Private</span>
-                                <h4>Encrypted privacy card</h4>
-                                <p>Your details stay encrypted online. Only someone with the access code on your card, or one you share, can open them.</p>
-                                <a class="text-link" href="#privacy">See how it works</a>
-                            </article>
-                        </div>
-                    </div>
+  var cats = DATA.categories, catById = {};
+  cats.forEach(function(c){ catById[c.id] = c; });
+  var sites = DATA.sites.map(function(s, i){
+    var c = catById[s.category] || catById.archive || cats[0];
+    s._cat = c; s._i = i;
+    s._archived = s.status === "archive" || s.category === "archive";
+    s._hay = [s.name, s.summary, s.location, (s.tags||[]).join(" "), s.path, c.title].join(" ").toLowerCase();
+    return s;
+  });
 
-                    <div class="aud">
-                        <div class="aud-label">
-                            <h3>For shops and restaurants</h3>
-                            <p>Cafés, restaurants, stores and teams. The digital business card and NFC card work for companies too.</p>
-                        </div>
-                        <div class="items two">
-                            <article class="item full">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></svg></div>
-                                <span class="item-tag">Table ordering</span>
-                                <h4>Smart QR menu with KOT ordering</h4>
-                                <p>Customers scan, add items, see their estimated bill as they order, and send it. Each order reaches your kitchen as a KOT (kitchen order ticket). Change prices, specials and sold-out items whenever you like.</p>
-                                <a class="text-link" href="#qr-menu">Try the menu</a>
-                            </article>
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></div>
-                                <h4>Google review card</h4>
-                                <p>Keep it at the counter. Customers tap their phone and leave a Google review in seconds.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Get more reviews</a>
-                            </article>
-                            <article class="item">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg></div>
-                                <h4>Custom branding card</h4>
-                                <p>Cards designed around your logo and colours, for your whole team or storefront.</p>
-                                <a class="text-link" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Design yours</a>
-                            </article>
-                        </div>
-                    </div>
+  var state = { q: "", cat: "all", arch: false };
+  var $ = function(id){ return document.getElementById(id); };
 
-                    <div class="aud">
-                        <div class="aud-label">
-                            <h3>For car owners</h3>
-                            <p>For blocked parking, emergencies or anyone who needs to reach you about your car.</p>
-                        </div>
-                        <div class="items two">
-                            <article class="item full">
-                                <div class="item-icon"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /><path d="M7 14h.01" /><path d="M17 14h.01" /><rect width="18" height="8" x="3" y="10" rx="2" /><path d="M5 18v2" /><path d="M19 18v2" /></svg></div>
-                                <span class="item-tag">Privacy on demand</span>
-                                <h4>Smart car card</h4>
-                                <p>Display it on your car so people can scan or tap it to reach you about your vehicle. Hide your details whenever you want and show them again later, without replacing the card.</p>
-                                <a class="text-link" href="#privacy">See privacy mode</a>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+  function hi(t, terms){
+    var out = esc(t);
+    terms.forEach(function(w){
+      if (w.length < 2) return;
+      var re = new RegExp("(" + esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(/(<[^>]*>)|([^<]+)/g, function(m, tag, txt){ return tag ? tag : txt.replace(re, "<mark>$1</mark>"); });
+    });
+    return out;
+  }
+  function iconSrc(s){
+    if (!s.icon) return "";
+    if (/^(https?:|data:)/.test(s.icon)) return s.icon;
+    return BASE + s.icon.split("/").map(encodeURIComponent).join("/");
+  }
+  // logos/svg/png icons are shown whole; photos are cropped to fill
+  function iconFit(s){ return /logo|icon|favicon|\.svg$|food|biryani/i.test(s.icon || ""); }
+  function initials(n){
+    var w = n.replace(/\(.*?\)/g, "").replace(/[—|·-]/g, " ").trim().split(/\s+/).filter(function(x){ return /[A-Za-zഀ-ൿ]/.test(x); });
+    return ((w[0]||"?")[0] + (w[1] ? w[1][0] : "")).toUpperCase();
+  }
 
-        <!-- QR Menu + KOT -->
-        <section class="block" id="qr-menu">
-            <div class="wrap kot-grid">
-                <div>
-                    <h2>Guests order from the table. The kitchen gets the ticket.</h2>
-                    <p class="lede">The Smart QR Menu is a full table-ordering system with a KOT application built in.</p>
-                    <ul class="kot-list">
-                        <li><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg><strong>Guests order on their own phone</strong><span>They add and remove items without waiting for a waiter.</span></li>
-                        <li><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M8 7h8" /><path d="M12 17.5 8 15h1a4 4 0 0 0 0-8" /><path d="M8 11h8" /></svg><strong>They see the bill while ordering</strong><span>An estimated total updates with every item, so the final bill holds no surprises.</span></li>
-                        <li><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /><path d="M6 17h12" /></svg><strong>Orders print as a KOT</strong><span>Each order reaches the kitchen as soon as it's placed, with fewer mistakes than handwritten slips.</span></li>
-                        <li><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /><path d="m15 5 3 3" /></svg><strong>You control the menu live</strong><span>Change prices, add today's specials or mark dishes sold out in seconds.</span></li>
-                    </ul>
-                    <a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get a QR menu for my restaurant</a>
-                </div>
+  // stats
+  var live = sites.filter(function(s){ return !s._archived; });
+  var nonArchCats = cats.filter(function(c){ return c.id !== "archive"; }).length;
+  var count = function(id){ return live.filter(function(s){ return s.category === id; }).length; };
+  $("stats").innerHTML =
+    '<div class="stat"><b>' + live.length + '</b>live pages</div>' +
+    '<div class="stat"><b>' + nonArchCats + '</b>sections</div>' +
+    '<div class="stat"><b>' + (count("people") + count("retail") + count("build") + count("health") + count("events") + count("stay")) + '</b>business cards</div>' +
+    '<div class="stat"><b>' + count("menus") + '</b>menus &amp; food</div>' +
+    '<div class="stat"><b>' + count("apps") + '</b>apps</div>';
+  $("brand").textContent = DATA.siteName || "Cardly";
+  if (DATA.updated) $("updated").textContent = "Directory updated " + DATA.updated + " · " + sites.length + " pages indexed";
 
-                <div class="demo">
-                    <div class="phone">
-                        <div class="screen">
-                            <div class="screen-head"><strong>Café Demo</strong><span>Table 4</span></div>
-                            <p class="screen-hint">Add a few dishes, then place the order.</p>
-                            <div class="menu-list" id="menu-list"></div>
-                            <div class="bill">
-                                <div class="bill-row"><span>Subtotal</span><span id="b-sub">₹0</span></div>
-                                <div class="bill-row"><span>GST 5%</span><span id="b-tax">₹0</span></div>
-                                <div class="bill-row total"><span>Estimated total</span><span id="b-total">₹0</span></div>
-                                <button class="place" id="place" disabled>Place order</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ticket" id="ticket" aria-live="polite">
-                        <div class="t-head">KITCHEN ORDER</div>
-                        <div class="t-meta">Table 4</div>
-                        <hr>
-                        <div class="t-empty">No orders yet</div>
-                    </div>
-                    <p class="demo-caption">This is a working demo with sample dishes and prices.</p>
-                </div>
-            </div>
-        </section>
+  // chips
+  function renderChips(){
+    var html = '<button class="chip' + (state.cat === "all" ? " on" : "") + '" data-cat="all" style="--c:#eef1ff">All</button>';
+    cats.forEach(function(c){
+      if (c.id === "archive" && !state.arch) return;
+      var n = sites.filter(function(s){ return s.category === c.id && (state.arch || !s._archived); }).length;
+      if (!n) return;
+      html += '<button class="chip' + (state.cat === c.id ? " on" : "") + '" data-cat="' + c.id + '" style="--c:' + c.color + '">' + c.icon + " " + esc(c.title) + "<small>" + n + "</small></button>";
+    });
+    $("chips").innerHTML = html;
+  }
 
-        <!-- Privacy -->
-        <section class="block" id="privacy">
-            <div class="wrap">
-                <div class="block-head">
-                    <h2>Share your details only with people you choose.</h2>
-                    <p class="lede">Two of our cards are built for privacy. Try both below.</p>
-                </div>
+  function render(){
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var out = "", total = 0;
+    cats.forEach(function(c){
+      if (state.cat !== "all" && state.cat !== c.id) return;
+      var list = sites.filter(function(s){
+        if (s._cat !== c) return false;
+        if (s._archived && !state.arch) return false;
+        return terms.every(function(w){ return s._hay.indexOf(w) !== -1; });
+      });
+      if (!list.length) return;
+      total += list.length;
+      out += '<section class="cat" id="cat-' + c.id + '" style="--c:' + c.color + '">' +
+        '<div class="cathead"><div class="caticon">' + c.icon + '</div><div><h2>' + esc(c.title) + '</h2><p>' + esc(c.blurb || "") + '</p></div><span class="count">' + list.length + '</span></div>' +
+        '<div class="grid">' + list.map(function(s){
+          var tags = (s.tags || []).slice(0, 3).map(function(t){ return '<span class="tag">' + hi(t, terms) + "</span>"; }).join("");
+          var ext = s.url ? ' target="_blank" rel="noopener"' : "";
+          return '<a class="card" href="' + esc(href(s)) + '"' + ext + ">" +
+            '<div class="top"><div class="avatar' + (iconFit(s) ? " fit" : "") + '">' + esc(initials(s.name)) +
+              (s.icon ? '<img src="' + esc(iconSrc(s)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</div><h3>' + hi(s.name, terms) + "</h3></div>" +
+            '<p class="sum">' + hi(s.summary, terms) + "</p>" +
+            '<div class="meta">' + (s._archived ? '<span class="arch">ARCHIVE</span>' : "") +
+              (s.location ? '<span class="loc">📍 ' + hi(s.location, terms) + "</span>" : "") + tags +
+              '<span class="path">/' + esc(s.url ? "external" : s.path) + "</span></div></a>";
+        }).join("") + "</div></section>";
+    });
+    $("sections").innerHTML = out;
+    $("empty").style.display = total ? "none" : "block";
+    $("emptyQ").textContent = state.q;
+  }
 
-                <div class="privacy-grid">
-                    <div class="pv">
-                        <div class="pv-title"><div class="item-icon" style="margin:0"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></div><h3>Encrypted privacy card</h3></div>
-                        <p>Your card data is stored encrypted on our portal. To see it, someone has to enter the access code printed on your card or that you give them.</p>
-                        <div class="pv-demo">
-                            <div class="code-card"><span>Code printed on this card</span><b>4821</b></div>
-                            <form class="unlock" id="unlock" autocomplete="off">
-                                <label for="code">Access code</label>
-                                <input id="code" inputmode="numeric" maxlength="4" placeholder="Enter code">
-                                <button class="btn btn-primary btn-sm" type="submit">Unlock</button>
-                            </form>
-                            <p class="msg" id="unlock-msg" aria-live="polite"></p>
-                            <div class="locked-data" id="locked">
-                                <div class="row"><span>Name</span><span class="blur">Rahul Mehta</span></div>
-                                <div class="row"><span>Phone</span><span class="blur">+91 90000 00000</span></div>
-                                <div class="row"><span>Email</span><span class="blur">rahul@example.com</span></div>
-                            </div>
-                        </div>
-                    </div>
+  // events
+  var t;
+  $("q").addEventListener("input", function(e){
+    clearTimeout(t);
+    t = setTimeout(function(){ state.q = e.target.value.trim(); render(); }, 80);
+  });
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); render();
+    window.scrollTo({ top: document.querySelector(".bar").offsetTop, behavior: "smooth" });
+  });
+  $("showArch").addEventListener("change", function(e){
+    state.arch = e.target.checked;
+    if (!state.arch && state.cat === "archive") state.cat = "all";
+    renderChips(); render();
+  });
+  function setView(v){
+    document.body.classList.toggle("list", v === "list");
+    $("vGrid").classList.toggle("on", v !== "list");
+    $("vList").classList.toggle("on", v === "list");
+    try { localStorage.setItem("cardlyView", v); } catch(e){}
+  }
+  $("vGrid").onclick = function(){ setView("grid"); };
+  $("vList").onclick = function(){ setView("list"); };
+  try { if (localStorage.getItem("cardlyView") === "list") setView("list"); } catch(e){}
 
-                    <div class="pv">
-                        <div class="pv-title"><div class="item-icon" style="margin:0"><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" /><path d="M7 14h.01" /><path d="M17 14h.01" /><rect width="18" height="8" x="3" y="10" rx="2" /><path d="M5 18v2" /><path d="M19 18v2" /></svg></div><h3>Smart car card</h3></div>
-                        <p>Anyone who needs to reach you about your car scans the card. Turn on privacy mode and your details disappear from the card's page until you switch it off.</p>
-                        <div class="pv-demo">
-                            <div class="car-card" id="car-card">
-                                <span class="plate">MH 12 AB 3456</span>
-                                <div id="car-details">
-                                    <div class="row"><span>Owner</span><span>Anil Kumar</span></div>
-                                    <div class="row"><span>Contact</span><span>+91 90000 00000</span></div>
-                                </div>
-                            </div>
-                            <label class="switch">
-                                <span>Privacy mode</span>
-                                <input type="checkbox" id="privacy-toggle">
-                                <span class="track" aria-hidden="true"></span>
-                            </label>
-                            <p class="msg muted" id="car-msg" aria-live="polite">Privacy mode is off. People who scan your card can see your contact details.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  document.addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+    if (e.key === "Escape" && document.activeElement === $("q")) { $("q").value = ""; state.q = ""; render(); }
+  });
 
-        <!-- Ordering -->
-        <section class="block" id="ordering">
-            <div class="wrap">
-                <div class="block-head">
-                    <h2>How ordering works</h2>
-                    <p class="lede">There's no checkout and no online payment when you send an inquiry.</p>
-                </div>
-                <ol class="steps">
-                    <li><strong>Fill in the order form</strong><span>Choose a product and share your details in our Google Form.</span></li>
-                    <li><strong>We design it with you</strong><span>Our team contacts you to finalise the design, profile or menu.</span></li>
-                    <li><strong>Start tapping</strong><span>You receive your card or QR setup, ready to share, collect reviews or take orders.</span></li>
-                </ol>
+  // Pre-fill search from the URL that 404'd (e.g. /rkvitura → "rkvitura") or ?q=
+  var params = new URLSearchParams(location.search);
+  var guess = params.get("q");
+  if (!guess && !isFile) {
+    var seg = location.pathname.replace(/\/(index\.html?)?$/i, "").split("/").filter(Boolean).pop() || "";
+    if (seg && seg.toLowerCase() !== "404") {
+      seg = decodeURIComponent(seg).toLowerCase();
+      var hit = sites.some(function(s){ return s._hay.indexOf(seg) !== -1; });
+      if (hit) guess = seg;
+    }
+  }
+  if (guess) { $("q").value = guess; state.q = guess; }
 
-                <div class="reasons" id="about">
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></svg><strong>No app for anyone</strong>Cards open in the phone's browser on iPhone and Android.</div>
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg><strong>Edit without reprinting</strong>Change numbers, links, menu items or prices whenever you like.</div>
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg><strong>One link for everything</strong>Contacts, socials, PDF catalogue, reviews and menu in one place.</div>
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg><strong>Fast pages</strong>Built with plain HTML, CSS and JavaScript, so profiles load instantly and show up in search.</div>
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg><strong>Private when you need it</strong>Use code-protected profiles and car cards you can hide anytime.</div>
-                    <div><svg class="lucide ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg><strong>Made in India</strong>Cardly turns paper visiting cards and printed menus into digital ones that cut down on paper.</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="block" id="faq">
-            <div class="wrap faq-grid">
-                <h2>Questions people ask before ordering</h2>
-                <div class="faq">
-                    <details>
-                        <summary>How do Cardly NFC business cards work?</summary>
-                        <p>Each card has a small NFC chip inside. Tap it on a modern iPhone or Android phone and your profile, social links, portfolio or menu opens in the browser. No app is needed.</p>
-                    </details>
-                    <details>
-                        <summary>Can customers order directly from the QR menu?</summary>
-                        <p>Yes. Customers add items, see an estimated bill while ordering and place the order from their phone. Each order goes to the kitchen as a KOT (kitchen order ticket), which speeds up service and cuts down on mistakes.</p>
-                    </details>
-                    <details>
-                        <summary>How does the encrypted privacy card protect my data?</summary>
-                        <p>Your card data is stored encrypted on our secure portal and isn't publicly visible. To see it, a person must enter the access code printed on your card or one you share with them. Without the code, your details stay locked.</p>
-                    </details>
-                    <details>
-                        <summary>What is the smart car card?</summary>
-                        <p>It's a card you display on your car. People scan or tap it to reach you about parking, emergencies or other matters to do with your car. With privacy mode, you can hide your details whenever you like and show them again later.</p>
-                    </details>
-                    <details>
-                        <summary>Can I update my details after buying a card?</summary>
-                        <p>Yes. Your profile is digital, so you can change your phone number, links, menu items, prices or bio anytime without reprinting the card.</p>
-                    </details>
-                    <details>
-                        <summary>How do I order?</summary>
-                        <p>Click any "Order a card" button to open our inquiry and custom design Google Form. Our team will contact you to complete your order. You don't pay anything online when you send an inquiry.</p>
-                    </details>
-                    <details>
-                        <summary>Which products do you offer?</summary>
-                        <p>Digital business cards, NFC smart cards, Smart QR menus with KOT ordering, Google review cards, interactive PDF visiting cards, social media hub cards, custom branding cards, encrypted privacy cards and smart car cards.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section class="contact" id="contact">
-            <div class="wrap">
-                <h2>Ready for a card that does more?</h2>
-                <p class="lede">Send us your inquiry through the form. You don't pay anything until we've designed your card with you.</p>
-                <div class="contact-links">
-                    <a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open the order form</a>
-                    <a href="mailto:cardlyindia@gmail.com" class="btn btn-ghost">cardlyindia@gmail.com</a>
-                    <a href="https://www.instagram.com/cardlynfc/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Instagram @cardlynfc</a>
-                </div>
-
-                <footer class="foot">
-                    <span>© 2026 Cardly. All rights reserved.</span>
-                    <nav aria-label="Footer">
-                        <a href="#products">Products</a>
-                        <a href="#qr-menu">QR menu</a>
-                        <a href="#privacy">Privacy cards</a>
-                        <a href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener noreferrer">Order form</a>
-                        <a href="mailto:cardlyindia@gmail.com">Email</a>
-                        <a href="https://www.instagram.com/cardlynfc/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    </nav>
-                </footer>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        /* Theme */
-        (function () {
-            var html = document.documentElement, btn = document.getElementById('theme-toggle');
-            var sun = document.getElementById('icon-sun'), moon = document.getElementById('icon-moon');
-            function sync() {
-                var light = html.getAttribute('data-theme') === 'light';
-                sun.style.display = light ? 'block' : 'none';
-                moon.style.display = light ? 'none' : 'block';
-                btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-                document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#EEF1F5' : '#0E1420');
-            }
-            btn.addEventListener('click', function () {
-                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                html.setAttribute('data-theme', next);
-                try { localStorage.setItem('theme', next); } catch (e) {}
-                sync();
-            });
-            sync();
-        })();
-
-        /* Mobile menu */
-        (function () {
-            var btn = document.getElementById('menu-toggle'), menu = document.getElementById('mobile-menu');
-            btn.addEventListener('click', function () {
-                var open = menu.classList.toggle('open');
-                btn.setAttribute('aria-expanded', open);
-                btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-            });
-            menu.querySelectorAll('a').forEach(function (a) {
-                a.addEventListener('click', function () { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
-            });
-        })();
-
-        /* Hero tap card */
-        (function () {
-            var flip = document.getElementById('flip'), btn = document.getElementById('tap-btn');
-            var label = btn.querySelector('span');
-            btn.addEventListener('click', function () {
-                if (flip.classList.contains('is-open')) {
-                    flip.classList.remove('is-open');
-                    btn.setAttribute('aria-pressed', 'false');
-                    label.textContent = 'Tap the card with a phone';
-                    return;
-                }
-                flip.classList.remove('is-tapping'); void flip.offsetWidth;
-                flip.classList.add('is-tapping');
-                setTimeout(function () {
-                    flip.classList.add('is-open');
-                    btn.setAttribute('aria-pressed', 'true');
-                    label.textContent = 'Show the card again';
-                }, 450);
-            });
-        })();
-
-        /* QR menu + KOT demo */
-        (function () {
-            var dishes = [
-                { id: 1, n: 'Paneer tikka', p: 220 },
-                { id: 2, n: 'Masala dosa', p: 120 },
-                { id: 3, n: 'Veg biryani', p: 180 },
-                { id: 4, n: 'Cold coffee', p: 110 },
-                { id: 5, n: 'Gulab jamun', p: 80 }
-            ];
-            var cart = {}, kot = 101;
-            var list = document.getElementById('menu-list'), place = document.getElementById('place'), ticket = document.getElementById('ticket');
-            var inr = function (n) { return '₹' + n.toLocaleString('en-IN'); };
-
-            function render() {
-                list.innerHTML = dishes.map(function (d) {
-                    var q = cart[d.id] || 0;
-                    return '<div class="menu-item"><div><div class="n">' + d.n + '</div><div class="p">' + inr(d.p) + '</div></div>' +
-                        '<div class="qty">' + (q ? '<button data-id="' + d.id + '" data-d="-1" aria-label="Remove one ' + d.n + '">−</button><output>' + q + '</output>' : '') +
-                        '<button class="add" data-id="' + d.id + '" data-d="1" aria-label="Add ' + d.n + '">+</button></div></div>';
-                }).join('');
-                var sub = dishes.reduce(function (s, d) { return s + (cart[d.id] || 0) * d.p; }, 0);
-                var tax = Math.round(sub * 0.05);
-                document.getElementById('b-sub').textContent = inr(sub);
-                document.getElementById('b-tax').textContent = inr(tax);
-                document.getElementById('b-total').textContent = inr(sub + tax);
-                place.disabled = sub === 0;
-            }
-
-            list.addEventListener('click', function (e) {
-                var b = e.target.closest('button'); if (!b) return;
-                var id = +b.dataset.id;
-                cart[id] = Math.max(0, (cart[id] || 0) + (+b.dataset.d));
-                if (!cart[id]) delete cart[id];
-                render();
-                var again = list.querySelector('button[data-id="' + id + '"][data-d="' + b.dataset.d + '"]') || list.querySelector('button.add[data-id="' + id + '"]');
-                if (again) again.focus();
-            });
-
-            place.addEventListener('click', function () {
-                var time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-                var lines = dishes.filter(function (d) { return cart[d.id]; })
-                    .map(function (d) { return '<div class="t-line"><span>' + d.n + '</span><span>x' + cart[d.id] + '</span></div>'; }).join('');
-                ticket.innerHTML = '<div class="t-head">KITCHEN ORDER</div><div class="t-meta">KOT #' + (kot++) + '  Table 4  ' + time + '</div><hr>' +
-                    lines + '<hr><div class="t-sent">Sent to kitchen</div>';
-                ticket.classList.remove('printed'); void ticket.offsetWidth; ticket.classList.add('printed');
-                cart = {}; render();
-            });
-
-            render();
-        })();
-
-        /* Encrypted card demo */
-        (function () {
-            var form = document.getElementById('unlock'), input = document.getElementById('code'), msg = document.getElementById('unlock-msg');
-            var fields = document.querySelectorAll('#locked .row span:last-child');
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                if (input.value.trim() === '4821') {
-                    fields.forEach(function (f) { f.classList.remove('blur'); });
-                    msg.className = 'msg ok';
-                    msg.textContent = 'Unlocked. These details are visible only to you.';
-                } else {
-                    fields.forEach(function (f) { f.classList.add('blur'); });
-                    msg.className = 'msg err';
-                    msg.textContent = "That code doesn't match. Check the code printed on the card.";
-                }
-            });
-        })();
-
-        /* Car card privacy demo */
-        (function () {
-            var t = document.getElementById('privacy-toggle'), details = document.getElementById('car-details'), msg = document.getElementById('car-msg');
-            var shown = details.innerHTML;
-            t.addEventListener('change', function () {
-                if (t.checked) {
-                    details.innerHTML = '<div class="row"><span>Owner</span><span>Hidden</span></div><div class="row"><span>Contact</span><span>Hidden</span></div>';
-                    msg.textContent = 'Privacy mode is on. People who scan your card see only your number plate.';
-                } else {
-                    details.innerHTML = shown;
-                    msg.textContent = 'Privacy mode is off. People who scan your card can see your contact details.';
-                }
-            });
-        })();
-    </script>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GED109S1GN"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-GED109S1GN');
-    </script>
+  renderChips(); render();
+})();
+</script>
 </body>
 </html>
