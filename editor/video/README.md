@@ -1,4 +1,4 @@
-# TechCircuit Studio 2.4 (app bundle)
+# TechCircuit Studio 2.5 (app bundle)
 
 A video and image editor that runs entirely in the browser: nothing is uploaded.
 

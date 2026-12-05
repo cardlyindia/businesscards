@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0b10">
 <title>TechCircuit Studio</title>
-<meta name="version" content="2.4">
+<meta name="version" content="2.5">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tcs-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Audiowide&family=Michroma&family=Russo+One&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Syncopate:wght@400;700&family=Teko:wght@300..700&family=Oxanium:wght@200..800&family=Chakra+Petch:wght@400;600;700&display=swap">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Oswald:wght@200..700&family=Black+Ops+One&family=Bungee&family=Monoton&family=Press+Start+2P&family=Archivo+Black&family=Bangers&family=Permanent+Marker&family=Righteous&family=Staatliches&display=swap">
@@ -869,11 +870,15 @@ var src_default = GIFEncoder;
  <symbol id="i-trimR" viewBox="0 0 24 24"><path d="M15 4v16M11 8l-4 4 4 4"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-dup" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
 </svg>
 <div class="app">
 <header>
- <div class="logo" title="TechCircuit Studio version 2.4"><i>TC</i><span>TechCircuit Studio <small class="vtag">v2.4</small></span></div>
+ <div class="logo" title="TechCircuit Studio version 2.5"><i>TC</i><span>TechCircuit Studio <small class="vtag">v2.5</small></span></div>
  <div class="hgroup">
   <button id="openBtn" class="lbl" title="Start a new project from videos or an image"><svg class="i"><use href="#i-folder"/></svg><span>Open</span></button>
   <button id="addClipBtn" class="lbl needm vonly" title="Add videos or images to the timeline"><svg class="i"><use href="#i-plus"/></svg><span>Add</span></button>
@@ -889,6 +894,7 @@ var src_default = GIFEncoder;
   <button id="redo" class="ic" disabled title="Redo (Ctrl/⌘+Shift+Z)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
   <button id="cmp" class="ic" title="Hold to compare with the original (\)" aria-label="Compare"><svg class="i"><use href="#i-compare"/></svg></button>
  </div>
+ <button id="themeBtn" class="ic hbtn" title="Switch theme" aria-label="Switch light or dark theme"><svg class="i"><use href="#i-sun"/></svg></button>
  <button id="quickExp" class="pri needm"><svg class="i"><use href="#i-export"/></svg>Export</button>
 </header>
 <div class="main">
@@ -913,15 +919,17 @@ var src_default = GIFEncoder;
      <button class="pri" id="openBtn2"><svg class="i"><use href="#i-folder"/></svg>Choose files</button>
     </div>
     <div class="chips"><span>MP4 · MOV · WebM · MKV · AVI and more (built-in FFmpeg)</span><span>JPG · PNG · WebP · SVG</span><span>Several clips at once to combine</span><span>Chrome, Edge, Safari</span></div>
-    <p class="ver">Version 2.4 · 4 Dec 2026</p>
+    <p class="ver">Version 2.5 · 5 Dec 2026</p>
    </div></div>
   </div>
   <div class="tbarwrap vonly">
    <div class="tbar">
     <div class="tleft">
-     <button id="split" class="ic tool" title="Split clip at playhead (S)" aria-label="Split"><svg class="i"><use href="#i-split"/></svg></button>
-     <button id="trimL" class="ic tool" title="Trim clip start to playhead ([)" aria-label="Trim start"><svg class="i"><use href="#i-trimL"/></svg></button>
-     <button id="trimR" class="ic tool" title="Trim clip end to playhead (])" aria-label="Trim end"><svg class="i"><use href="#i-trimR"/></svg></button>
+     <button id="split" class="ic tool" title="Split clip at playhead (S)" aria-label="Split"><svg class="i"><use href="#i-split"/></svg><span class="tlbl">Split</span></button>
+     <button id="trimL" class="ic tool" title="Trim clip start to playhead ([)" aria-label="Trim start"><svg class="i"><use href="#i-trimL"/></svg><span class="tlbl">Trim start</span></button>
+     <button id="trimR" class="ic tool" title="Trim clip end to playhead (])" aria-label="Trim end"><svg class="i"><use href="#i-trimR"/></svg><span class="tlbl">Trim end</span></button>
+     <button id="dupC" class="ic tool" title="Duplicate selected clip (D)" aria-label="Duplicate clip"><svg class="i"><use href="#i-dup"/></svg><span class="tlbl">Duplicate</span></button>
+     <button id="delC" class="ic tool deltool" title="Delete selected clip (Delete)" aria-label="Delete clip"><svg class="i"><use href="#i-trash"/></svg><span class="tlbl">Delete</span></button>
     </div>
     <div class="tcenter">
      <button id="stepB" class="ic tool" title="Previous frame (←)" aria-label="Previous frame"><svg class="i"><use href="#i-back"/></svg></button>
@@ -934,7 +942,7 @@ var src_default = GIFEncoder;
   </div>
   <div class="transport vonly">
    <div class="tlbar"><button class="ic sm tool" id="tlZo" title="Zoom out (-)" aria-label="Zoom out">−</button><input type="range" id="tlZoom" min="1" max="60" step="0.1" value="1" aria-label="Timeline zoom"><button class="ic sm tool" id="tlZi" title="Zoom in (+)" aria-label="Zoom in">+</button><button class="sm tool" id="tlFit" title="Fit whole video (0)">Fit</button><span class="tc" id="tlZv">1×</span><span class="tc tlhint">Ctrl/⌘ + scroll or pinch to zoom</span></div>
-   <div id="tlWrap"><div id="tl"><div id="tlRuler"></div><div id="tlClips"></div><div class="lane" id="laneK" title="Look keyframes"></div><div class="lane" id="laneT" title="Text and captions"></div><div class="lane" id="laneO" title="Logos and overlays"></div><div class="lane" id="laneA" title="Music and voice"></div><div id="tlIns"></div><div id="tlHead"></div></div></div>
+   <div class="tlmini"><button class="ic sm" id="tlZo2" aria-label="Zoom out">−</button><button class="ic sm" id="tlZi2" aria-label="Zoom in">+</button></div><div id="tlWrap"><div id="tl"><div id="tlRuler"></div><div id="tlClips"></div><div class="lane" id="laneK" title="Look keyframes"></div><div class="lane" id="laneT" title="Text and captions"></div><div class="lane" id="laneO" title="Logos and overlays"></div><div class="lane" id="laneA" title="Music and voice"></div><div id="tlIns"></div><div id="tlHead"></div></div></div>
    <div class="legend"><span><i style="background:#fbbf24"></i>Keyframes</span><span><i style="background:#8b5cf6"></i>Text & captions</span><span><i style="background:#38bdf8"></i>Logos</span><span><i style="background:#34d399"></i>Audio</span></div>
   </div>
  </div>
@@ -1092,7 +1100,7 @@ var src_default = GIFEncoder;
     <div class="grp"><div class="out" id="outInfo"></div>
      <p class="note">Shortcuts: Space play · ← → frame · S split · [ ] trim · Ctrl/⌘+Z undo · hold \ compare · double-click a slider to reset</p></div>
    </div>
-  <div class="ver verfoot">TechCircuit Studio · version 2.4 · 4 Dec 2026</div>
+  <div class="ver verfoot">TechCircuit Studio · version 2.5 · 5 Dec 2026</div>
   </div>
  </aside>
 </div>

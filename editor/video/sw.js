@@ -1,5 +1,5 @@
 /* TechCircuit Studio service worker: offline cache + cross-origin isolation (multi-core FFmpeg) */
-const V='tcs-2.4';
+const V='tcs-2.5';
 const SHELL=['./','index.html','app.css','app.js','vendor/mp4box.all.min.js','vendor/mp4-muxer.js','vendor/fflate.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('tcs-')&&k!==V&&k!=='tcs-ffmpeg'&&k!=='tcs-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
