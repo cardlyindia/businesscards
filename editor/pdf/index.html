@@ -19,6 +19,7 @@
   </a>
   <nav class="topnav">
     <a href="#" data-nav="home">All tools</a>
+    <a href="#studio" data-nav="studio">Studio</a>
     <a href="#workflow" data-nav="workflow">Workflows</a>
     <button class="linkbtn" id="aiBtn" type="button">AI settings</button>
   </nav>
@@ -36,6 +37,7 @@
           <input id="search" type="search" placeholder="Search 31 tools: compress, sign, Word…" aria-label="Find a tool" autocomplete="off">
           <kbd>/</kbd>
         </div>
+        <a class="herocta" href="#studio"><b>New</b>Open PDF Studio: every tool on one screen →</a>
         <dl class="stats">
           <div><dt>31</dt><dd>PDF tools</dd></div>
           <div><dt>0</dt><dd>uploads, ever</dd></div>
@@ -74,9 +76,25 @@
       <ul class="trust"><li>Runs on your device</li><li>No file size limits</li><li>No sign-up</li></ul>
     </div>
   </section>
+  <section class="studiohead" id="studioHead" hidden>
+    <div class="inner">
+      <div class="sh1">
+        <div class="ticon big" id="sIcon"></div>
+        <div><h1>PDF Studio</h1><p class="lede">Every tool on one screen. Each result becomes the working file for the next tool, so you can compress, number, sign and protect without leaving this page.</p></div>
+      </div>
+      <div class="shacts">
+        <label class="chk" title="Replace the working files with each result"><input type="checkbox" id="autoApply" checked> Chain results</label>
+        <button class="btn" type="button" id="wsUndo" disabled>↶ Undo</button>
+        <button class="btn" type="button" id="wsRedo" disabled>↷ Redo</button>
+        <button class="btn dl" type="button" id="wsSave" disabled>Download</button>
+      </div>
+    </div>
+  </section>
   <section class="band workband">
     <div class="work">
+      <nav class="rail" id="rail" hidden aria-label="Tools"></nav>
       <div class="main">
+        <div class="ws" id="ws" hidden></div>
         <label class="drop" id="drop">
           <input type="file" id="fileIn" hidden>
           <span class="dicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -88,7 +106,9 @@
         <div id="results"></div>
       </div>
       <aside class="side">
+        <div class="curtool" id="curTool" hidden></div>
         <h2>Options</h2>
+        <p class="using" id="using" hidden></p>
         <form id="opts" autocomplete="off"></form>
         <button class="primary" id="runBtn" type="button" disabled>Run</button>
         <div class="progress" id="prog" hidden><div class="bar"><i id="progBar"></i></div><p id="progMsg"></p></div>

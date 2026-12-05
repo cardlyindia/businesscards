@@ -12,6 +12,9 @@ Convert from PDF: Word · PowerPoint · Excel · JPG (pages or embedded images) 
 Edit: Edit (text, shapes, drawing, images, white-out) · Sign · Watermark · Crop · Forms (auto-detect, create, fill)
 Security: Unlock · Protect (AES-256/128, permissions) · Redact (true removal)
 Intelligence: OCR · Compare (text + visual) · AI Summarizer · Translate
+Plus **PDF Studio** (`#studio`): every tool on one screen. Upload once, pick tools from the side rail,
+and each result becomes the working file for the next tool, with undo/redo, a clickable history
+trail and an exports tray for Word/Excel/image outputs.
 Plus **Workflows**: chain tools into saved recipes and batch-run them.
 
 ## Deploy

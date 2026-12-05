@@ -345,7 +345,7 @@ function wordDiff(a, b) {
   return out;
 }
 defTool({
-  id: 'compare-pdf', name: 'Compare PDF', cat: 'smart', multiple: true, min: 2, max: 2, keys: 'diff difference changes versions',
+  id: 'compare-pdf', name: 'Compare PDF', cat: 'smart', noApply: true, multiple: true, min: 2, max: 2, keys: 'diff difference changes versions',
   desc: 'Compare two versions side by side and spot every change in text and layout.',
   dropTitle: 'Choose the two PDFs', dropHint: 'Original first, then the new version',
   fields: [{ k: 'mode', label: 'Comparison', type: 'select', def: 'both', options: [['both', 'Text and visual'], ['text', 'Text changes only'], ['visual', 'Visual overlay only']] }],
