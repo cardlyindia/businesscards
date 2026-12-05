@@ -1,0 +1,12 @@
+Third-party libraries bundled in this folder (unmodified builds from npm):
+
+@cantoo/pdf-lib 2.11.1          MIT          https://github.com/cantoo-scribe/pdf-lib
+pdfjs-dist 3.11.174 (pdfjs/)    Apache-2.0   https://github.com/mozilla/pdf.js   (standard_fonts: Foxit/Liberation licenses included)
+tesseract.js 5.1.1 + core 5.1.1 Apache-2.0   https://github.com/naptha/tesseract.js
+@tesseract.js-data/eng          Apache-2.0   https://github.com/tesseract-ocr/tessdata
+jszip 3.10.1                    MIT or GPLv3 https://github.com/Stuk/jszip
+mammoth 1.8.0                   BSD-2-Clause https://github.com/mwilliamson/mammoth.js
+xlsx (SheetJS CE) 0.18.5        Apache-2.0   https://sheetjs.com
+docx 8.5.0                      MIT          https://github.com/dolanmiu/docx
+pptxgenjs 3.12.0                MIT          https://github.com/gitbrent/PptxGenJS
+html2canvas 1.4.1               MIT          https://github.com/niklasvh/html2canvas

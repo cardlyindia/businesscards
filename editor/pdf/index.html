@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF OP</title>
+<meta name="description" content="Merge, split, compress, convert, edit, sign, protect, OCR and translate PDFs. Everything runs in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" aria-label="PDF OP home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M8 3h12l6 6v20H8z" fill="#fff"/><path d="M20 3v6h6" fill="none" stroke="#0b5d63" stroke-width="2"/><rect x="11.5" y="15" width="10" height="2.4" rx="1" fill="#0b5d63"/><rect x="11.5" y="20" width="7" height="2.4" rx="1" fill="#0b5d63"/></svg></span>
+    <span>PDF OP</span>
+  </a>
+  <nav class="topnav">
+    <a href="#" data-nav="home">All tools</a>
+    <a href="#workflow" data-nav="workflow">Workflows</a>
+    <button class="linkbtn" id="aiBtn" type="button">AI settings</button>
+  </nav>
+  <span class="private" title="Files never leave this device"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 9h10v8H5zM7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>On-device</span>
+</header>
+
+<main id="home" class="view">
+  <section class="hero">
+    <div class="herogrid">
+      <div class="herotext">
+        <h1>Every PDF tool you need, <em>private by design</em></h1>
+        <p class="lede">Merge, compress, convert, edit, sign, secure and translate PDFs. Everything happens inside this browser tab, so your documents never leave your device.</p>
+        <div class="searchrow">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search 31 tools: compress, sign, Word…" aria-label="Find a tool" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <dl class="stats">
+          <div><dt>31</dt><dd>PDF tools</dd></div>
+          <div><dt>0</dt><dd>uploads, ever</dd></div>
+          <div><dt>∞</dt><dd>files, no limits</dd></div>
+        </dl>
+      </div>
+      <div class="quick">
+        <label class="drop herodrop" id="homeDrop">
+          <input type="file" id="homeIn" hidden>
+          <span class="sheets" aria-hidden="true">
+            <svg viewBox="0 0 160 120" width="160" height="120"><g class="s1"><rect x="34" y="14" width="66" height="88" rx="6" fill="#d9ecec" transform="rotate(-10 67 58)"/></g><g class="s2"><rect x="56" y="10" width="66" height="88" rx="6" fill="#fff" stroke="#c9dede"/><rect x="66" y="26" width="38" height="5" rx="2.5" fill="#0b5d63"/><rect x="66" y="38" width="46" height="4" rx="2" fill="#dbe6e6"/><rect x="66" y="48" width="40" height="4" rx="2" fill="#dbe6e6"/><rect x="66" y="58" width="44" height="4" rx="2" fill="#dbe6e6"/><rect x="66" y="68" width="30" height="4" rx="2" fill="#dbe6e6"/></g><circle cx="118" cy="90" r="20" fill="#e0703a"/><path d="M118 100V80M110 88l8-8 8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Drop any file to begin</strong>
+          <span>PDF, Word, Excel, PowerPoint or images. We’ll show every tool that can open it.</span>
+          <span class="fakebtn">Choose a file</span>
+        </label>
+        <div id="quickRes"></div>
+      </div>
+    </div>
+  </section>
+  <div class="catbar"><div class="chips scroll" id="chips" role="tablist"></div></div>
+  <section class="band gridband">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="noTools" hidden>No tool matches that search.</p>
+  </section>
+</main>
+
+<main id="tool" class="view" hidden>
+  <section class="toolhead">
+    <div class="inner">
+      <a class="back" href="#">← All tools</a>
+      <div class="th">
+        <div class="ticon big" id="tIcon"></div>
+        <div><h1 id="tName"></h1><p class="lede" id="tDesc"></p></div>
+      </div>
+      <ul class="trust"><li>Runs on your device</li><li>No file size limits</li><li>No sign-up</li></ul>
+    </div>
+  </section>
+  <section class="band workband">
+    <div class="work">
+      <div class="main">
+        <label class="drop" id="drop">
+          <input type="file" id="fileIn" hidden>
+          <span class="dicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <strong id="dropTitle">Choose files</strong>
+          <span id="dropHint">or drop them here</span>
+        </label>
+        <ul class="files" id="files"></ul>
+        <div id="stage"></div>
+        <div id="results"></div>
+      </div>
+      <aside class="side">
+        <h2>Options</h2>
+        <form id="opts" autocomplete="off"></form>
+        <button class="primary" id="runBtn" type="button" disabled>Run</button>
+        <div class="progress" id="prog" hidden><div class="bar"><i id="progBar"></i></div><p id="progMsg"></p></div>
+        <p class="note" id="tNote"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<main id="workflow" class="view" hidden></main>
+
+<div class="dialog" id="dlg" hidden>
+  <div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="dlgact" id="dlgAct"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <div class="footin">
+    <div class="fbrand"><b>PDF OP</b><p>A complete PDF toolkit that runs entirely in your browser. No servers, no uploads, no accounts. AI tools send only extracted text, and only when you use them.</p></div>
+    <nav class="fcols" id="footCols" aria-label="All tools"></nav>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/compress.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/tools-convert.js"></script>
+<script src="js/tools-edit.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
