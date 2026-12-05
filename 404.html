@@ -1,246 +1,477 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Cardly.in - Premium NFC-Enabled Business Cards</title>
-  <meta name="description" content="Cardly.in is your one-stop-shop for premium NFC-enabled business cards. Our mission is to help you make a great first impression with our high-quality and customizable business cards.">
-  <meta name="keywords" content="NFC business cards, premium business cards, customizable business cards">
-  <meta name="author" content="Cardly.in">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta charset="UTF-8">
-  <link rel="canonical" href="https://cardly.in/">
-  <meta name="robots" content="index, follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardly Directory | All Cards, Menus, Sites &amp; Apps</title>
+<meta name="description" content="Searchable directory of every Cardly digital business card, QR menu, mini website and web app hosted on cardly.in.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d17">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-  <link href="assets/aos/aos.css" rel="stylesheet">
-  <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
-</head>
+<!--
+  ================================================================
+  HOW TO ADD A NEW SITE
+  ----------------------------------------------------------------
+  Edit the JSON inside <script id="cardly-data"> just below.
+  Add one object to "sites":
 
-<body>
+    {
+      "path": "folder/",              // folder in the repo (or "folder/page.html")
+      "name": "Display Name",
+      "summary": "One line about what it is",
+      "category": "retail",           // must match a "categories[].id"
+      "location": "Vithura",          // optional
+      "tags": ["shoes", "bags"],      // optional, helps search
+      "icon": "folder/logo.png"       // optional: logo/photo path in the repo
+                                      // (or a full https:// URL); initials are
+                                      // shown if missing or it fails to load
+    }
 
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex justify-content-between align-items-center">
+  Optional: "status": "archive" marks old/duplicate versions,
+            "url": "https://..." for an external link instead of a path.
+  Keep the JSON valid (double quotes, commas between objects).
+  ================================================================
+-->
+<script type="application/json" id="cardly-data">
+{
+  "siteName": "Cardly",
+  "domain": "cardly.in",
+  "updated": "2026-12-05",
+  "categories": [
+    { "id": "apps",    "title": "Apps & Utilities",              "icon": "⚡", "color": "#00d4ff", "blurb": "Browser-based tools that run fully on-device." },
+    { "id": "menus",   "title": "QR Menus & Food",               "icon": "🍽️", "color": "#ff7a45", "blurb": "Restaurant menus, bakeries and caterers." },
+    { "id": "retail",  "title": "Shops & Retail",                "icon": "🛍️", "color": "#ff4fa3", "blurb": "Textiles, jewellery, footwear, electronics and supermarkets." },
+    { "id": "stay",    "title": "Hotels, Stays & Venues",        "icon": "🏨", "color": "#ffc531", "blurb": "Hotels, homestays, tourist homes and event venues." },
+    { "id": "build",   "title": "Construction, Interiors & Industry", "icon": "🏗️", "color": "#8b5cf6", "blurb": "Builders, interiors, hardware, metals and manufacturing." },
+    { "id": "biz",     "title": "Companies & Websites",          "icon": "🌐", "color": "#2dd4bf", "blurb": "Full company websites and corporate cards." },
+    { "id": "health",  "title": "Health & Care",                 "icon": "🩺", "color": "#4ade80", "blurb": "Clinics, doctors, ambulance and beauty care." },
+    { "id": "events",  "title": "Events, Artists & Entertainment","icon": "🎤", "color": "#f43f5e", "blurb": "Ticketing, weddings, catering, performers and artists." },
+    { "id": "people",  "title": "Professional & Personal Cards", "icon": "👤", "color": "#60a5fa", "blurb": "Individual digital business cards." },
+    { "id": "homes",   "title": "Home Name Cards",               "icon": "🏡", "color": "#a3e635", "blurb": "\"Welcome to our sweet home\" family contact cards." },
+    { "id": "invites", "title": "Invitations & Brochures",       "icon": "💌", "color": "#e879f9", "blurb": "Digital invitations and PDF brochure viewers." },
+    { "id": "archive", "title": "Archive & Drafts",              "icon": "🗂️", "color": "#94a3b8", "blurb": "Older versions, copies and test pages kept in the repo." }
+  ],
+  "sites": [
+    { "path": "", "icon": "v2/public/favicon.svg",                     "name": "Cardly Home",               "summary": "Main Cardly site: NFC business cards, QR menus with KOT ordering, privacy & car cards.", "category": "biz", "tags": ["home","nfc","products","order"] },
 
-      <div class="logo">
-        <h1><a href="i#">Cardly</a></h1>
-      </div>
+    { "path": "gym/", "icon": "gym/icons/icon-512.png",                 "name": "Cardly Gym",                "summary": "Free offline gym app with personalised workout plans, animated form guides and Indian diet plans.", "category": "apps", "tags": ["fitness","workout","diet","pwa","offline"] },
+    { "path": "pdf/", "icon": "pdf/favicon.svg",                 "name": "PDF OP",                    "summary": "31 PDF tools in the browser: merge, split, compress, convert, edit, sign, protect, OCR, translate.", "category": "apps", "tags": ["pdf","merge","compress","ocr","sign","tools"] },
+    { "path": "editor/", "icon": "editor/video/icons/icon-192.png",              "name": "TechCircuit Studio v2.3",   "summary": "In-browser video editor: record screen/camera, add titles, logo and music, export up to 4K.", "category": "apps", "tags": ["video","editor","screen recorder","4k"] },
+    { "path": "editor/video/", "icon": "editor/video/icons/icon-192.png",        "name": "TechCircuit Studio v2.4",   "summary": "Newer build of the in-browser video editor and screen recorder.", "category": "apps", "tags": ["video","editor","screen recorder"] },
+    { "path": "editor/pdf/", "icon": "editor/pdf/favicon.svg",          "name": "PDF OP (editor copy)",      "summary": "Copy of the PDF OP toolkit inside the editor folder.", "category": "apps", "tags": ["pdf","tools"] },
+    { "path": "car/1/", "icon": "car/pexels-yaroslav-shuraev-1834403.jpg",               "name": "Car Privacy Card",          "summary": "\"Am I blocking your way?\" car card: contact the owner without exposing their number.", "category": "apps", "tags": ["car","parking","privacy","qr"] },
+    { "path": "car/generator.html", "icon": "car/pexels-yaroslav-shuraev-1834403.jpg",   "name": "Car Card PIN Generator",    "summary": "AES encrypt/decrypt owner details with a 5-digit PIN for privacy car cards.", "category": "apps", "tags": ["car","aes","encryption","generator"] },
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="active " href="index.html">Home</a></li>
-          <li><a target="_blank" href="https://forms.gle/XEzzq6fHmLAErCg3A">Buy Now</a></li>
-          
-          <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="#">Drop Down 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
-                <ul>
-                  <li><a href="#"> Drop Down 1</a></li>
-                 
-                </ul>
-              </li>
-              <li><a href="#">Drop  2</a></li>
-          </li>
-          <li><a href="contact.html">Contact Us</a></li> -->
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
+    { "path": "menu/salkara/", "icon": "menu/salkara/assets/img/icon-180.png",        "name": "Salkara",                   "summary": "Restaurant, cafeteria & juice hub: food menu, Google review, contact save, UPI pay.", "category": "menus", "location": "Vithura", "tags": ["restaurant","juice","menu","upi"] },
+    { "path": "menu/salkara/menu.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara — Searchable Menu","summary": "Breads, veg, chicken, Arabic, beef, fish, kuzhi mandi, juices, mojitos, shakes.", "category": "menus", "location": "Vithura", "tags": ["menu","mandi","juice"] },
+    { "path": "menu/salkara/pdf.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara — PDF Menu Card",   "summary": "Printable menu card viewer.", "category": "menus", "location": "Vithura", "tags": ["menu","pdf"] },
+    { "path": "abhinav/", "icon": "abhinav/food.png",             "name": "Abhinav Hotel",             "summary": "Hotel landing with veg, non-veg and juice parlour menus (web + PDF).", "category": "menus", "tags": ["hotel","restaurant","menu"] },
+    { "path": "menu/abhinav/", "icon": "menu/abhinav/images/food.png",        "name": "Abhinav Hotel — Menu",      "summary": "Full priced menu from 5:30 AM tea and dosa onwards, Malayalam + English.", "category": "menus", "tags": ["menu","breakfast","malayalam"] },
+    { "path": "menu/vstar/", "icon": "menu/vstar/biryani.png",          "name": "Vstar Caterers & Events",   "summary": "Catering menu: pulav, ghee rice, chicken/beef/egg biryani and more.", "category": "menus", "tags": ["catering","biryani","events"] },
+    { "path": "kunjuveettil/", "icon": "kunjuveettil/logo.jpeg",        "name": "Kunjuveettil Bakers",       "summary": "Bakery & juice hub digital card.", "category": "menus", "tags": ["bakery","juice"] },
+    { "path": "lakshmibakers/", "icon": "lakshmibakers/logo.png",       "name": "Lakshmi Bakers",            "summary": "FSSAI-registered bakery digital card.", "category": "menus", "tags": ["bakery","sweets"] },
+    { "path": "dinubakery/", "icon": "dinubakery/logo.png",          "name": "Dinu Bakery",               "summary": "Bakery since 1976, with UPI payments.", "category": "menus", "location": "Koppam", "tags": ["bakery","upi"] },
+    { "path": "royalgroup/",          "name": "Royal Group",               "summary": "Caterers & event organisers: catering, wedding planning, stage & arch decoration.", "category": "menus", "tags": ["catering","wedding","decoration"] },
 
-    </div>
-  </header><!-- End Header -->
+    { "path": "rktvm/", "icon": "rktvm/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",               "name": "RK Wedding Mall — East Fort","summary": "Family shopping landmark website.", "category": "retail", "location": "Thiruvananthapuram", "tags": ["wedding","textiles","mall"] },
+    { "path": "rkvithura/", "icon": "rkvithura/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",           "name": "RK Wedding Mall — Vithura", "summary": "Family shopping website at Kalunk Junction.", "category": "retail", "location": "Vithura", "tags": ["wedding","textiles","mall"] },
+    { "path": "rkkaniyapuram/", "icon": "rkkaniyapuram/ChatGPT Image Jul 23, 2026, 05_46_01 PM.png",       "name": "RK Wedding Mall — Kaniyapuram","summary": "Family shopping website at Pallipuram.", "category": "retail", "location": "Kaniyapuram", "tags": ["wedding","textiles","mall"] },
+    { "path": "sheejas/", "icon": "sheejas/logo.png",             "name": "Sheejas Garments",          "summary": "Garment shop digital card.", "category": "retail", "location": "Vithura", "tags": ["clothing","garments"] },
+    { "path": "barcode/", "icon": "barcode/logo.jpg",             "name": "Barcode Clothings",         "summary": "Clothing store digital card.", "category": "retail", "location": "Vithura", "tags": ["clothing","fashion"] },
+    { "path": "classic-garments/", "icon": "classic-garments/images/logo.png",    "name": "Classic Garments",          "summary": "Wholesale & retail clothing, plus recharge and bill-payment services.", "category": "retail", "tags": ["clothing","wholesale","recharge"] },
+    { "path": "nilayil/", "icon": "nilayil/logo.png",             "name": "Nilayil — The Life Store",  "summary": "Shop picker: sportswear, shoes, chappals, umbrellas and bags.", "category": "retail", "tags": ["shoes","bags","umbrella"] },
+    { "path": "nilayil/vithura.html", "icon": "nilayil/logo.png", "name": "Nilayil Shoe Palace — Vithura","summary": "Branch digital card.", "category": "retail", "location": "Vithura", "tags": ["shoes","footwear"] },
+    { "path": "nilayil/aryanadu.html", "icon": "nilayil/logo.png","name": "Nilayil Shoe Palace — Aryanadu","summary": "Branch digital card.", "category": "retail", "location": "Aryanadu", "tags": ["shoes","footwear"] },
+    { "path": "maharaja/", "icon": "maharaja/logo.JPG",            "name": "Maharaja Studio & Silver Jewellery","summary": "Photo studio and silver jewellery, with reviews and UPI.", "category": "retail", "location": "Peroorkada", "tags": ["jewellery","silver","studio","photography"] },
+    { "path": "avm/", "icon": "avm/images/photo.jpg",                 "name": "AVM Jewellery",             "summary": "916 hallmark gold jewellery collections.", "category": "retail", "tags": ["gold","jewellery"] },
+    { "path": "poojatheertham/", "icon": "poojatheertham/images/photo.png",      "name": "Pooja Theertham",           "summary": "Branded mobiles, tablets and tech gadgets showroom.", "category": "retail", "location": "Vithura", "tags": ["mobiles","electronics","gadgets"] },
+    { "path": "amart/", "icon": "amart/logo.png",               "name": "A Mart",                    "summary": "Margin-free supermarket.", "category": "retail", "location": "Vithura", "tags": ["supermarket","grocery"] },
+    { "path": "a001/", "icon": "a001/images/photo.jpg",                "name": "SM Stores — Manoj Madhavan","summary": "Mobile recharge and stationery shop.", "category": "retail", "tags": ["stationery","recharge"] },
+    { "path": "comorebi/", "icon": "comorebi/images/logo.png",            "name": "Comorebi",                  "summary": "Handpicked spices from Ponmudi, Munnar and Idukki.", "category": "retail", "tags": ["spices","organic"] },
+    { "path": "dhanalakshmi/", "icon": "dhanalakshmi/logo.png",        "name": "Dhanalakshmi Exims",        "summary": "Traders for RCN, soya and cashew kernels.", "category": "retail", "tags": ["cashew","export","trading"] },
+    { "path": "chandracashews/contact.vcf","name": "Chandra Cashews (vCard)","summary": "Contact file only — no web page yet.", "category": "retail", "tags": ["cashew","vcf","contact"] },
 
-  <!-- ======= Hero Section ======= -->
-  <section class="hero-section" id="hero">
+    { "path": "chandrainn/", "icon": "chandrainn/smalllogo.png",          "name": "Chandra Inn",               "summary": "\"Stay Smart\" hotel digital card.", "category": "stay", "location": "Kollam", "tags": ["hotel","rooms"] },
+    { "path": "rohini-international/", "icon": "rohini-international/images/logo.jpg","name": "Hotel Rohini International","summary": "Luxury hotel with the flavours of Ponmudi hills.", "category": "stay", "location": "Ponmudi", "tags": ["hotel","luxury"] },
+    { "path": "ponmudidale/", "icon": "ponmudidale/roundedlogo.png",         "name": "Ponmudi Dale Homestay",     "summary": "Homestay digital card.", "category": "stay", "location": "Ponmudi", "tags": ["homestay","tourism"] },
+    { "path": "sooryatouristhome/", "icon": "sooryatouristhome/logo.png",   "name": "Soorya Tourist Home",       "summary": "Tourist home / lodge card.", "category": "stay", "tags": ["lodge","rooms"] },
+    { "path": "santhikrishna/", "icon": "santhikrishna/logo.jpg",       "name": "Santhikrishna Palace",      "summary": "Venue card with reviews and directions.", "category": "stay", "tags": ["venue","auditorium"] },
 
-    <div class="wave">
+    { "path": "dreamhome/", "icon": "dreamhome/logo.jpg",           "name": "Dream Home Builders",       "summary": "Builders digital card.", "category": "build", "tags": ["builders","construction"] },
+    { "path": "sreeassociates/", "icon": "sreeassociates/logo.png",      "name": "Sree Associates",           "summary": "Engineers and developers.", "category": "build", "tags": ["engineers","construction"] },
+    { "path": "ssk/", "icon": "ssk/images/photo.jpg",                 "name": "SSK Constructions",         "summary": "Construction company card.", "category": "build", "tags": ["construction"] },
+    { "path": "drs/", "icon": "drs/images/logo.jpg",                 "name": "DRS Interlock",             "summary": "Concrete interlock brick and paver manufacturers.", "category": "build", "tags": ["interlock","pavers","bricks"] },
+    { "path": "thadathil/", "icon": "thadathil/images/photo.jpeg",           "name": "Thadathil Steels & Hardware","summary": "Cement, hardware and paint dealers.", "category": "build", "tags": ["cement","hardware","paint"] },
+    { "path": "leelametals/", "icon": "leelametals/logo.jpg",         "name": "Leela Metals",              "summary": "TMT bars, PVC/UPVC/CPVC pipes, water tanks.", "category": "build", "location": "Vithura", "tags": ["tmt","pipes","hardware"] },
+    { "path": "mahadeva/", "icon": "mahadeva/person.jpg",            "name": "Mahadeva Cement Moulding — Ajesh K","summary": "Cement moulding works.", "category": "build", "tags": ["cement","moulding"] },
+    { "path": "mahadevapower/", "icon": "mahadevapower/logo.jpg",       "name": "Mahadeva Power Solutions",  "summary": "Microtek, Amaron & Exide dealer; solar and lithium batteries since 2010.", "category": "build", "location": "Vithura", "tags": ["inverter","battery","solar"] },
+    { "path": "rohinirubbers/", "icon": "rohinirubbers/images/photo.jpg",       "name": "Rohini Rubbers — M.J. Vaisakh","summary": "Licensed rubber dealer.", "category": "build", "tags": ["rubber","trading"] },
+    { "path": "rhl001/", "icon": "rhl001/images/r1.jpeg",              "name": "Dhanya Saw Mill — Rahul RS","summary": "Timber business and saw mill.", "category": "build", "tags": ["timber","wood"] },
+    { "path": "jvs/", "icon": "jvs/images/photo.jpg",                 "name": "JVS Interiors — Jayaprakash VK","summary": "Interior design.", "category": "build", "tags": ["interiors"] },
+    { "path": "pooramhomes/", "icon": "pooramhomes/images/logo.jpg",         "name": "Pooram Homes — Rejith K S", "summary": "Interior designers.", "category": "build", "location": "Thiruvananthapuram", "tags": ["interiors","homes"] },
+    { "path": "sevencore/", "icon": "sevencore/logo.png",           "name": "Seven Core Interiors — Subash K Sathyan","summary": "Project manager card.", "category": "build", "location": "Haripad", "tags": ["interiors","project"] },
+    { "path": "sevens1/", "icon": "sevens1/logo.png",             "name": "Seven Core — Prasanth S",   "summary": "Project staff card.", "category": "build", "tags": ["interiors","project"] },
+    { "path": "vishnu/", "icon": "vishnu/images/photo.png",              "name": "MasterCraft — Vishnu NT",   "summary": "Carpentry, interior/exterior design and modular works.", "category": "build", "tags": ["carpentry","modular"] },
 
-      <svg width="100%" height="355px" viewBox="0 0 1920 355" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-        <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-          <g id="Apple-TV" transform="translate(0.000000, -402.000000)" fill="#FFFFFF">
-            <path d="M0,439.134243 C175.04074,464.89273 327.944386,477.771974 458.710937,477.771974 C654.860765,477.771974 870.645295,442.632362 1205.9828,410.192501 C1429.54114,388.565926 1667.54687,411.092417 1920,477.771974 L1920,757 L1017.15166,757 L0,757 L0,439.134243 Z" id="Path"></path>
-          </g>
-        </g>
-      </svg>
+    { "path": "starvithura/", "icon": "starvithura/logo.jpg",         "name": "Star Creations (SAJEC)",    "summary": "Digital branding, marketing, web design, corporate video.", "category": "biz", "location": "Vithura", "tags": ["agency","marketing","web design"] },
+    { "path": "geoconsole/", "icon": "geoconsole/assets/images/logo1.svg",          "name": "GeoConsole",                "summary": "Geospatial data management: real-time mapping, analysis, 2D/3D visualisation.", "category": "biz", "tags": ["gis","maps","saas"] },
+    { "path": "web1/", "icon": "web1/images/logo.png",                "name": "CasCore Bio",               "summary": "CRISPR gene editing, diagnostics and cell therapy company website.", "category": "biz", "tags": ["biotech","crispr"] },
+    { "path": "indiamagister/", "icon": "indiamagister/images/logo.png",       "name": "India Magister",            "summary": "ISO 9001:2015 online learning platform for competitive exams.", "category": "biz", "tags": ["education","exams"] },
+    { "path": "botello/", "icon": "botello/LogoBlack.png",             "name": "Botello",                   "summary": "\"Your Corporate Avatar\" — business tech services.", "category": "biz", "tags": ["tech","startup"] },
+    { "path": "fist/", "icon": "fist/assets/images/profile/fist-square.jpg",                "name": "Fist Social",               "summary": "Digital branding, marketing and IT infrastructure support.", "category": "biz", "tags": ["agency","it"] },
+    { "path": "card/", "icon": "card/logo.jpg",                "name": "Cardly Demo — Saji Jacob",  "summary": "Sample card for Star Creations.", "category": "biz", "tags": ["demo","sample"] },
+    { "path": "c0001/", "icon": "c0001/logos.jpeg",               "name": "Raed Cabs — Shameer Al Hameed","summary": "Taxi service across Saudi Arabia from Riyadh.", "category": "biz", "location": "Riyadh", "tags": ["taxi","cabs","saudi"] },
 
-    </div>
+    { "path": "draravindsdentalclinic/", "icon": "draravindsdentalclinic/logo.png","name": "Dr Aravind's Dental Clinic","summary": "Dental clinic with 10+ years' experience.", "category": "health", "location": "Vithura · Nedumangad", "tags": ["dentist","clinic"] },
+    { "path": "dr001/", "icon": "dr001/images/dranil.png",               "name": "Dr. Anil Kumar",            "summary": "Homeopathic doctor.", "category": "health", "tags": ["doctor","homeopathy"] },
+    { "path": "abhijith/", "icon": "abhijith/image1.jpg",            "name": "Abhijith JS — 24hr Ambulance","summary": "24-hour ambulance service.", "category": "health", "tags": ["ambulance","emergency"] },
+    { "path": "yameema/", "icon": "yameema/images/logo.jpeg",             "name": "Yameema Beauty Studio & Spa","summary": "Threading, waxing, facials, manicure for men and women.", "category": "health", "tags": ["beauty","spa","salon"] },
 
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-12 hero-text-image">
-          <div class="row">
-            <div class="col-lg-8 text-center text-lg-start">
-              <h1 data-aos="fade-right">Promote Your Brand Using Cardly</h1>
-              <p class="mb-5" data-aos="fade-right" data-aos-delay="100">Next generation businesses cards with privacy options</p>
-              <p data-aos="fade-right" data-aos-delay="200" data-aos-offset="-500"><a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-outline-white">Buy Now</a></p>
-            </div>
-            <div class="col-lg-4 iphone-wrap">
-              <img src="assets/img/phone.png" alt="Image" class="phone-1" data-aos="fade-right">
-              <img src="assets/img/card.png" alt="Image" class="phone-2" data-aos="fade-right" data-aos-delay="200">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    { "path": "just4entertainment/", "icon": "just4entertainment/logo.png",  "name": "Just 4 Entertainment",      "summary": "Event ticketing powerhouse.", "category": "events", "tags": ["tickets","events"] },
+    { "path": "just4it/", "icon": "just4it/logo.png",             "name": "Just 4 Entertainment (alt)","summary": "Alternate version of the ticketing card.", "category": "events", "tags": ["tickets","events"] },
+    { "path": "shafeer/", "icon": "shafeer/photo.jpg",             "name": "Shafeer Khan",              "summary": "Event ticketing card with UPI.", "category": "events", "tags": ["tickets"] },
+    { "path": "royalwedding/", "icon": "royalwedding/photo.jpeg",        "name": "Royal Wedding Co. — Manu Mannoor","summary": "Wedding company card.", "category": "events", "tags": ["wedding","planner"] },
+    { "path": "aswin/", "icon": "aswin/photo.jpg",               "name": "Aswin Vijay",               "summary": "Magician, mentalist, Bigg Boss fame.", "category": "events", "tags": ["magician","artist"] },
+    { "path": "chitraiyer/", "icon": "chitraiyer/chithra1.jpg",          "name": "Chitra Iyer",               "summary": "Singer-performer, actor, animal welfare activist.", "category": "events", "tags": ["singer","actor"] },
+    { "path": "vvn/", "icon": "vvn/logo.png",                 "name": "Vineesh V Nair",            "summary": "Professional model & actor.", "category": "events", "tags": ["model","actor"] },
 
-  </section><!-- End Hero -->
+    { "path": "rpillai/", "icon": "rpillai/logo.png",             "name": "Rajesh Pillai",             "summary": "Branch manager, FastDrive Cars Dubai.", "category": "people", "location": "Dubai", "tags": ["car rental","manager"] },
+    { "path": "nithin/",              "name": "Nithin Jaganath Narayanan", "summary": "Operations manager, Virtus Group.", "category": "people", "location": "Kuwait", "tags": ["dental","operations"] },
+    { "path": "cherin/", "icon": "cherin/cherin.jpg",              "name": "Cherin Eapen Moothedathu",  "summary": "Director, Moothedathu Exporters.", "category": "people", "tags": ["exporter","director"] },
+    { "path": "sanu/", "icon": "sanu/photo.jpeg",                "name": "Sanu Chandra Bose",         "summary": "Entrepreneur.", "category": "people", "location": "UAE", "tags": ["entrepreneur"] },
+    { "path": "bajoresadasivan/", "icon": "bajoresadasivan/logo.png",     "name": "Bajore Sadasivan",          "summary": "Chairman, Baj Education Trust.", "category": "people", "location": "Bangalore", "tags": ["education","chairman"] },
+    { "path": "aravind-ss/", "icon": "aravind-ss/images/photo.jpg",          "name": "Aravind SS",                "summary": "Canara Bank branch manager.", "category": "people", "tags": ["bank","manager"] },
+    { "path": "vipin/", "icon": "vipin/images/vipin.png",               "name": "Vipin B",                   "summary": "Director, Ananthapuram Pappad Cluster.", "category": "people", "tags": ["pappad","director"] },
+    { "path": "sh001/", "icon": "sh001/images/shibu.png",               "name": "Shibu Kumar",               "summary": "Courier, insurance and mobile recharge distribution.", "category": "people", "tags": ["courier","insurance"] },
+    { "path": "fa001/", "icon": "fa001/images/photo.png",               "name": "Fr. Geogy George",          "summary": "Clergy.", "category": "people", "tags": ["church","priest"] },
+    { "path": "parvathyar/", "icon": "parvathyar/images/photo.jpg",          "name": "Parvathy A R",              "summary": "Social worker and motivator.", "category": "people", "tags": ["social work","counselling"] },
+    { "path": "chittarbinu/", "icon": "chittarbinu/Binupf.jpg",         "name": "Chittattil Binu",           "summary": "Personal digital card.", "category": "people", "tags": ["personal"] },
 
-  <main id="main">
+    { "path": "ssg/1/", "icon": "ssg/1/images/home.jpeg",  "name": "Grace Villa",            "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/2/", "icon": "ssg/2/images/h2.jpeg",  "name": "Shinu Jose Kurisinkal",  "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/3/", "icon": "ssg/3/3.jpeg",  "name": "Vaikundam",              "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/4/",  "name": "Adathimalayil Anil's House","summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/5/", "icon": "ssg/5/ssg5.jpeg",  "name": "Neelanjanam",            "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/6/", "icon": "ssg/6/ssg5.jpeg",  "name": "Ambalath House",         "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/7/", "icon": "ssg/7/pc1.png",  "name": "Vilayil Veedu",          "summary": "Family home contact card.", "category": "homes", "location": "Kottiyam", "tags": ["home"] },
+    { "path": "ssg/8/", "icon": "ssg/8/hm.jpeg",  "name": "Padma Bhavan (പത്മ ഭവൻ)", "summary": "Family home contact card.", "category": "homes", "tags": ["home","malayalam"] },
+    { "path": "ssg/9/", "icon": "ssg/9/hm2.jpeg",  "name": "Shameer TK",             "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/10/", "icon": "ssg/10/img.jpeg", "name": "Santhipurath House",     "summary": "Family home contact card.", "category": "homes", "tags": ["home"] },
+    { "path": "ssg/11/", "icon": "ssg/11/Bgimage.jpg", "name": "Putheri",                "summary": "Greendale Villas, Poojapura.", "category": "homes", "location": "Thiruvananthapuram", "tags": ["home"] },
 
+    { "path": "i/a/",                 "name": "Marriage Invitation",       "summary": "Video wedding invitation with location and Instagram.", "category": "invites", "tags": ["wedding","invitation","video"] },
+    { "path": "i/b/", "icon": "i/b/bgimage.jpg",                 "name": "Invitation Redirect",       "summary": "Redirects to an external invitation page (SandhyaAjay).", "category": "invites", "tags": ["redirect","invitation"] },
+    { "path": "brochure/demo/",       "name": "Demo Brochure",             "summary": "PDF flip-brochure viewer demo.", "category": "invites", "tags": ["brochure","pdf"] },
+    { "path": "brochure/fox3d/",      "name": "3D PDF Brochure",           "summary": "3D flipbook PDF viewer.", "category": "invites", "tags": ["brochure","flipbook","3d"] },
 
-    <section class="container my-5">
-        <h1>Welcome to Cardly</h1>
-        <p>Your one-stop-shop for premium NFC-enabled business cards.</p>
-        <p>We understand the importance of making a great first impression, and our mission is to help you do just that.Our NFC business cards are designed to provide you with a simple and convenient way to share your contact information with others. With just a tap, you can instantly transfer your contact details, website URL, social media profiles, and more to your recipient's smartphone or tablet. It's fast, easy, and hassle-free.</p>
-
-        <p>We pride ourselves on using the latest and most advanced technology to produce high-quality NFC-enabled business cards that are both durable and long-lasting. Our cards are designed to withstand wear and tear, so you can be sure that your contact information will always be easily accessible and readily available to your clients, colleagues, and potential partners.</p>
-
-        <p>At Cardly.in, we believe that your business card should be a reflection of your brand identity. That's why we offer a wide range of customization options to help you create a unique and professional design that truly represents who you are and what you do. From custom colors and fonts to logos and images, we can help you create a business card that is both memorable and effective.</p>
-
-        <p>We also believe in being environmentally responsible, which is why all of our NFC business cards are made from sustainable materials. Our commitment to sustainability means that you can promote your business while also doing your part to protect the planet.</p>
-
-        <p>Whether you're a business owner, entrepreneur, or creative professional, our NFC-enabled business cards can help you make a lasting impression and stand out from the competition. Thank you for choosing Cardly.in, and we look forward to helping you take your business to the next level.</p>
-</section>
-
-    <!-- ======= Home Section ======= -->
-
-    
-
-    <section class="section">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-4 me-auto">
-            <h2 class="mb-4">Seamlessly Communicate</h2>
-            <p class="mb-4">You can share your social media and contacs using cardly NFC business cards seamlessly with a tap</p>
-            <p><a href="https://www.youtube.com/watch?v=gHmlW8V53hg" class="btn btn-primary">Watch Now</a></p>
-          </div>
-          <div class="col-md-6" data-aos="fade-left">
-            <img src="assets/img/undraw_svg_2.svg" alt="Image" class="img-fluid">
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section">
-      <div class="container">
-
-        <div class="row justify-content-center text-center">
-          <div class="col-md-7 mb-5">
-            <h2 class="section-heading">Need customizations? Choose the right Branding solution you need</h2>
-            <!-- <p>Seamless Networking Solutions for Individuals, Groups, and Enterprises.</p> -->
-          </div>
-        </div>
-        <div class="row align-items-stretch">
-
-          <div class="col-lg-4 mb-4 mb-lg-0">
-            <div class="pricing h-100 text-center">
-              <span>&nbsp;</span>
-              <h3>Individual</h3>
-              <ul class="list-unstyled">
-                <li>Create stunning business cards for your personal purpose</li>
-            
-              </ul>
-              <div class="price-cta">
-                
-                <p><a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn btn-white">Apply</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 mb-4 mb-lg-0">
-            <div class="pricing h-100 text-center popular">
-              <span class="popularity">POPULAR</span>
-              <h3>Groups</h3>
-              <ul class="list-unstyled">
-                <li>Suitable for Groups and Associations</li>
-                <li>Choose from available Templates</li>
-                <li>Web Profiles</li>
-              </ul>
-              <div class="price-cta">
-                <strong class="price">Custom Pricing</strong>
-                <p><a href="mailto: cardlyindia@gmail.com" class="btn btn-white">Contact Sales</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 mb-4 mb-lg-0">
-            <div class="pricing h-100 text-center">
-              <span class="popularity">PREMIUM</span>
-              <h3>Enterprises</h3>
-              <ul class="list-unstyled">
-                <li>For Comapanies and large groups</li>
-                <li>Design Customizations</li>
-                <li>Web Profiles</li>
-                <li>Premium Support</li>
-              </ul>
-              <div class="price-cta">
-                <strong class="price">Custom Pricing</strong>
-                <p><a href="mailto: cardlyindia@gmail.com" class="btn btn-white">Contact Sales</a></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    
-    <!-- ======= CTA Section ======= -->
-    <section class="section cta-section">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-6 me-auto text-center text-md-start mb-5 mb-md-0">
-            <h2>Make a lasting impression. Be top-of-mind for clients, colleagues, and partners.</h2>
-          </div>
-          <div class="col-md-5 text-center text-md-end">
-            <p><a href="https://forms.gle/XEzzq6fHmLAErCg3A" class="btn d-inline-flex align-items-center"><i class="bx bx-id-card"></i><span>Get It Now</span></a></p>
-          </div>
-        </div>
-      </div>
-    </section><!-- End CTA Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-     
-
-      <div class="row justify-content-center text-center">
-        <div class="col-md-7">
-          <p class="copyright">&copy; Cardly India</p>
-         
-        </div>
-      </div>
-
-    </div>
-  </footer>
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/aos/aos.js"></script>
-  <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GED109S1GN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-GED109S1GN');
+    { "path": "menu/salkara/index0.html", "icon": "menu/salkara/assets/img/icon-180.png","name": "Salkara (index0)",      "summary": "Earlier copy of the Salkara landing.", "category": "archive", "status": "archive", "tags": ["salkara"] },
+    { "path": "menu/salkara_old/",    "name": "Salkara (old)",             "summary": "Previous Salkara landing page.", "category": "archive", "status": "archive", "tags": ["salkara"] },
+    { "path": "menu/salkara_old/web/","name": "Salkara Menu (old)",        "summary": "Previous full web menu.", "category": "archive", "status": "archive", "tags": ["salkara","menu"] },
+    { "path": "abhinav/menu.html", "icon": "abhinav/images/food.png",    "name": "Abhinav Menu (duplicate)",  "summary": "Duplicate of menu/abhinav.", "category": "archive", "status": "archive", "tags": ["abhinav","menu"] },
+    { "path": "rkvithura/old/", "icon": "rkvithura/old/logo.png",       "name": "RK Wedding Mall Vithura (old card)","summary": "Previous digital card version.", "category": "archive", "status": "archive", "tags": ["rk"] },
+    { "path": "starvithura/_old/", "icon": "starvithura/_old/images/logo.jpg",    "name": "Star Creations (old)",      "summary": "Previous Star Creations site.", "category": "archive", "status": "archive", "tags": ["star"] },
+    { "path": "rpillai/index copy.html", "icon": "rpillai/logo.png","name": "Rajesh Pillai (copy)",    "summary": "Backup copy of the card.", "category": "archive", "status": "archive", "tags": ["rpillai"] },
+    { "path": "ssg/5/index00.html", "icon": "ssg/5/ssg5.jpeg",   "name": "Ambalath House (draft)",    "summary": "Draft stored inside ssg/5.", "category": "archive", "status": "archive", "tags": ["home"] },
+    { "path": "fist copy/", "icon": "fist copy/assets/images/profile/fist-square.jpg",           "name": "Fist Social (copy)",        "summary": "Duplicate of fist/.", "category": "archive", "status": "archive", "tags": ["fist"] },
+    { "path": "_sample/", "icon": "_sample/images/logo.png",             "name": "Sample Template",           "summary": "India Magister-based template sample.", "category": "archive", "status": "archive", "tags": ["template"] },
+    { "path": "_blocked_jobulal/", "icon": "_blocked_jobulal/images/logo.png",    "name": "Jobulal T J (blocked)",     "summary": "Sree Sai Agencies card — disabled.", "category": "archive", "status": "archive", "tags": ["blocked"] },
+    { "path": "index_old.html", "icon": "assets/img/apple-touch-icon.png",       "name": "Old Home Page",             "summary": "Previous cardly.in home.", "category": "archive", "status": "archive", "tags": ["home"] },
+    { "path": "nosite.html", "icon": "assets/img/apple-touch-icon.png",          "name": "No-Site Page",              "summary": "Placeholder page.", "category": "archive", "status": "archive", "tags": ["placeholder"] },
+    { "path": "404.html", "icon": "assets/img/apple-touch-icon.png",             "name": "Root 404 Page",             "summary": "Current GitHub Pages 404.", "category": "archive", "status": "archive", "tags": ["404"] }
+  ]
+}
 </script>
 
-</body>
+<style>
+:root{
+  --bg:#0b0d17;--bg2:#12152a;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);
+  --text:#eef1ff;--muted:#9aa3c7;--radius:18px;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 15% 10%,rgba(0,212,255,.18),transparent 70%),
+             radial-gradient(35% 30% at 85% 5%,rgba(139,92,246,.22),transparent 70%),
+             radial-gradient(40% 40% at 70% 90%,rgba(255,79,163,.12),transparent 70%);}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
+/* hero */
+header.hero{padding:56px 0 28px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#00d4ff,#8b5cf6);display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px}
+.code{font-size:13px;color:#ff4fa3;font-weight:700;letter-spacing:.2em;margin-top:22px}
+h1{font-size:clamp(32px,5.5vw,58px);line-height:1.05;font-weight:850;letter-spacing:-.03em;margin:10px 0 12px}
+h1 span{background:linear-gradient(90deg,#00d4ff,#8b5cf6 45%,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--text);font-size:15px;margin-right:4px}
+
+/* sticky search */
+.bar{position:sticky;top:0;z-index:20;padding:14px 0;background:rgba(11,13,23,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 90px 14px 46px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.6}
+.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:600 12px var(--font);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.toggle{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.toggle button{font:600 13px var(--font);color:var(--muted);background:none;border:0;padding:10px 12px;border-radius:9px;cursor:pointer}
+.toggle button.on{background:rgba(255,255,255,.09);color:var(--text)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 13px var(--font);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--text)}
+.chip.on{color:#0b0d17;background:var(--c,#fff);border-color:transparent}
+.chip small{opacity:.7;margin-left:4px}
+.archsw{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none}
+.archsw input{accent-color:#8b5cf6;width:16px;height:16px}
+
+/* sections */
+main{padding:26px 0 70px}
+section.cat{margin-top:38px}
+.cathead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.caticon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.cathead h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.cathead p{color:var(--muted);font-size:14px}
+.cathead .count{margin-left:auto;font:700 13px var(--font);color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:5px 11px;border-radius:999px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--c),transparent)}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 7%,rgba(255,255,255,.03))}
+.card .top{display:flex;align-items:flex-start;gap:12px}
+.avatar{flex:none;position:relative;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#0b0d17;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff));overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.avatar.fit img{object-fit:contain;padding:4px}
+.card h3{font-size:16px;font-weight:700;line-height:1.3}
+.card .sum{color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.loc{font-size:12px;color:var(--c)}
+.path{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#6f78a0;margin-left:auto}
+.arch{font-size:11px;font-weight:700;color:#0b0d17;background:#94a3b8;border-radius:6px;padding:1px 6px}
+mark{background:rgba(255,197,49,.3);color:inherit;border-radius:3px;padding:0 1px}
+
+/* list view */
+body.list .grid{grid-template-columns:1fr;gap:6px}
+body.list .card{flex-direction:row;align-items:center;padding:10px 14px;gap:14px}
+body.list .card::before{inset:0 auto 0 0;width:3px;height:auto;background:var(--c)}
+body.list .card .top{flex:0 0 300px;align-items:center}
+body.list .avatar{width:34px;height:34px;font-size:13px;border-radius:10px}
+body.list .card .sum{font-size:13.5px}
+body.list .tag{display:none}
+body.list .meta{margin:0;flex:0 0 auto}
+
+.empty{display:none;text-align:center;padding:70px 20px;color:var(--muted)}
+.empty b{display:block;font-size:42px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:#00d4ff}
+@media (max-width:720px){
+  body.list .card{flex-wrap:wrap}
+  body.list .card .top{flex:1 1 100%}
+  .toggle{display:none}
+  .archsw span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <a class="logo" id="homeLink" href="/"><i>C</i><span id="brand">Cardly</span></a>
+  <div class="code">404 · PAGE NOT FOUND</div>
+  <h1>Looking for a card?<br><span>Find it here.</span></h1>
+  <p class="lede">That link didn't land, but every Cardly card, QR menu, mini-site and app is listed below. Search by name, place or service.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="searchrow">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search names, places, services… e.g. bakery, Vithura, pdf" autocomplete="off" aria-label="Search">
+        <kbd>/</kbd>
+      </label>
+      <label class="archsw" title="Show archived / duplicate pages"><input type="checkbox" id="showArch"><span>Archive</span></label>
+      <div class="toggle" role="group" aria-label="View">
+        <button id="vGrid" class="on" aria-label="Grid view">▦</button>
+        <button id="vList" aria-label="List view">☰</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="sections"></div>
+  <div class="empty" id="empty"><b>🔍</b>Nothing matches “<span id="emptyQ"></span>”. Try another word.</div>
+</main>
+
+<footer class="wrap">
+  <p>Want your own digital card, QR menu or website? <a id="orderLink" href="https://forms.gle/XEzzq6fHmLAErCg3A" target="_blank" rel="noopener">Order from Cardly</a> · <a href="mailto:cardlyindia@gmail.com">cardlyindia@gmail.com</a></p>
+  <p style="margin-top:6px" id="updated"></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById("cardly-data").textContent); }
+  catch(e){ document.getElementById("sections").innerHTML = '<p style="color:#ff4fa3;padding:40px 0">Directory data has a JSON error: ' + e.message + '</p>'; return; }
+
+  // Links: root-relative on the live site, "../" when opened from disk.
+  var isFile = location.protocol === "file:";
+  var BASE = isFile ? "../" : "/";
+  function href(s){
+    if (s.url) return s.url;
+    var p = s.path || "";
+    if (isFile && (p === "" || p.slice(-1) === "/")) p += "index.html";
+    return BASE + p.split("/").map(encodeURIComponent).join("/");
+  }
+  document.getElementById("homeLink").href = isFile ? "../index.html" : "/";
+
+  var cats = DATA.categories, catById = {};
+  cats.forEach(function(c){ catById[c.id] = c; });
+  var sites = DATA.sites.map(function(s, i){
+    var c = catById[s.category] || catById.archive || cats[0];
+    s._cat = c; s._i = i;
+    s._archived = s.status === "archive" || s.category === "archive";
+    s._hay = [s.name, s.summary, s.location, (s.tags||[]).join(" "), s.path, c.title].join(" ").toLowerCase();
+    return s;
+  });
+
+  var state = { q: "", cat: "all", arch: false };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+  function hi(t, terms){
+    var out = esc(t);
+    terms.forEach(function(w){
+      if (w.length < 2) return;
+      var re = new RegExp("(" + esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(/(<[^>]*>)|([^<]+)/g, function(m, tag, txt){ return tag ? tag : txt.replace(re, "<mark>$1</mark>"); });
+    });
+    return out;
+  }
+  function iconSrc(s){
+    if (!s.icon) return "";
+    if (/^(https?:|data:)/.test(s.icon)) return s.icon;
+    return BASE + s.icon.split("/").map(encodeURIComponent).join("/");
+  }
+  // logos/svg/png icons are shown whole; photos are cropped to fill
+  function iconFit(s){ return /logo|icon|favicon|\.svg$|food|biryani/i.test(s.icon || ""); }
+  function initials(n){
+    var w = n.replace(/\(.*?\)/g, "").replace(/[—|·-]/g, " ").trim().split(/\s+/).filter(function(x){ return /[A-Za-zഀ-ൿ]/.test(x); });
+    return ((w[0]||"?")[0] + (w[1] ? w[1][0] : "")).toUpperCase();
+  }
+
+  // stats
+  var live = sites.filter(function(s){ return !s._archived; });
+  var nonArchCats = cats.filter(function(c){ return c.id !== "archive"; }).length;
+  var count = function(id){ return live.filter(function(s){ return s.category === id; }).length; };
+  $("stats").innerHTML =
+    '<div class="stat"><b>' + live.length + '</b>live pages</div>' +
+    '<div class="stat"><b>' + nonArchCats + '</b>sections</div>' +
+    '<div class="stat"><b>' + (count("people") + count("retail") + count("build") + count("health") + count("events") + count("stay")) + '</b>business cards</div>' +
+    '<div class="stat"><b>' + count("menus") + '</b>menus &amp; food</div>' +
+    '<div class="stat"><b>' + count("apps") + '</b>apps</div>';
+  $("brand").textContent = DATA.siteName || "Cardly";
+  if (DATA.updated) $("updated").textContent = "Directory updated " + DATA.updated + " · " + sites.length + " pages indexed";
+
+  // chips
+  function renderChips(){
+    var html = '<button class="chip' + (state.cat === "all" ? " on" : "") + '" data-cat="all" style="--c:#eef1ff">All</button>';
+    cats.forEach(function(c){
+      if (c.id === "archive" && !state.arch) return;
+      var n = sites.filter(function(s){ return s.category === c.id && (state.arch || !s._archived); }).length;
+      if (!n) return;
+      html += '<button class="chip' + (state.cat === c.id ? " on" : "") + '" data-cat="' + c.id + '" style="--c:' + c.color + '">' + c.icon + " " + esc(c.title) + "<small>" + n + "</small></button>";
+    });
+    $("chips").innerHTML = html;
+  }
+
+  function render(){
+    var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var out = "", total = 0;
+    cats.forEach(function(c){
+      if (state.cat !== "all" && state.cat !== c.id) return;
+      var list = sites.filter(function(s){
+        if (s._cat !== c) return false;
+        if (s._archived && !state.arch) return false;
+        return terms.every(function(w){ return s._hay.indexOf(w) !== -1; });
+      });
+      if (!list.length) return;
+      total += list.length;
+      out += '<section class="cat" id="cat-' + c.id + '" style="--c:' + c.color + '">' +
+        '<div class="cathead"><div class="caticon">' + c.icon + '</div><div><h2>' + esc(c.title) + '</h2><p>' + esc(c.blurb || "") + '</p></div><span class="count">' + list.length + '</span></div>' +
+        '<div class="grid">' + list.map(function(s){
+          var tags = (s.tags || []).slice(0, 3).map(function(t){ return '<span class="tag">' + hi(t, terms) + "</span>"; }).join("");
+          var ext = s.url ? ' target="_blank" rel="noopener"' : "";
+          return '<a class="card" href="' + esc(href(s)) + '"' + ext + ">" +
+            '<div class="top"><div class="avatar' + (iconFit(s) ? " fit" : "") + '">' + esc(initials(s.name)) +
+              (s.icon ? '<img src="' + esc(iconSrc(s)) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "") + '</div><h3>' + hi(s.name, terms) + "</h3></div>" +
+            '<p class="sum">' + hi(s.summary, terms) + "</p>" +
+            '<div class="meta">' + (s._archived ? '<span class="arch">ARCHIVE</span>' : "") +
+              (s.location ? '<span class="loc">📍 ' + hi(s.location, terms) + "</span>" : "") + tags +
+              '<span class="path">/' + esc(s.url ? "external" : s.path) + "</span></div></a>";
+        }).join("") + "</div></section>";
+    });
+    $("sections").innerHTML = out;
+    $("empty").style.display = total ? "none" : "block";
+    $("emptyQ").textContent = state.q;
+  }
+
+  // events
+  var t;
+  $("q").addEventListener("input", function(e){
+    clearTimeout(t);
+    t = setTimeout(function(){ state.q = e.target.value.trim(); render(); }, 80);
+  });
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); render();
+    window.scrollTo({ top: document.querySelector(".bar").offsetTop, behavior: "smooth" });
+  });
+  $("showArch").addEventListener("change", function(e){
+    state.arch = e.target.checked;
+    if (!state.arch && state.cat === "archive") state.cat = "all";
+    renderChips(); render();
+  });
+  function setView(v){
+    document.body.classList.toggle("list", v === "list");
+    $("vGrid").classList.toggle("on", v !== "list");
+    $("vList").classList.toggle("on", v === "list");
+    try { localStorage.setItem("cardlyView", v); } catch(e){}
+  }
+  $("vGrid").onclick = function(){ setView("grid"); };
+  $("vList").onclick = function(){ setView("list"); };
+  try { if (localStorage.getItem("cardlyView") === "list") setView("list"); } catch(e){}
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+    if (e.key === "Escape" && document.activeElement === $("q")) { $("q").value = ""; state.q = ""; render(); }
+  });
+
+  // Pre-fill search from the URL that 404'd (e.g. /rkvitura → "rkvitura") or ?q=
+  var params = new URLSearchParams(location.search);
+  var guess = params.get("q");
+  if (!guess && !isFile) {
+    var seg = location.pathname.replace(/\/(index\.html?)?$/i, "").split("/").filter(Boolean).pop() || "";
+    if (seg && seg.toLowerCase() !== "404") {
+      seg = decodeURIComponent(seg).toLowerCase();
+      var hit = sites.some(function(s){ return s._hay.indexOf(seg) !== -1; });
+      if (hit) guess = seg;
+    }
+  }
+  if (guess) { $("q").value = guess; state.q = guess; }
+
+  renderChips(); render();
+})();
+</script>
+</body>
 </html>
