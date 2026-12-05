@@ -558,6 +558,17 @@
         K({ hip: [80, 140], t: 73.7, a1: [0, 0], a2: [95, 95], l1: [-95, -95], l2: [0, -90], ft: -90, ft2: -95 }, 900, 'Return — inhale', 600)] } }),
 
     /* ───────────── CARDIO / FULL BODY ───────────── */
+    X({ id: 'march', name: 'Brisk Walk / March on the Spot', part: 'cardio', sub: 'low', equip: [], lvl: 1, pri: 1, type: 'time', reps: '10-30 min', met: 4, beginner: true,
+      prim: ['Heart & lungs', 'Legs'], sec: ['Hip flexors', 'Calves', 'Blood sugar control'],
+      setup: 'Stand tall with feet hip-width apart. Outdoors, walk briskly; indoors, march on the spot.',
+      steps: ['Lift one knee to about hip height while the opposite arm swings forward.', 'Place the foot down softly and switch legs.', 'Keep a pace where you can talk but not sing.', 'Continue for the set time; slow down for the last 2 minutes.'],
+      pos: [['Head', 'Up, eyes forward, chin level.'], ['Shoulders', 'Relaxed and down.'], ['Arms', 'Bent about 90°, swinging naturally opposite to the legs.'], ['Core', 'Lightly braced, standing tall.'], ['Feet', 'Land softly on the whole foot — good cushioned shoes.']],
+      err: ['Slouching forward', 'Going too fast to talk', 'Stomping hard on the floor'],
+      breathe: 'Breathe naturally and rhythmically — you should be able to talk.', tip: 'Safest cardio for diabetes, high BP, heart conditions and beginners. A 10–15 min walk after meals helps blood sugar.',
+      anim: { hl: ['thigh', 'calves'], k: [
+        K({ hip: [100, 100], t: 2, a1: [-20, 30], a2: [22, 80], l1: [50, -5], l2: [0, 0], g: 1 }, 450, 'Lift the knee, swing the opposite arm'),
+        K({ hip: [100, 100], t: 2, a1: [22, 80], a2: [-20, 30], l1: [0, 0], l2: [50, -5], g: 1 }, 450, 'Switch — steady, talkable pace')] } }),
+
     X({ id: 'jumpingjack', name: 'Jumping Jacks', part: 'cardio', sub: 'hiit', impact: 'high', equip: [], lvl: 1, pri: 1, type: 'time', reps: '30-60s', met: 8,
       prim: ['Full body', 'Heart & lungs'], sec: ['Calves', 'Shoulders'],
       setup: 'Stand tall, feet together, arms by your sides.',

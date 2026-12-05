@@ -1,5 +1,5 @@
 /* Cardly Gym service worker — offline-first app shell */
-var VERSION = 'cardly-gym-v1.0.0';
+var VERSION = 'cardly-gym-v1.1.0';
 var ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/anim.js', 'js/exercises.js', 'js/diet.js', 'js/app.js',

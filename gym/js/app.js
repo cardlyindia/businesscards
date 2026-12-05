@@ -18,6 +18,41 @@
   var FOCUS = { balanced: 'Balanced', upper: 'Upper body', lower: 'Legs & glutes', core: 'Core / abs' };
   var DIETS = { veg: 'Vegetarian', egg: 'Eggetarian', nonveg: 'Non-vegetarian', vegan: 'Vegan', jain: 'Jain' };
   var CUISINES = { a: 'Any', n: 'North Indian', s: 'South Indian', w: 'West Indian', e: 'East Indian' };
+  var CONDS = {
+    diabetes: { name: 'Type 2 diabetes / prediabetes', cardio: 1, low: ['rice', 'banana', 'chai', 'poha', 'upma', 'biryani', 'raisins', 'paratha', 'dosa'],
+      ex: ['Aim for 150 min/week of moderate cardio plus 2–3 strength sessions — both lower blood sugar.', 'A 10–15 minute walk after meals blunts sugar spikes.', 'Check sugar before and after exercise; carry glucose tablets if you take insulin or sulfonylureas.', 'Wear cushioned shoes and check your feet daily.'],
+      diet: ['Choose low-GI carbs: millets (ragi, jowar, bajra), brown rice in small portions, dal, sabzi.', 'Avoid sugary chai, sweets, fruit juice; eat whole fruit in small portions.', 'Pair every carb with protein or fibre (dal, curd, salad, eggs, paneer).'] },
+    bp: { name: 'High blood pressure', cardio: 1, noHeavy: 1, gentle: 1, low: ['papad', 'pickle', 'namkeen', 'khakhra', 'biryani'],
+      ex: ['Never hold your breath — exhale on every effort.', 'Use moderate weights for 12–15 reps with longer rest; avoid heavy lifts and long static holds.', 'Walk briskly 30 minutes on most days.'],
+      diet: ['Keep salt under 5 g a day; skip pickle, papad, namkeen and packaged foods.', 'Eat potassium-rich foods: fruits, vegetables, coconut water, curd.', 'Limit tea/coffee and avoid alcohol.'] },
+    chol: { name: 'High cholesterol / triglycerides', cardio: 2, low: ['paratha', 'biryani', 'peanut butter'],
+      ex: ['Do 30–45 minutes of aerobic exercise on most days — it raises good HDL.', 'Add 2–3 strength sessions a week.'],
+      diet: ['Cut fried food, vanaspati, butter and excess ghee.', 'Add oats, flaxseed, almonds and walnuts for soluble fibre and omega-3.', 'Prefer fish, chicken, dal and soy over red meat.'] },
+    fattyliver: { name: 'Fatty liver', cardio: 2, low: ['chai', 'biryani', 'paratha', 'banana'],
+      ex: ['Losing 5–10% of body weight slowly can reverse fatty liver.', 'Combine cardio with strength training each week.'],
+      diet: ['Avoid alcohol completely; cut sugary drinks, maida and fried food.', 'Keep protein and fibre high at every meal.'] },
+    pcos: { name: 'PCOS / PCOD', cardio: 1, low: ['rice', 'chai', 'poha', 'biryani', 'banana'],
+      ex: ['Strength training 3× a week improves insulin sensitivity and hormones.', 'Add short cardio intervals if you feel comfortable; keep sessions consistent.'],
+      diet: ['Low-GI meals with protein at every meal.', 'Include seeds (flax, pumpkin), nuts, curd and plenty of vegetables.'] },
+    thyroid: { name: 'Hypothyroidism', cardio: 1, low: [],
+      ex: ['Build up gradually — energy can vary; consistency matters more than intensity.', 'Strength training helps counter a slower metabolism.'],
+      diet: ['Take thyroid medicine on an empty stomach 30–60 min before breakfast.', 'Keep soy, high-fibre foods and calcium/iron supplements 4 hours away from the medicine.', 'Use iodised salt in moderation.'] },
+    back: { name: 'Lower back pain', noSpine: 1, low: [],
+      ex: ['Focus on core stability: bird dog, dead bug and glute bridges.', 'Avoid loaded bending and twisting of the spine.', 'Stop if pain shoots down your leg, and see a physiotherapist.'], diet: [] },
+    knee: { name: 'Knee pain / arthritis', noKnee: 1, lowImpact: 1, low: [],
+      ex: ['Low-impact only: no jumping. Keep squats pain-free in depth.', 'Strong quads and glutes protect the knees: bridges, step-ups and wall sits at a comfortable angle.'],
+      diet: ['Maintain a healthy weight — every kg lost reduces knee load.', 'Include omega-3 sources (walnuts, flaxseed, fish) and turmeric in cooking.'] },
+    heart: { name: 'Heart condition (doctor-cleared)', cardio: 1, noHeavy: 1, gentle: 2, lowImpact: 1, low: ['papad', 'pickle', 'namkeen', 'paratha', 'biryani'],
+      ex: ['Get clearance from your cardiologist before starting.', 'Use the talk test: you should be able to speak in sentences while exercising.', 'Stop immediately if you feel chest pain, breathlessness, dizziness or palpitations.'],
+      diet: ['Low salt, low saturated fat; plenty of vegetables, dal, whole grains.', 'Avoid fried food, vanaspati and packaged snacks.'] },
+    asthma: { name: 'Asthma', cardio: 1, calm: 1, low: [],
+      ex: ['Keep your inhaler with you; take a longer 10-minute warm-up.', 'Exercise indoors on cold, dusty or high-pollution days.'], diet: [] }
+  };
+  var SPINE = ['deadlift', 'backsquat', 'bbrow', 'russiantwist', 'legraise', 'crunch', 'kbswing', 'burpee', 'squatjump', 'superman'];
+  var HEAVY = ['deadlift', 'backsquat', 'benchpress', 'dips', 'pullup', 'wallsit', 'kbswing', 'burpee', 'squatjump'];
+  var KNEE = ['lunge', 'bulgarian', 'backsquat', 'squatjump', 'burpee', 'highknees', 'buttkick', 'skipping', 'jumpingjack', 'kbswing'];
+  function conds(p) { var c = (p.conds || []).slice(); if (p.joint && c.indexOf('knee') < 0) c.push('knee'); return c.filter(function (k) { return CONDS[k]; }); }
+  function condFlag(p, f) { return conds(p).some(function (k) { return CONDS[k][f]; }); }
   var ACTIVITY = { sedentary: ['Sedentary (desk job, little walking)', 1.2], light: ['Lightly active', 1.375], moderate: ['Moderately active', 1.55], active: ['Very active (physical job)', 1.725] };
 
   /* ───────── storage ───────── */
@@ -68,7 +103,7 @@
     return {
       bmi: bmi, cat: cat, bmr: bmr, tdee: tdee, target: Math.round(target / 10) * 10, protein: protein, fat: fat, carbs: carbs,
       water: Math.round((p.weight * 0.035 + 0.5) * 10) / 10, wLo: 18.5 * h * h, wHi: 22.9 * h * h,
-      lowImpact: !!p.joint || p.age >= 50 || bmi >= 30
+      lowImpact: condFlag(p, 'lowImpact') || p.age >= 50 || bmi >= 30
     };
   }
 
@@ -106,7 +141,10 @@
       if (!matches(ex, part, sub)) return false;
       if (!equipOk(ex, p)) return false;
       if (st.lowImpact && ex.impact === 'high') return false;
-      if (p.joint && ex.knee) return false;
+      if (condFlag(p, 'noKnee') && (ex.knee || KNEE.indexOf(ex.id) >= 0)) return false;
+      if (condFlag(p, 'noSpine') && SPINE.indexOf(ex.id) >= 0) return false;
+      if (condFlag(p, 'noHeavy') && HEAVY.indexOf(ex.id) >= 0) return false;
+      if ((condFlag(p, 'gentle') || condFlag(p, 'calm')) && ex.sub === 'hiit' && ex.part === 'cardio') return false;
       if (ex.lvl > lvl + (st.lowImpact ? 0 : 1)) return false;
       return true;
     });
@@ -128,7 +166,8 @@
   function prescribe(ex, p, idx) {
     var g = p.goal, L = +p.level, age = p.age, each = /each/.test(ex.reps) ? ' each' : '';
     var r;
-    if (ex.type === 'time') {
+    if (ex.id === 'march') r = { sets: 1, reps: (conds(p).length ? 10 : 5) + ' min', rest: 30 };
+    else if (ex.type === 'time') {
       var sec = L === 1 ? 30 : L === 2 ? 45 : 60;
       if (ex.sub === 'hiit' || ex.part === 'cardio') sec = g === 'fat_loss' ? (L === 1 ? 30 : 45) : 30;
       r = { sets: L === 1 ? 2 : 3, reps: sec + 's', rest: 30 };
@@ -145,6 +184,10 @@
       else r.reps += each;
     }
     if (age >= 50) { r.rest += 15; if (r.reps === '4-6') r.reps = '6-8'; }
+    if (condFlag(p, 'gentle') && ex.type !== 'time' && ex.part !== 'cardio') {
+      r.reps = /each/.test(ex.reps) ? '12-15 each' : '12-15'; r.sets = Math.min(r.sets, condFlag(p, 'gentle') && conds(p).indexOf('heart') >= 0 ? 2 : 3); r.rest = Math.max(r.rest, 75);
+    }
+    if (condFlag(p, 'gentle') && ex.type === 'time' && ex.part !== 'cardio' && ex.id !== 'march') r.reps = Math.min(parseInt(r.reps, 10) || 30, 30) + 's';
     if (age < 18 && g === 'strength') { r.reps = '8-12'; }
     return r;
   }
@@ -168,9 +211,10 @@
       }
       for (var si = 0; si < slots.length && items.length < n; si++) addSlot(slots[si]);
       if (extra) addSlot(extra);
-      if (p.goal === 'fat_loss' || p.goal === 'fitness') {
+      var cMax = conds(p).reduce(function (a, k) { return Math.max(a, CONDS[k].cardio || 0); }, 0);
+      if (p.goal === 'fat_loss' || p.goal === 'fitness' || cMax) {
         var cardio = candidates(p, 'cardio', null, usage).filter(function (ex) { return !used[ex.id] && ex.id !== 'kbswing'; });
-        var nC = p.goal === 'fat_loss' ? 2 : 1;
+        var nC = Math.max(p.goal === 'fat_loss' ? 2 : p.goal === 'fitness' ? 1 : 0, cMax);
         for (var i = 0; i < nC && i < cardio.length; i++) {
           usage[cardio[i].id] = (usage[cardio[i].id] || 0) + 1;
           var rx2 = prescribe(cardio[i], p, 9);
@@ -183,7 +227,7 @@
     return {
       id: uid(), auto: true, created: Date.now(),
       name: GOALS[p.goal] + ' · ' + days + ' days/week · ' + eq,
-      note: st.lowImpact ? 'Low-impact version (based on age, BMI or joint comfort).' : '',
+      note: (conds(p).length ? 'Adapted for: ' + conds(p).map(function (k) { return CONDS[k].name; }).join(', ') + '. ' : '') + (st.lowImpact ? 'Low-impact version.' : ''),
       days: out
     };
   }
@@ -216,6 +260,9 @@
       if (p.diet === 'nonveg' && m.t === 'nonveg') x *= 1.6;
       if ((p.goal === 'muscle' || p.goal === 'strength') && m.p / m.kcal > 0.06) x *= 1.5;
       if (skip && skip.indexOf(m.id) >= 0) x *= 0.05;
+      var nm = m.n.toLowerCase();
+      conds(p).forEach(function (k) { (CONDS[k].low || []).forEach(function (w) { if (nm.indexOf(w) >= 0) x *= 0.3; }); });
+      if (conds(p).length && m.p / m.kcal > 0.06) x *= 1.3;
       tot += x; return x;
     });
     var r = R() * tot;
@@ -297,9 +344,23 @@
   };
 
   /* ───────── routing ───────── */
-  function route() { var h = location.hash.replace(/^#\/?/, ''); return h ? h.split('/') : ['today']; }
-  function go(path) { if (location.hash === '#/' + path) render(); else location.hash = '#/' + path; }
-  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  // In-memory router. The URL hash is updated when the host allows it (normal websites),
+  // but navigation never depends on it, so it also works inside sandboxed frames.
+  function hashPath() { var h = (location.hash || '').replace(/^#\/?/, ''); return h; }
+  var cur = hashPath() || 'today', stack = [];
+  function route() { return cur ? cur.split('/') : ['today']; }
+  function go(path, noPush) {
+    path = String(path || 'today').replace(/^#?\/?/, '');
+    if (path !== cur) stack.push(cur);
+    if (stack.length > 50) stack.shift();
+    cur = path;
+    if (!noPush) { try { if (hashPath() !== path) history.pushState({ p: path }, '', '#/' + path); } catch (e) { /* sandboxed: ignore */ } }
+    render();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+  }
+  function goBack() { var prev = stack.pop(); cur = prev || 'today'; try { history.replaceState({ p: cur }, '', '#/' + cur); } catch (e) { /* ignore */ } render(); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } }
+  window.addEventListener('popstate', function (e) { var p = (e.state && e.state.p) || hashPath() || 'today'; if (p !== cur) { cur = p; render(); } });
+  window.addEventListener('hashchange', function () { var p = hashPath(); if (p && p !== cur) { cur = p; render(); } });
 
   function render() {
     killPlayers(); closeSheet();
@@ -359,7 +420,8 @@
       '<label>Daily activity (outside workouts)<select name="activity">' + opt(ACTIVITY, p.activity) + '</select></label>' +
       '<div class="grid2"><label>Food preference<select name="diet">' + opt(DIETS, p.diet) + '</select></label>' +
       '<label>Cuisine<select name="cuisine">' + opt(CUISINES, p.cuisine) + '</select></label></div>' +
-      '<label class="check"><input type="checkbox" name="joint"' + (p.joint ? ' checked' : '') + '> Knee / back / joint issues — prefer low-impact exercises</label>' +
+      '<label>Health conditions <span class="muted small">(optional — adapts workouts & diet)</span></label><div class="conds">' +
+      Object.keys(CONDS).map(function (k) { var on = conds(p).indexOf(k) >= 0; return '<label class="cond' + (on ? ' on' : '') + '"><input type="checkbox" name="cond" value="' + k + '"' + (on ? ' checked' : '') + '> ' + esc(CONDS[k].name) + '</label>'; }).join('') + '</div>' +
       '<div class="row gap">' + (isNew && state.profiles.length ? '<button type="button" class="btn ghost grow" data-act="back">Cancel</button>' : (!isNew ? '<button type="button" class="btn ghost grow" data-act="back">Cancel</button>' : '')) +
       '<button class="btn grow" type="submit">' + (isNew ? 'Create & build my plan' : 'Save') + '</button></div>' +
       (!isNew ? '<label class="check"><input type="checkbox" name="regen"> Also rebuild my suggested workout plan with these settings</label>' : '') +
@@ -397,10 +459,20 @@
           return '<a class="mini" href="#/ex/' + ex.id + '">' + exThumb(ex.id, 'sm') + '<div><b>' + esc(ex.name) + '</b><span>' + it.sets + ' × ' + esc(it.reps) + '</span></div></a>';
         }).join('') + '</div></div>';
     } else {
+      var cl = conds(p);
       h += '<div class="card rest"><div class="muted small">' + label + '</div><h2>Rest & recover 🌿</h2>' +
-        '<p class="muted">Muscles grow while you rest. Try active recovery: a 30–45 min brisk walk, light stretching, or a few rounds of Surya Namaskar.</p>' +
-        '<a class="mini" href="#/ex/surya">' + exThumb('surya', 'sm') + '<div><b>Surya Namaskar</b><span>5–10 rounds, slow breathing</span></div></a></div>';
+        '<p class="muted">' + (cl.length ? 'Keep moving on rest days: a 30-minute brisk walk counts towards your 150 minutes a week and helps manage ' + esc(cl.map(function (k) { return CONDS[k].name.split(' /')[0].split(' (')[0].toLowerCase(); }).join(', ')) + '.' : 'Muscles grow while you rest. Try active recovery: a 30–45 min brisk walk, light stretching, or a few rounds of Surya Namaskar.') + '</p>' +
+        '<div class="mini-list"><a class="mini" href="#/ex/march">' + exThumb('march', 'sm') + '<div><b>Brisk walk / march</b><span>20–30 min, easy pace</span></div></a>' +
+        '<a class="mini" href="#/ex/surya">' + exThumb('surya', 'sm') + '<div><b>Surya Namaskar</b><span>5–10 rounds, slow breathing</span></div></a></div></div>';
     }
+    var flexDays = ap.days.filter(function (x) { return x.wd == null; });
+    if (flexDays.length) {
+      h += '<div class="card"><h3>Flexible workouts</h3><p class="muted small">These days have no fixed weekday — do them whenever you like.</p>' + flexDays.map(function (fd) {
+        var fs = dayStats(fd, p);
+        return '<div class="ex-row"><div class="grow"><b>' + esc(fd.name) + '</b><div class="muted small">' + fs.n + ' exercises · ~' + fs.mins + ' min</div></div><button class="btn small" data-act="nav" data-to="workout/' + ap.id + '/' + fd.id + '">Start ▶</button></div>';
+      }).join('') + '</div>';
+    }
+    h += healthCard(p);
     // meals
     var dd = dayDiet(p, wd);
     h += '<div class="card"><div class="row between"><h3>' + (wd === now.getDay() ? "Today's meals" : WD_FULL[wd] + "'s meals") + '</h3><a class="link" href="#/diet/' + wd + '">Full plan →</a></div>' +
@@ -409,6 +481,14 @@
     var wk = weekCount(p);
     h += '<div class="card row between"><div><b>' + wk + ' / ' + ap.days.length + '</b> workouts this week<div class="muted small">' + (p.history || []).length + ' completed in total</div></div><a class="link" href="#/plan/' + ap.id + '">View plan →</a></div>';
     return h;
+  }
+  function healthCard(p, full) {
+    var cl = conds(p); if (!cl.length) return '';
+    return '<div class="card health"><div class="row between"><h3>❤️ Your health guidance</h3>' + (full ? '' : '<a class="link" href="#/profile">Edit</a>') + '</div>' +
+      cl.map(function (k) {
+        var c = CONDS[k], tips = full ? c.ex : c.ex.slice(0, 2);
+        return '<div class="hc"><b>' + esc(c.name) + '</b><ul class="tips">' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '<p class="tiny muted">Follow your doctor\'s advice first. Stop exercising and seek help if you feel chest pain, severe breathlessness, dizziness or unusual pain.</p></div>';
   }
   function doneOn(p, wd) {
     var now = new Date(), mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
@@ -448,11 +528,13 @@
       '<button class="btn ghost small" data-act="toggle-edit">' + (editMode ? 'Done editing' : 'Edit') + '</button>' +
       '<button class="btn ghost small" data-act="export-plan" data-id="' + pl.id + '">Export ⤓</button>' +
       '<button class="btn ghost small" data-act="plan-more" data-id="' + pl.id + '">•••</button></div>';
-    h += '<div class="sched big">' + WEEK.map(function (d) { var dd = pl.days.filter(function (x) { return x.wd === d; })[0]; return '<span class="' + (dd ? 'on' : '') + '"><b>' + WD[d] + '</b>' + (dd ? esc(dd.name.split(/[ —&]/)[0]) : 'Rest') + '</span>'; }).join('') + '</div>';
+    h += '<div class="sched big">' + WEEK.map(function (d) { var dd = pl.days.filter(function (x) { return x.wd === d; })[0]; return '<button type="button" class="' + (dd ? 'on' : '') + '" data-act="sched-day" data-d="' + (dd ? dd.id : '') + '" data-wd="' + d + '"><b>' + WD[d] + '</b><span>' + (dd ? esc(dd.name.replace(/ —.*$/, '')) : 'Rest') + '</span></button>'; }).join('') + '</div>';
+    var flex = pl.days.filter(function (x) { return x.wd == null; });
+    if (flex.length) h += '<p class="muted small">' + flex.length + ' day(s) have no weekday yet — tap ✎ on a day to schedule it.</p>';
     pl.days.forEach(function (day, di) {
       var ds = dayStats(day, p);
-      h += '<div class="card day"><div class="row between dayhead"><div><div class="muted small">' + (day.wd != null ? WD_FULL[day.wd] : 'Any day') + ' · ~' + ds.mins + ' min</div><h3>' + esc(day.name) + '</h3></div>' +
-        (editMode ? '<button class="icon-btn" data-act="day-edit" data-p="' + pl.id + '" data-d="' + day.id + '" aria-label="Edit day">✎</button>' : '<button class="btn small" data-act="nav" data-to="workout/' + pl.id + '/' + day.id + '">Start ▶</button>') + '</div>';
+      h += '<div class="card day" id="day-' + day.id + '"><div class="row between dayhead"><div><div class="muted small">' + (day.wd != null ? WD_FULL[day.wd] : 'Any day') + ' · ~' + ds.mins + ' min</div><h3>' + esc(day.name) + '</h3></div>' +
+        '<div class="row gap"><button class="icon-btn" data-act="day-edit" data-p="' + pl.id + '" data-d="' + day.id + '" aria-label="Rename or schedule day">✎</button>' + (day.items.length ? '<button class="btn small" data-act="nav" data-to="workout/' + pl.id + '/' + day.id + '">Start ▶</button>' : '') + '</div></div>';
       h += '<div class="warm muted small">🔥 Warm-up 5 min: march or jog on the spot, arm & hip circles, 10 easy squats.</div>';
       day.items.forEach(function (it, i) {
         var ex = exById(it.ex); if (!ex) return;
@@ -564,6 +646,8 @@
     }).join('') +
       '<div class="tot"><span>Day total</span><b>' + r0(dd.kcal) + ' kcal · ' + r0(dd.p) + ' g protein</b></div></div>';
     var tips = DIET.TIPS[p.goal === 'fitness' ? 'maintain' : p.goal] || [];
+    var cd = conds(p).filter(function (k) { return CONDS[k].diet.length; });
+    if (cd.length) h += '<div class="card health"><h3>❤️ Diet for your health conditions</h3>' + cd.map(function (k) { return '<div class="hc"><b>' + esc(CONDS[k].name) + '</b><ul class="tips">' + CONDS[k].diet.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '<p class="tiny muted">Meals above already favour low-GI, low-salt and high-protein options where relevant.</p></div>';
     h += '<div class="card"><h3>Tips for you</h3><ul class="tips">' + tips.concat(DIET.TIPS.common).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
     h += '<p class="tiny muted center">Calories are estimates. For diabetes, thyroid, PCOS, kidney issues or pregnancy, consult a doctor or dietitian.</p>';
     return h;
@@ -573,7 +657,7 @@
     var st = stats(p);
     var h = '<div class="pagehead"><h1>Profile</h1></div>';
     h += '<div class="card prof"><div class="row gap"><span class="av big">' + esc(p.name.charAt(0).toUpperCase()) + '</span><div class="grow"><h2>' + esc(p.name) + '</h2><div class="muted small">' + p.age + ' yrs · ' + ({ male: 'Male', female: 'Female', other: 'Other' }[p.gender]) + ' · ' + p.height + ' cm · ' + p.weight + ' kg</div></div><button class="btn ghost small" data-act="nav" data-to="edit">Edit</button></div>' +
-      '<div class="kv"><span>Goal</span><b>' + GOALS[p.goal] + '</b><span>Level</span><b>' + LEVELS[p.level] + '</b><span>Training</span><b>' + p.days + ' days · ' + p.minutes + ' min</b><span>Equipment</span><b>' + EQUIP[p.equip].name + '</b><span>Food</span><b>' + DIETS[p.diet] + ' · ' + CUISINES[p.cuisine] + '</b></div></div>';
+      '<div class="kv"><span>Goal</span><b>' + GOALS[p.goal] + '</b><span>Level</span><b>' + LEVELS[p.level] + '</b><span>Training</span><b>' + p.days + ' days · ' + p.minutes + ' min</b><span>Equipment</span><b>' + EQUIP[p.equip].name + '</b><span>Food</span><b>' + DIETS[p.diet] + ' · ' + CUISINES[p.cuisine] + '</b><span>Health</span><b>' + (conds(p).length ? esc(conds(p).map(function (k) { return CONDS[k].name; }).join(', ')) : 'None added') + '</b></div></div>' + healthCard(p, true);
     h += '<div class="card"><h3>Body stats</h3><div class="kv"><span>BMI</span><b>' + st.bmi.toFixed(1) + ' (' + st.cat + ', Asian-Indian scale)</b>' +
       '<span>Healthy weight</span><b>' + r0(st.wLo) + '–' + r0(st.wHi) + ' kg</b><span>BMR</span><b>' + r0(st.bmr) + ' kcal</b><span>Maintenance</span><b>' + r0(st.tdee) + ' kcal</b><span>Your target</span><b>' + st.target + ' kcal</b></div></div>';
     h += '<div class="card"><h3>Profiles on this device</h3>' + state.profiles.map(function (x) {
@@ -604,7 +688,7 @@
   }
   function genSheet() {
     var p = prof();
-    sheet('<h3>Suggest a workout plan</h3><p class="muted small">Built from your age (' + p.age + '), ' + p.gender + ', ' + p.height + ' cm, ' + p.weight + ' kg. Adjust if you like:</p>' +
+    sheet('<h3>Suggest a workout plan</h3><p class="muted small">Built from your age (' + p.age + '), ' + p.gender + ', ' + p.height + ' cm, ' + p.weight + ' kg. Adjust if you like:</p>' + (conds(p).length ? '<p class="small"><b>Health-adapted for:</b> ' + esc(conds(p).map(function (k) { return CONDS[k].name; }).join(', ')) + ' — change in Profile.</p>' : '') +
       '<form id="gform"><label>Goal</label>' + chips('goal', GOALS, p.goal) + '<label>Experience</label>' + chips('level', LEVELS, p.level) +
       '<div class="grid2"><label>Days / week<select name="days">' + opt({ 2: '2 days', 3: '3 days', 4: '4 days', 5: '5 days', 6: '6 days' }, p.days) + '</select></label>' +
       '<label>Session<select name="minutes">' + opt({ 30: '30 min', 45: '45 min', 60: '60 min', 75: '75+ min' }, p.minutes) + '</select></label></div>' +
@@ -677,10 +761,14 @@
   }
   function dayEditSheet(pl, day) {
     sheet('<h3>Edit day</h3><form id="dform"><label>Name<input name="name" maxlength="40" value="' + esc(day.name) + '"></label>' +
-      '<label>Weekday<select name="wd"><option value="">Any day</option>' + WEEK.map(function (d) { return '<option value="' + d + '"' + (day.wd === d ? ' selected' : '') + '>' + WD_FULL[d] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Weekday<select name="wd"><option value="">Any day (flexible)</option>' + WEEK.map(function (d) { var taken = pl.days.some(function (x) { return x !== day && x.wd === d; }); return '<option value="' + d + '"' + (day.wd === d ? ' selected' : '') + '>' + WD_FULL[d] + (taken ? ' (has a workout)' : '') + '</option>'; }).join('') + '</select></label>' +
       '<div class="row gap mt"><button type="button" class="btn danger grow" id="ddel">Delete day</button><button class="btn grow" type="submit">Save</button></div></form>', {
         onMount: function (w) {
-          $('#dform', w).onsubmit = function (e) { e.preventDefault(); var f = e.target; day.name = f.name.value || day.name; day.wd = f.wd.value === '' ? null : +f.wd.value; save(); render(); };
+          $('#dform', w).onsubmit = function (e) {
+            e.preventDefault(); var f = e.target; day.name = f.name.value || day.name; day.wd = f.wd.value === '' ? null : +f.wd.value;
+            pl.days.sort(function (a, c) { return WEEK.indexOf(a.wd == null ? 9 : a.wd) - WEEK.indexOf(c.wd == null ? 9 : c.wd); });
+            save(); render();
+          };
           $('#ddel', w).onclick = function () { pl.days = pl.days.filter(function (d) { return d !== day; }); save(); render(); };
         }
       });
@@ -727,6 +815,7 @@
         d.items.map(function (it, i) { var ex = exById(it.ex); if (!ex) return ''; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(ex.name) + '</b><br><small>' + esc(ex.prim.join(', ')) + '</small></td><td>' + it.sets + ' × ' + esc(it.reps) + '</td><td>' + it.rest + 's</td><td><small>' + esc(ex.pos[0][0] + ': ' + ex.pos[0][1]) + ' ' + esc(ex.steps[1] || '') + '</small></td><td></td></tr>'; }).join('') + '</table>';
     });
     b += '<p class="pr-note">Rest days: walk, yoga or stretching. Cool down 5 min after every session.</p>';
+    conds(p).forEach(function (k) { b += '<p class="pr-note"><b>' + esc(CONDS[k].name) + ':</b> ' + esc(CONDS[k].ex.join(' ')) + '</p>'; });
     printHtml(pl.name, b);
   }
   function printDiet(p) {
@@ -813,7 +902,7 @@
   /* ───────── actions ───────── */
   var A = {
     nav: function (b) { go(b.getAttribute('data-to')); },
-    back: function () { history.length > 1 ? history.back() : go('today'); },
+    back: function () { goBack(); },
     'close-sheet': closeSheet,
     who: function () { if (prof()) profileSheet(); },
     switch: function (b) { state.activeId = b.getAttribute('data-id'); save(); closeSheet(); toast('Switched to ' + prof().name); go('today'); },
@@ -837,6 +926,19 @@
           $('#del', w).onclick = function () { confirmBox('Delete "' + pl.name + '"?', 'Delete', function () { p.plans = p.plans.filter(function (x) { return x !== pl; }); if (p.activePlanId === pl.id) p.activePlanId = p.plans[0] ? p.plans[0].id : null; save(); go('plans'); }); };
         }
       });
+    },
+    'sched-day': function (b) {
+      var id = b.getAttribute('data-d'), wd = +b.getAttribute('data-wd');
+      if (!id) {
+        var pl = plan(null, route()[1]);
+        sheet('<h3>' + WD_FULL[wd] + ' is a rest day</h3><p class="muted">Rest, or do light activity: a 30-minute brisk walk or a few rounds of Surya Namaskar.</p>' +
+          '<button class="btn full" id="mkday">+ Add a workout on ' + WD_FULL[wd] + '</button>', {
+            onMount: function (w) { $('#mkday', w).onclick = function () { pl.days.push({ id: uid(), name: WD_FULL[wd] + ' workout', wd: wd, items: [] }); pl.days.sort(function (a, c) { return WEEK.indexOf(a.wd == null ? 9 : a.wd) - WEEK.indexOf(c.wd == null ? 9 : c.wd); }); editMode = true; save(); render(); toast('Day added — now add exercises'); }; }
+          });
+        return;
+      }
+      var el = $('#day-' + id);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
     },
     'day-edit': function (b) { var pl = plan(null, b.getAttribute('data-p')); dayEditSheet(pl, pl.days.filter(function (d) { return d.id === b.getAttribute('data-d'); })[0]); },
     'add-day': function (b) { var pl = plan(null, b.getAttribute('data-p')); pl.days.push({ id: uid(), name: 'Day ' + (pl.days.length + 1), wd: freeWd(pl), items: [] }); save(); render(); },
@@ -940,10 +1042,13 @@
       return;
     }
     var a = e.target.closest('[data-act]');
-    if (a && A[a.getAttribute('data-act')]) { e.preventDefault(); A[a.getAttribute('data-act')](a, e); }
+    if (a && A[a.getAttribute('data-act')]) { e.preventDefault(); A[a.getAttribute('data-act')](a, e); return; }
+    var link = e.target.closest('a[href^="#/"]');
+    if (link) { e.preventDefault(); go(link.getAttribute('href').slice(2)); }
   });
   document.addEventListener('change', function (e) {
     var t = e.target, c = t.getAttribute('data-change');
+    if (t.name === 'cond' && t.parentNode) t.parentNode.classList.toggle('on', t.checked);
     if (c === 'import' && t.files && t.files[0]) { importFile(t.files[0]); t.value = ''; }
     if (c === 'diet-pref') { var p = prof(); p[t.getAttribute('data-k')] = t.value; p.dietSwap = {}; save(); render(); }
   });
@@ -966,7 +1071,8 @@
       name: f.name.value.trim().slice(0, 30) || 'Me', age: clamp(+f.age.value || 25, 10, 100), gender: f.gender.value,
       height: clamp(+f.height.value || 170, 90, 240), weight: clamp(+f.weight.value || 70, 20, 300),
       goal: segVal(f, 'goal') || 'fitness', level: +(segVal(f, 'level') || 1), days: +f.days.value, minutes: +f.minutes.value,
-      equip: f.equip.value, focus: segVal(f, 'focus') || 'balanced', activity: f.activity.value, diet: f.diet.value, cuisine: f.cuisine.value, joint: f.joint.checked
+      equip: f.equip.value, focus: segVal(f, 'focus') || 'balanced', activity: f.activity.value, diet: f.diet.value, cuisine: f.cuisine.value,
+      conds: $$('input[name=cond]', f).filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), joint: false
     };
     if (existing) {
       for (var k in data) existing[k] = data[k];
@@ -986,7 +1092,8 @@
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; var h = $('#installHint'); if (h) h.textContent = installHint(); });
   function updateThemeColor() { var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', state.theme === 'light' ? '#f6f7fb' : '#0e1015'); }
-  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !framed) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').then(function (reg) {
         reg.addEventListener('updatefound', function () {

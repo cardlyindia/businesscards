@@ -162,7 +162,10 @@ label.check input { width: 20px; height: 20px; accent-color: var(--acc); flex: n
 .sched span { flex: 1; text-align: center; font-size: 11px; font-weight: 700; padding: 4px 0; border-radius: 8px; background: var(--bg2); color: var(--mut); }
 .sched span.on { background: rgba(255, 90, 31, .16); color: var(--acc); }
 .sched.big { overflow-x: auto; margin-bottom: 14px; }
-.sched.big span { min-width: 52px; padding: 7px 2px; font-weight: 600; font-size: 11px; }
+.sched.big button { flex: 1; min-width: 52px; padding: 7px 2px; font-weight: 600; font-size: 11px; border: 0; border-radius: 10px; background: var(--bg2); color: var(--mut); cursor: pointer; min-height: 44px; }
+.sched.big button span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
+.sched.big button.on { background: rgba(255, 90, 31, .16); color: var(--acc); }
+.sched.big button:active { transform: scale(.96); }
 .sched.big b { display: block; font-size: 12px; }
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .title-edit { cursor: pointer; }
@@ -331,3 +334,15 @@ b.big { font-size: 20px; display: block; }
   h1 { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* health conditions */
+.conds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label.cond { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: var(--tx); font-weight: 500; font-size: 13px; line-height: 1.3; cursor: pointer; }
+label.cond input { width: 18px; height: 18px; accent-color: var(--acc); flex: none; margin: 0; }
+label.cond.on { border-color: var(--acc); background: rgba(255, 90, 31, .1); }
+.card.health { border-color: rgba(248, 113, 113, .45); }
+.hc { margin-top: 8px; }
+.hc b { font-size: 14px; }
+.card.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 40% { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(255, 90, 31, .35); } 100% { box-shadow: var(--shadow); } }
+@media (max-width: 360px) { .conds { grid-template-columns: 1fr; } }
